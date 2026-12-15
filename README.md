@@ -56,15 +56,20 @@ Chain-of-thought, fixed subset (300 NLI / 150 math per script):
 
 Preview takeaways (greedy):
 
-- English beats both Urdu conditions on every task and model.
+- English is higher than both Urdu conditions in every model × task × prompt cell, and the
+  gap is significant (McNemar p < 0.01) in 39 of 40 cells; the exception is Llama-3.1-8B on
+  NLI direct (UR 51.1 vs. EN 54.6, p = 0.06).
 - UR vs RM: aggregate NLI accuracy is close in some models but per-item flips are real
-  (κ 0.06–0.44); no model has κ > 0.5 on NLI direct UR vs RM.
+  (5.1–41.4% direct; chance-corrected κ_lab 0.14–0.44); no model has κ > 0.5 on NLI direct UR vs RM.
 - On math, Roman Urdu is below Urdu script on all five configs, both direct and CoT
   (CoT UR vs RM exact McNemar p < 1e-3 on every model; e.g. Qwen2.5-7B 57-vs-9, Llama-3.1-8B
-  44-vs-9, Qwen2.5-3B 4-bit 38-vs-6, Qwen2.5-3B 16-bit 50-vs-11, Llama-3.2-3B 33-vs-10 flips).
-- fp16 vs 4-bit at 3B: same qualitative pattern (Roman-Urdu math collapse persists at 16-bit).
+  44-vs-9, Qwen2.5-3B 4-bit 38-vs-6, Qwen2.5-3B 16-bit 50-vs-11, Llama-3.2-3B 33-vs-10 UR→RM flips).
+  The math gap is not CoT-specific: both Llama models also show it under direct prompting
+  (Llama-3.1-8B 24.0 vs. 23.3 pp, Llama-3.2-3B 18.4 vs. 15.3 pp).
+- fp16 vs 4-bit at 3B: same qualitative pattern (the Roman-Urdu math gap persists at 16-bit:
+  Qwen2.5-3B 16-bit math CoT 18.0 vs. 44.0 UR accuracy, p = 4.6e-7).
 - Under CoT, both Qwen models answer Urdu-script prompts in Latin/mixed script 100% of the time;
-  Llama-3.2-3B does so on NLI (98%) but not math (0%); Llama-3.1-8B stays in script.
+  Llama-3.2-3B does so on NLI (97.7%) but not math (0%); Llama-3.1-8B stays in script.
 
 Full statistics for every model × task × prompt × script combination (Wilson CIs, McNemar p,
 κ, drift, confidence, flip examples): [`outputs/summary.json`](outputs/summary.json).
@@ -91,6 +96,9 @@ code/
   test_prompts.py      unit tests for parsers and script detection
 scripts/
   verify_paper_numbers.py  recomputes every number in the paper from outputs/summary.json and raw JSONL
+  review2_analysis.py      recomputes the second-review investigations (A2 numeral check, A3 parser
+                           audit, A4 noise floor, A5 same-subset direct, A6 bootstrap CIs + Holm)
+  review2_stats.json       saved output of review2_analysis.py
 data/
   items.jsonl          1,250 items with en / ur / roman fields
   pilot_ids.json (50), cot_ids.json (450), temp_ids.json (200)
@@ -134,7 +142,10 @@ python code/analyze.py --out-dir outputs --json-out outputs/summary.json
 python code/tokenizer_stats.py
 
 # Recompute every number reported in paper/main.tex from the released outputs
-python scripts/verify_paper_numbers.py
+python -X utf8 scripts/verify_paper_numbers.py               # must end: 0 mismatches
+
+# Recompute the second-review investigations (A2-A6)
+python -X utf8 scripts/review2_analysis.py
 ```
 
 The full grid (5 model configs, 5,700 generations each) was run on free Kaggle T4
@@ -149,10 +160,11 @@ notebooks; `tools/kaggle_grid.ipynb` is the self-contained Run-All notebook.
 | PURUTT | human Urdu–Roman reference pairs | CC-BY-4.0 |
 | `zaltahir/qwen3.5-0.8b-urdu-romanizer` | Urdu→Roman Urdu generation | Apache-2.0 |
 
-`data/items.jsonl` contains text derived from XNLI (non-commercial) and MGSM; it is redistributed
-here for research reproducibility with the same terms. XNLI's Urdu split is machine-translated
-(2018) and noisy; we treat English as the reference ceiling, not 100%. Automatic Roman Urdu is
-model-generated (CER 0.175 / WER 0.443 vs. 150 human PURUTT references); the human-written
-subset is still pending.
+`data/items.jsonl` contains text derived from XNLI and MGSM and is redistributed for research
+reproducibility. Third-party datasets retain the terms of their original releases; check the
+upstream dataset cards for the authoritative license of each source. Roman Urdu in `items.jsonl`
+is automatically generated (Qwen3.5-0.8B romanizer; CER 0.175 / WER 0.443 vs. 150 human PURUTT
+references); the human-written Roman Urdu subset is still pending, so claims about RM apply to
+this operationalization of romanization.
 
 Author: Muhammad Zaid Mehmood (GitHub: [RanaZaid26194](https://github.com/RanaZaid26194))
