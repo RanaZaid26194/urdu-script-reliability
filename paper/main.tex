@@ -82,10 +82,11 @@ the English--Urdu gap to translation and script; our work differs in three ways.
 benchmarks (XNLI-Ur, MGSM-Urdu) instead of translating items ourselves. Second, we treat script as a
 within-item manipulation and analyze paired item-level outcomes rather than aggregate means. Third, we measure
 mechanism proxies (fertility, confidence, output-script drift). We also note that in the publicly released
-U-MIRAGE file \texttt{umirage\_benchmark\_ru.csv}, the Urdu-script option column contains only the option
-letters (row 500, for example, holds four single-letter labels) while the option texts are in Roman Urdu in
-the \texttt{options\_en} column (e.g., ``Ek na ghusnay wali baahir ki parat ki mojoodgi''); the Urdu
-condition therefore mixes scripts, and we release our materials with explicit per-script fields instead.
+U-MIRAGE file \texttt{umirage\_benchmark\_ru.csv}, the Urdu-script option column holds option labels,
+not option texts (row 500, for example, holds the four labels written in Urdu script for A--D: ``alif, be,
+si, di'') while the option texts are in Roman Urdu in the \texttt{options\_en} column (e.g., ``Ek na ghusnay
+wali baahir ki parat ki mojoodgi''); the option texts are therefore available only in Roman Urdu, so the
+Urdu-script condition mixes scripts, and we release our materials with explicit per-script fields instead.
 
 \paragraph{Datasets and romanization.}
 We use XNLI-Ur \citep{conneau-etal-2018-xnli}, whose Urdu test set is a 2018 machine translation (noisy but

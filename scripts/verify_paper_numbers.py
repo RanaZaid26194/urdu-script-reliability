@@ -467,7 +467,8 @@ def main():
             True, "not used in reported results; '~130 requests' is from PLAN.md")
     else:
         add("Design: Google cache (provenance info)", "texts returned kept as cross-check",
-            "roman_cache.jsonl not present in this checkout", True, "optional provenance file")
+            "skipped: file not in repo (data/roman_cache.jsonl); not used in any reported result", True,
+            "Google transliteration outputs, not redistributed")
     check_text("Design: Google rate-limit sentence", "rate-limited (HTTP 429) after about 130 requests",
                "it was rate-limited (HTTP 429) after about 130 requests, and the texts it had returned are kept only as a cross-check and are not used in any reported result.",
                "present in tex; count not recomputable locally (PLAN.md: ~130 requests)", True,
@@ -502,7 +503,7 @@ def main():
     if not pp_path.exists():
         add("Design: romanizer CER/WER vs PURUTT (provenance info)",
             "CER 0.175 (median 0.162), WER 0.443 (median 0.429)",
-            "outputs_pilot/outputs/romanizer_purutt.jsonl not present in this checkout", True,
+            "skipped: file not in repo (outputs_pilot/outputs/romanizer_purutt.jsonl)", True,
             "optional provenance file")
         pp = None
     else:
@@ -1082,10 +1083,14 @@ def main():
 
     # ---- Related work: U-MIRAGE evidence from the released CSV
     csv_path = ROOT / "data" / "umirage_benchmark_ru.csv"
-    u_ok = True
-    u_info = "umirage_benchmark_ru.csv not present in this checkout (third-party dataset); skipped"
+    um_needle = ("umirage_benchmark_ru.csv, the Urdu-script option column holds option labels, not option texts "
+                 "(row 500, for example, holds the four labels written in Urdu script for A--D: ``alif, be, si, di'') "
+                 "while the option texts are in Roman Urdu in the options_en column (e.g., "
+                 "``Ek na ghusnay wali baahir ki parat ki mojoodgi''); the option texts are therefore available "
+                 "only in Roman Urdu, so the Urdu-script condition mixes scripts")
+    um_found = flat(um_needle) in FLAT
     if csv_path.exists():
-        u_ok = False
+        um_ok = False
         with csv_path.open(newline="", encoding="utf-8") as f:
             um = list(csv.DictReader(f))
         row = um[500]
@@ -1093,13 +1098,28 @@ def main():
         letters = re.findall(r"'([^']*)'", opts)
         phrase = "Ek na ghusnay wali baahir ki parat ki mojoodgi"
         has_phrase = phrase.lower() in row["options_en"].lower()
-        u_ok = len(letters) == 4 and all(len(x) <= 2 for x in letters) and has_phrase and has_phrase
-        u_info = (f"row 500 options_urdu={opts!r} ({len(letters)} labels); phrase in options_en: {has_phrase}; "
-                  f"rows={len(um)}")
-    check_text("Related Work: U-MIRAGE released CSV evidence",
-               "row 500 holds four single-letter labels; options_en holds Roman Urdu option texts",
-               "umirage_benchmark_ru.csv, the Urdu-script option column contains only the option letters (row 500, for example, holds four single-letter labels) while the option texts are in Roman Urdu in the options_en column (e.g., ``Ek na ghusnay wali baahir ki parat ki mojoodgi'')",
-               u_info, u_ok)
+        # option texts exist only in options_en (Roman Urdu); options_urdu holds labels only
+        def arabic_share(s):
+            letters = [c for c in s if c.isalpha()]
+            return sum(1 for c in letters if "\u0600" <= c <= "\u06ff") / len(letters) if letters else 0.0
+        n_en = sum(1 for r in um if r["options_en"].strip())
+        mostly_latin = sum(1 for r in um if r["options_en"].strip() and arabic_share(r["options_en"]) < 0.5)
+        label_rows = sum(1 for r in um if r["options_urdu"].strip() and len(r["options_urdu"]) <= 30)
+        text_rows = sum(1 for r in um if len(r["options_urdu"]) > 30)
+        um_ok = (len(letters) == 4 and all(len(x) <= 2 for x in letters) and has_phrase
+                 and mostly_latin == n_en)
+        um_info = (f"row 500 options_urdu={opts!r} ({len(letters)} labels, max len {max(len(x) for x in letters)}); "
+                   f"options_en[0]={row['options_en'][:80]!r}; phrase in options_en: {has_phrase}; "
+                   f"rows={len(um)}; options_en mostly Latin-script {mostly_latin}/{n_en}; "
+                   f"options_urdu short-label rows={label_rows} (3 with garbled extra text)")
+        add("Related Work: U-MIRAGE released CSV evidence",
+            "row 500 holds the four option labels (alif, be, si, di); option texts Roman Urdu in options_en",
+            um_info + ("" if um_found else " ; [TEXT NOT FOUND]"), um_ok and um_found)
+    else:
+        add("Related Work: U-MIRAGE released CSV evidence",
+            "U-MIRAGE option-column claim (row 500, options_en)",
+            "skipped: third party file not in repo (data/umirage_benchmark_ru.csv); tex sentence present"
+            if um_found else "TEXT NOT FOUND in main.tex", um_found, "third party dataset not redistributed")
     reading_path = ROOT / "READING.md"
     if reading_path.exists():
         reading = reading_path.read_text(encoding="utf-8")
@@ -1111,7 +1131,7 @@ def main():
     else:
         add("Related Work: U-MIRAGE paper stats (external)",
             "7,663 questions; six LLMs; 7.9–11.3 pp drops",
-            "READING.md not present in this checkout; skipped", True, "external source (Faheem et al., 2026)")
+            "skipped: third party file not in repo (READING.md)", True, "external source (Faheem et al., 2026)")
 
     # ---- Appendix B examples
     cells_q3 = load_cells("Q3B-4bit", "greedy")

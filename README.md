@@ -96,7 +96,6 @@ data/
   pilot_ids.json (50), cot_ids.json (450), temp_ids.json (200)
   purutt_eval.json     150 PURUTT human Urdu-Roman pairs (romanizer validation)
   human_sample.json    150-item annotation template (100 NLI + 50 math)
-  roman_cache.jsonl     texts returned by the Google romanizer before rate-limiting (provenance only)
 tools/
   annotate.html        mobile annotator for hand-written Roman Urdu
   kaggle_grid.ipynb    single-commit Kaggle notebook running the whole grid
@@ -133,6 +132,9 @@ python code/analyze.py --out-dir outputs --json-out outputs/summary.json
 
 # Tokenizer fertility
 python code/tokenizer_stats.py
+
+# Recompute every number reported in paper/main.tex from the released outputs
+python scripts/verify_paper_numbers.py
 ```
 
 The full grid (5 model configs, 5,700 generations each) was run on free Kaggle T4
