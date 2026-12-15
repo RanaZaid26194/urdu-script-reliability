@@ -1,0 +1,66 @@
+{
+  "Qwen/Qwen2.5-7B-Instruct": {
+    "math|en": {
+      "n": 250,
+      "tokens_per_word": 1.338,
+      "tokens_per_char": 0.259
+    },
+    "math|roman": {
+      "n": 20,
+      "tokens_per_word": 1.763,
+      "tokens_per_char": 0.364
+    },
+    "math|ur": {
+      "n": 250,
+      "tokens_per_word": 3.084,
+      "tokens_per_char": 0.703
+    },
+    "nli|en": {
+      "n": 2000,
+      "tokens_per_word": 1.265,
+      "tokens_per_char": 0.227
+    },
+    "nli|roman": {
+      "n": 87,
+      "tokens_per_word": 1.803,
+      "tokens_per_char": 0.371
+    },
+    "nli|ur": {
+      "n": 2000,
+      "tokens_per_word": 3.114,
+      "tokens_per_char": 0.687
+    }
+  },
+  "NousResearch/Meta-Llama-3.1-8B-Instruct": {
+    "math|en": {
+      "n": 250,
+      "tokens_per_word": 1.285,
+      "tokens_per_char": 0.249
+    },
+    "math|roman": {
+      "n": 20,
+      "tokens_per_word": 1.687,
+      "tokens_per_char": 0.348
+    },
+    "math|ur": {
+      "n": 250,
+      "tokens_per_word": 3.047,
+      "tokens_per_char": 0.695
+    },
+    "nli|en": {
+      "n": 2000,
+      "tokens_per_word": 1.252,
+      "tokens_per_char": 0.224
+    },
+    "nli|roman": {
+      "n": 87,
+      "tokens_per_word": 1.768,
+      "tokens_per_char": 0.364
+    },
+    "nli|ur": {
+      "n": 2000,
+      "tokens_per_word": 3.106,
+      "tokens_per_char": 0.687
+    }
+  }
+}
