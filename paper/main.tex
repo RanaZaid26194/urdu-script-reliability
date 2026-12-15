@@ -1,0 +1,531 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{multirow}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\UR}{\textsc{Ur}}
+\newcommand{\RM}{\textsc{Rm}}
+\newcommand{\EN}{\textsc{En}}
+
+\title{Same Question, Different Script: Per-Item Reliability of Urdu LLM Evaluation Across Perso-Arabic and Roman Orthography}
+
+\author{Anonymous}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Urdu is written both in Perso-Arabic script (\UR) and in Latin letters as Roman Urdu (\RM), yet LLM evaluations
+usually report one accuracy number per benchmark or per script. We ask whether the \emph{same item} receives
+the \emph{same answer} when only its orthography changes. Holding content and instruction fixed, we evaluate
+five open model configurations (Qwen2.5-3B/7B, Llama-3.1-8B, Llama-3.2-3B; 4-bit and 16-bit) on 1{,}000 XNLI-Ur
+items and 250 MGSM-Urdu math problems in English (\EN), \UR, and \RM, under direct and chain-of-thought (CoT)
+prompting (28{,}500 generations). \EN{} clearly outperforms both Urdu conditions on every task and model.
+On NLI, \UR{} and \RM{} reach similar accuracy in some models (2.7--5.9\,pp apart) yet disagree on
+5--41\% of items (Cohen's $\kappa$ 0.14--0.44). On math, \RM{} collapses to roughly half of \UR{} accuracy
+under CoT (UR${}\gg{}$RM, exact McNemar $p<10^{-3}$ in all five configurations), and the collapse
+persists in 16-bit models, so it is not a quantization artifact. Under CoT, Qwen models answer \UR{} prompts
+in Latin script 100\% of the time. Tokenizer fertility is \emph{higher} for \UR{} than \RM{} (3.1 vs.\ 1.9
+tokens/word), so token cost does not explain the gap. Per-item script agreement, not aggregate accuracy alone,
+is needed to report Urdu evaluation reliably.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Evaluation of multilingual LLMs is usually reported as one aggregate accuracy per language, and increasingly
+per script: the same Urdu content is written in Perso-Arabic script or in Roman Urdu, the Latin-letter form
+widely used in messaging and online text. Recent work on Urdu medical question answering includes both scripts
+as separate conditions \citep{faheem-etal-2026-u} and compares them only through aggregate scores. An aggregate
+difference of a few points, however, can hide two very different situations: the model may answer every item
+the same way in both scripts (a genuine invariance), or it may change its answer on a large fraction of items
+in opposite directions that cancel out in the mean.
+
+This paper isolates orthography as a controlled variable. Every item exists in three forms: English (\EN),
+Urdu in Perso-Arabic script (\UR), and Roman Urdu (\RM). The content and the instruction are fixed for \UR{}
+and \RM; only the script of the Urdu content changes. \EN{} is a reference condition, not a script control.
+We evaluate five open-model configurations on 1{,}250 items from two tasks (NLI and grade-school math) under
+direct and chain-of-thought prompting and measure \emph{per-item} agreement between scripts: flip counts, exact
+McNemar tests, Cohen's $\kappa$, output-script drift, confidence, and tokenizer fertility.
+
+Our contributions:
+\begin{itemize}
+\item A controlled three-script (\EN/\UR/\RM) protocol applied to 1{,}250 paired items (1{,}000 XNLI-Ur + 250
+MGSM-Urdu), with all prompts, romanized items and 28{,}500 raw generations released.
+\item Per-item reliability statistics showing that \UR--\RM aggregate gaps and per-item flips dissociate: on
+NLI, models can be within a few points in aggregate while flipping on up to 41\% of items ($\kappa$ down to 0.14).
+\item A two-regime finding validated across five configurations: on math, Roman Urdu accuracy falls to roughly
+half of Urdu-script accuracy under CoT (all $p<10^{-3}$), stable at 4-bit and 16-bit, while persistence is not
+explained by tokenizer fertility, which is lowest for the worse-performing script.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Roman Urdu in LLM evaluation.}
+The closest work is U-MIRAGE \citep{faheem-etal-2026-u}, which translates 7{,}663 medical multiple-choice
+questions (drawn from the MIRAGE QA pool; \citealp{xiong-etal-2024-mirage}) into Perso-Arabic Urdu and Roman
+Urdu and evaluates six LLMs under zero-shot and CoT prompting. It reports aggregate accuracy only (English-to-Urdu drops of 7.9--11.3\,pp, Roman Urdu close to Urdu in aggregate) and attributes
+the English--Urdu gap to translation and script; our work differs in three ways. First, we use native Urdu or
+parallel data (XNLI-Ur, MGSM-Urdu) instead of translations produced for the study. Second, we treat script as a
+within-item manipulation and analyze paired item-level outcomes rather than aggregate means. Third, we measure
+mechanism proxies (fertility, confidence, output-script drift). We note also that, in our inspection of the publicly released
+U-MIRAGE files, the Urdu option texts are not fully translated, so that condition mixes scripts --- an
+illustration of how easily script control is lost; we therefore release our materials with explicit
+per-script fields.
+
+\paragraph{Datasets and romanization.}
+We use XNLI-Ur \citep{conneau-etal-2018-xnli}, whose Urdu test set is a 2018 machine translation (noisy but
+natural Urdu, paired row-aligned with English), and MGSM-Urdu \citep{shi-etal-2023-mgsm}, a 250-item test set
+of grade-school math word problems. Roman Urdu has no standard orthography; we generate it with a small
+fine-tuned Qwen3.5-0.8B romanizer and validate it against human-written reference pairs from PURUTT
+\citep{purutt}. Romanized South Asian text in Latin script is also the subject of the Dakshina dataset
+\citep{roark-etal-2020-dakshina}.
+
+\paragraph{Tokenizer fertility.}
+\citet{petrov-etal-2023-tokenizers} show that tokenizers are systematically less efficient for many
+lower-resource languages, with Urdu among the most affected. We compute tokens-per-word for each script and
+model family (Section~\ref{sec:analysis}) and find that the \emph{higher}-fertility script is not the
+worse-performing one, ruling out a simple ``more tokens, worse accuracy'' account for the \RM{} gap.
+
+\paragraph{Per-item paired statistics.}
+We compare two conditions on the same items with exact McNemar tests \citep{mcnemar1947} on discordant
+outcomes, agreement via Cohen's $\kappa$ \citep{cohen1960kappa}, and accuracy intervals via Wilson score
+intervals \citep{wilson1927}. Reporting these alongside aggregate accuracy is standard in paired evaluation
+designs and exposes cancellations that means hide.
+
+\section{Design}
+\label{sec:method}
+
+\paragraph{Controlled manipulation.}
+Each item is instantiated in three conditions: \EN{} (English content, English instruction), \UR{} (Urdu content
+in Perso-Arabic script, English instruction), and \RM{} (Roman Urdu content, English instruction). Between
+\UR{} and \RM{} the content and the instruction are identical; only the orthography of the content differs.
+
+\paragraph{Data.}
+NLI: 1{,}000 test items from XNLI-Ur, stratified over labels (334/333/333), keeping items whose Urdu premise
+and hypothesis are at least 90\% Perso-Arabic letters, with the row-aligned English side. Math: all 250 test
+items of MGSM-Urdu, with gold numeric answers. In total 1{,}250 items per script. Fixed subsets, identical
+across models: \texttt{cot\_ids.json} (450 items: 300 NLI + 150 math) for chain-of-thought, and
+\texttt{temp\_ids.json} (200 items: 150 NLI + 50 math) for a temperature-0.7 replicate. A 150-item subset
+(100 NLI + 50 math) is flagged for human-written Roman Urdu (Section~\ref{sec:limits}).
+
+\paragraph{Roman Urdu generation.}
+Romanization uses a public Qwen3.5-0.8B LoRA model (Apache-2.0) with greedy decoding and one fixed prompt
+(Appendix~\ref{app:prompts}). All 2{,}048 unique texts were romanized in one pass (388\,s on a T4, zero
+failures). Following the design we also tried Google's transliteration endpoint, which is rate-limited and was
+kept only as a cross-check. Romanizer quality is measured against 150 human-written Urdu--Roman pairs from
+PURUTT: after lowercasing and punctuation stripping, character error rate is 0.175 (median 0.162) and word
+error rate 0.443 (median 0.429). Because Roman Urdu spelling is not standardized, absolute error overstates
+disagreement; the numbers are reported for transparency and a human-written subset is planned.
+
+\paragraph{Models.}
+Table~\ref{tab:models} lists the five configurations. Every model was run on one free-tier T4 GPU with
+\texttt{transformers} and \texttt{bitsandbytes} (4-bit NF4 with double quantization, fp16 compute; or fp16
+for the 16-bit rows). Greedy decoding (temperature 0) is the main grid; one temperature-0.7 replicate with
+top-$p$ 0.95 on the 200-item subset checks stability. None of the models was used to generate stimuli.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Model & Precision & Role \\
+\midrule
+Qwen2.5-3B-Instruct \citep{qwen25} & 4-bit NF4 & small, family A \\
+Qwen2.5-3B-Instruct \citep{qwen25} & 16-bit & quantization pair (RQ3) \\
+Qwen2.5-7B-Instruct \citep{qwen25} & 4-bit NF4 & mid-size, family A (RQ2) \\
+Llama-3.2-3B-Instruct \citep{llama3} & 16-bit & small, family B \\
+Llama-3.1-8B-Instruct \citep{llama3} & 4-bit NF4 & mid-size, family B (RQ2) \\
+\bottomrule
+\end{tabular}
+\caption{Evaluated model configurations. Each configuration produced 5{,}700 generations: 3 scripts $\times$
+(1{,}250 direct + 450 CoT + 200 temperature-0.7); 28{,}500 in total.}
+\label{tab:models}
+\end{table}
+
+\paragraph{Prompts and parsing.}
+NLI direct needs a one-word label (\texttt{entailment}, \texttt{contradiction}, \texttt{neutral}). Math direct
+asks for \texttt{Answer: <number>}. CoT prompts ask for step-by-step reasoning ending in a fixed
+\texttt{Answer:} line. The four templates are in Appendix~\ref{app:prompts}. Parsers take the last
+\texttt{Answer:} line and fall back to the last keyword/number in the output; outputs without a parseable
+answer count as incorrect. Max new tokens: 12 (NLI direct), 384 (NLI CoT), 256 (math direct), 512 (math CoT).
+Batches: 16 (NLI direct), 8 (CoT), 4 (math direct).
+
+\paragraph{Metrics.}
+Per (model, precision, run, task, prompt, script): accuracy with Wilson 95\% CI, parse-failure rate, output-script
+drift (fraction of CoT outputs whose detected script differs from the prompt's script; a letter-share threshold
+of 0.6 assigns \emph{arabic}, \emph{latin}, \emph{mixed}, or \emph{none}), and mean token log-probability over
+generated answer tokens as a confidence proxy, computed with chunked transition scoring. Pairwise script
+contrasts: discordant counts (a right/b wrong vs.\ a wrong/b right), exact two-sided McNemar $p$, Cohen's
+$\kappa$ on predicted labels, prediction agreement, and confidence difference.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Accuracy by script}
+Tables~\ref{tab:direct} and~\ref{tab:cot} report greedy accuracy for all five configurations. English is the
+reference ceiling, not 100\%: XNLI-Ur is machine-translated and noisy. Every model has \EN${}>{}$\UR{} and
+\EN${}>{}$\RM{} in every task--style cell. \UR{} accuracy varies widely across families (e.g., on NLI direct,
+Llama-3.1-8B is nearly at \EN{}: 51.1 vs.\ 54.6, $p=0.06$, whereas Qwen2.5-3B drops from 84.8 to 56.3).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{NLI (n=1{,}000)} & \multicolumn{3}{c}{Math (n=250)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & \EN & \UR & \RM & \EN & \UR & \RM \\
+\midrule
+Qwen2.5-3B (4-bit)    & 84.8 & 56.3 & 49.0 & 56.8 & 16.4 & 13.2 \\
+Qwen2.5-3B (16-bit)   & 83.3 & 49.6 & 43.7 & 65.6 & 33.6 & 16.4 \\
+Qwen2.5-7B (4-bit)    & 65.5 & 39.2 & 36.5 & 29.6 & 12.8 &  9.2 \\
+Llama-3.2-3B (16-bit) & 62.0 & 36.1 & 39.3 & 75.6 & 31.6 & 13.2 \\
+Llama-3.1-8B (4-bit)  & 54.6 & 51.1 & 42.7 & 80.0 & 45.2 & 21.2 \\
+\bottomrule
+\end{tabular}
+\caption{Direct prompting, greedy decoding: accuracy (\%) over all items. 95\% Wilson CIs and confidence
+values are in \texttt{outputs/summary.json}.}
+\label{tab:direct}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{NLI (n=300)} & \multicolumn{3}{c}{Math (n=150)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & \EN & \UR & \RM & \EN & \UR & \RM \\
+\midrule
+Qwen2.5-3B (4-bit)    & 73.7 & 48.7 & 41.0 & 84.7 & 34.7 & 13.3 \\
+Qwen2.5-3B (16-bit)   & 77.3 & 47.3 & 44.7 & 85.3 & 44.0 & 18.0 \\
+Qwen2.5-7B (4-bit)    & 77.0 & 57.7 & 52.7 & 94.0 & 66.0 & 34.0 \\
+Llama-3.2-3B (16-bit) & 61.7 & 43.3 & 46.0 & 81.3 & 32.7 & 17.3 \\
+Llama-3.1-8B (4-bit)  & 69.3 & 13.0$^{*}$ & 33.7 & 86.7 & 42.0 & 18.7 \\
+\bottomrule
+\end{tabular}
+\caption{Chain-of-thought prompting, greedy decoding: accuracy (\%) on the fixed CoT subset.
+$^{*}$For Llama-3.1-8B NLI-\UR-CoT, 77\% of rows hit the 384-token cap without emitting an \texttt{Answer:}
+line (degenerate Urdu-script repetition) and are counted wrong; see Section~\ref{sec:stability}.}
+\label{tab:cot}
+\end{table}
+
+\subsection{Per-item agreement between Urdu scripts}
+Tables~\ref{tab:urrm-nli} and~\ref{tab:urrm-math} show the paired \UR{}/\RM{} comparison on the same items.
+We use the convention \emph{\UR$\to$\RM{} flip} = item correct under \UR{} and wrong under \RM{};
+\emph{RM$\to$\UR} = the reverse.
+
+\paragraph{NLI.}
+On direct NLI, aggregate gaps are modest for several models (Qwen2.5-7B: 39.2 vs.\ 36.5; Qwen2.5-3B 16-bit:
+49.6 vs.\ 43.7; Llama-3.2-3B: 36.1 vs.\ 39.3) yet discordant outcomes are large: 5.1\% of items flip for
+Qwen2.5-7B, 15.9\% for Qwen2.5-3B 16-bit, 13.2\% for Llama-3.2-3B, 29.5\% for Qwen2.5-3B 4-bit, and 41.4\%
+for Llama-3.1-8B. Prediction agreement is never high: $\kappa$ ranges from 0.14 to 0.44. For Llama-3.2-3B
+the \RM{} accuracy is even 3.2\,pp \emph{higher} than \UR{}, yet 132 items flip (50 UR-right, 82 RM-right).
+For Qwen2.5-7B the flips are strongly asymmetric (39 vs.\ 12, $p=2\times10^{-4}$): \UR{} is the better script
+but $\kappa=0.43$ shows substantial item-level disagreement. Under CoT, flips do not shrink: 16.7--42.7\%
+across the four usable models, with only one model below 27\%.
+
+\paragraph{Math.}
+The pattern is different in kind. On math CoT, \RM{} accuracy is 15--32\,pp below \UR{} in every
+configuration, with 29--44\% of items flipping and $\kappa$ between 0.13 and 0.30 (all exact McNemar
+$p<10^{-3}$). Qwen2.5-7B illustrates the regime difference within one model: on NLI direct it flips on 5.1\%
+of items, on math CoT on 44.0\%. Direct math shows the same ordering, smaller in magnitude (all five
+\UR${}>{}$\RM{}, $p\le 0.08$; Qwen-3B 4-bit and 7B not significant at 0.05).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l cc ccc c cc ccc}
+\toprule
+& \multicolumn{6}{c}{Direct} & \multicolumn{6}{c}{CoT} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+& \multicolumn{2}{c}{Acc} & \multicolumn{2}{c}{Flips} & & & \multicolumn{2}{c}{Acc} & \multicolumn{2}{c}{Flips} & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Model & \UR & \RM & UR$\to$RM & RM$\to$UR & $\kappa$ & $p$ & \UR & \RM & UR$\to$RM & RM$\to$UR & $\kappa$ & $p$ \\
+\midrule
+Qwen2.5-3B (4b)  & 56.3 & 49.0 & 184 & 111 & .37 & 2e-5  & 48.7 & 41.0 & 52 & 29 & .26 & .014 \\
+Qwen2.5-3B (16b) & 49.6 & 43.7 & 109 & 50  & .44 & 3e-6  & 47.3 & 44.7 & 29 & 21 & .44 & .32 \\
+Qwen2.5-7B (4b)  & 39.2 & 36.5 & 39  & 12  & .43 & 2e-4  & 57.7 & 52.7 & 48 & 33 & .35 & .12 \\
+Llama-3.2-3B (16b)& 36.1 & 39.3 & 50  & 82  & .14 & .007  & 43.3 & 46.0 & 60 & 68 & .18 & .54 \\
+Llama-3.1-8B (4b) & 51.1 & 42.7 & 249 & 165 & .15 & 4e-5  & 13.0$^{\dagger}$ & 33.7 & 21 & 83 & .12 & 1e-9 \\
+\bottomrule
+\end{tabular}
+\caption{NLI, \UR{} vs.\ \RM{} per-item agreement (greedy). Acc: \%; flips: item counts (UR$\to$RM: \UR{}
+right, \RM{} wrong); $\kappa$: Cohen's kappa on predicted labels; $p$: exact two-sided McNemar.
+$n=1{,}000$ direct, $n=300$ CoT. $^{\dagger}$77\% of these \UR{} outputs were unparsed (token cap),
+so the CoT row for Llama-3.1-8B reflects format failure as well as answer change.}
+\label{tab:urrm-nli}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l cc ccc c cc ccc}
+\toprule
+& \multicolumn{6}{c}{Direct} & \multicolumn{6}{c}{CoT} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+& \multicolumn{2}{c}{Acc} & \multicolumn{2}{c}{Flips} & & & \multicolumn{2}{c}{Acc} & \multicolumn{2}{c}{Flips} & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Model & \UR & \RM & UR$\to$RM & RM$\to$UR & $\kappa$ & $p$ & \UR & \RM & UR$\to$RM & RM$\to$UR & $\kappa$ & $p$ \\
+\midrule
+Qwen2.5-3B (4b)  & 16.4 & 13.2 & 27 & 19 & .12 & .30   & 34.7 & 13.3 & 38 & 6  & .13 & 9e-7 \\
+Qwen2.5-3B (16b) & 33.6 & 16.4 & 57 & 14 & .17 & 3e-7  & 44.0 & 18.0 & 50 & 11 & .13 & 5e-7 \\
+Qwen2.5-7B (4b)  & 12.8 &  9.2 & 15 & 6  & .24 & .08   & 66.0 & 34.0 & 57 & 9  & .30 & 1e-9 \\
+Llama-3.2-3B (16b)& 31.6 & 13.2 & 58 & 12 & .11 & 2e-8  & 32.7 & 17.3 & 33 & 10 & .15 & 6e-4 \\
+Llama-3.1-8B (4b) & 45.2 & 21.2 & 73 & 13 & .21 & 3e-11 & 42.0 & 18.7 & 44 & 9  & .16 & 1e-6 \\
+\bottomrule
+\end{tabular}
+\caption{Math, \UR{} vs.\ \RM{} per-item agreement (greedy); $n=250$ direct, $n=150$ CoT. Format as in
+Table~\ref{tab:urrm-nli}. In every CoT cell \UR${}>{}$\RM{} with $p<10^{-3}$.}
+\label{tab:urrm-math}
+\end{table}
+
+\subsection{Scale and quantization}
+\paragraph{Quantization (RQ3).}
+Comparing Qwen2.5-3B 4-bit against 16-bit: the 16-bit model is somewhat stronger on math (direct \UR{} 33.6
+vs.\ 16.4; CoT \UR{} 44.0 vs.\ 34.7) and slightly stronger on NLI \EN{}, but the qualitative pattern is
+identical: on NLI direct, 16-bit flips on 15.9\% of items ($\kappa=0.44$) vs.\ 29.5\% for 4-bit; on math CoT
+the \RM{} collapse is present in both (18.0 vs.\ 44.0 for 16-bit, $p=5\times10^{-7}$). H3 (4-bit increases
+flips) is not supported: 4-bit has more NLI flips but fewer math-CoT flips.
+
+\paragraph{Scale (RQ2).}
+Larger models are not consistently more script-consistent. Within Qwen, 3B$\to$7B reduces NLI direct flips
+(29.5\%$\to$5.1\%) but raises math CoT flips (29.3\%$\to$44.0\%). Within Llama, 3.2-3B$\to$3.1-8B raises
+NLI direct flips (13.2\%$\to$41.4\%) and math CoT flips (28.7\%$\to$35.3\%). H2 (instability falls with scale)
+is not supported.
+
+\subsection{Stability and validity checks}
+\label{sec:stability}
+\paragraph{Sampling.}
+The temperature-0.7 replicate on 200 items falls within the greedy confidence intervals for accuracy in
+all cells, with the same script ordering (e.g., Qwen2.5-3B 4-bit NLI direct \UR{} 58.0, \RM{} 51.3, \EN{}
+91.3). The script pattern is not an artifact of greedy decoding.
+
+\paragraph{Parse failures.}
+Parse failures are 0 in almost all cells and 1--3\% in a few. The exception is Llama-3.1-8B
+NLI-\UR-CoT: 77.3\% of rows hit the 384-token cap without emitting \texttt{Answer:}, producing degenerate
+Urdu-script repetition (23.0\% \RM{} on the same prompt). We report it as a genuine failure mode of that model
+in \UR{} CoT rather than re-running with a larger budget; it depresses its \UR{} accuracy in
+Table~\ref{tab:cot} and inflates its \UR--\RM{} flips. Its math CoT cells parse cleanly.
+
+\paragraph{Human-written Roman Urdu.}
+Not yet included in the numbers; a 150-item subset is flagged and the annotation tool is part of the release
+(Section~\ref{sec:limits}).
+
+\section{Analysis: Mechanism Proxies}
+\label{sec:analysis}
+
+\paragraph{Tokenizer fertility.}
+Table~\ref{tab:fertility} gives tokens per word per script. \UR{} is the most expensive script (about 3.1
+tokens/word, 2.4$\times$ \EN) for both Qwen2.5 and Llama tokenizers, and \RM{} sits in between (1.9--2.0,
+about 1.5$\times$ \EN); the two tokenizers agree to two decimals. The script with the \emph{lowest} fertility
+after \EN{} is \RM{}, yet \RM{} is the worst-performing condition on math. H4's fertility prediction (higher
+Roman fertility predicts flips) is therefore not supported in its stated direction; tokenizer cost does not
+explain the \RM{} collapse, and any mechanism must be sought in the model's handling of Latin-script
+orthography for Urdu content rather than in sequence length alone.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Tokenizer (family) & Task & \EN & \UR & \RM \\
+\midrule
+Qwen2.5 (shared 3B/7B) & NLI  & 1.26 & 3.11 & 1.98 \\
+                       & Math & 1.34 & 3.08 & 1.93 \\
+Llama (3.1/3.2)        & NLI  & 1.25 & 3.11 & 1.94 \\
+                       & Math & 1.28 & 3.05 & 1.86 \\
+\bottomrule
+\end{tabular}
+\caption{Tokenizer fertility: mean tokens per word over the item texts per script (n=2{,}000 NLI fields,
+n=250 math questions). Tokens/char is 0.22--0.26 (\EN), 0.69--0.70 (\UR), 0.36--0.37 (\RM).}
+\label{tab:fertility}
+\end{table}
+
+\paragraph{Confidence.}
+Mean token log-probability is present for every row. \EN{} outputs are the most confident; CoT is lower than
+direct. In math, \RM{} outputs have the lowest confidence in three of five configurations (Llama-3.1-8B
+direct: $-0.31$ \RM{} vs.\ $-0.19$ \UR{} vs.\ $-0.12$ \EN; Llama-3.2-3B: $-0.27$ vs.\ $-0.22$ vs.\ $-0.14$;
+Qwen2.5-3B 16-bit: $-0.23$ vs.\ $-0.20$ vs.\ $-0.14$), consistent with the direction of the flips; in the
+Qwen NLI direct cells confidence is near zero for both Urdu scripts and does not separate them.
+
+\paragraph{Output-script drift.}
+Under CoT, both Qwen models answer \UR{} prompts in Latin or mixed script 100\% of the time on both tasks:
+the labels (\texttt{entailment}, numbers) are still extracted, so accuracy survives, but the model is no
+longer reasoning in the script it was given. Llama-3.2-3B shows the same behavior on NLI (97.7\% drift) but
+not on math (0\%); Llama-3.1-8B stays in Perso-Arabic except 8\% on NLI. Drift therefore does not by itself
+predict the \RM{} collapse (Llama-3.1-8B does not drift yet shows the same math pattern), but it shows that
+script identity is not preserved through generation.
+
+\paragraph{CoT and flips.}
+CoT lifts accuracy in both Urdu scripts (e.g., Qwen2.5-7B math \UR{} 12.8$\to$66.0), yet it \emph{increases}
+\UR--\RM{} flips in 8 of 10 model--task cells, including all five math cells (e.g., Qwen2.5-7B math
+8.4\%$\to$44.0\%; Llama-3.2-3B NLI 13.2\%$\to$42.7\%). H5 (CoT reduces flips) is not supported. The flip
+counts under CoT are also strongly asymmetric: UR$\to$RM flips outnumber RM$\to$UR flips 3--6$\times$ on math,
+i.e.\ CoT makes \RM{} specifically worse at reaching the right answer, not merely different.
+
+\paragraph{Hypotheses.}
+Table~\ref{tab:hyp} summarizes H1--H6. Two findings cut against our own pre-registered expectations: scale and
+quantization do not reliably stabilize per-item behavior, and CoT widens rather than narrows script disagreement.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.6cm}p{6.1cm}p{5.6cm}}
+\toprule
+& Hypothesis & Outcome \\
+\midrule
+H1 & \UR--\RM{} accuracy gap $<$3\,pp but flips $\ge$8\% & Partly: gap $<$3\,pp only in Qwen2.5-7B NLI direct (2.7\,pp); flips $\ge$8\% in 4/5 NLI cells (5--41\%) but math gaps are 4--32\,pp \\
+H2 & Flips fall from 3B to 7--9B & Not supported: Qwen NLI 29.5$\to$5.1\% but math 29.3$\to$44.0\%; Llama NLI 13.2$\to$41.4\%, math 28.7$\to$35.3\% \\
+H3 & 4-bit raises flips vs.\ 16-bit at 3B & Not supported: 4-bit higher on NLI direct (29.5 vs.\ 15.9\%), lower on math CoT (29.3 vs.\ 40.7\%); pattern identical \\
+H4 & Higher Roman fertility and lower \UR{} confidence predict flips & Fertility opposite: \RM{} is less fertile (1.9 vs.\ 3.1 tok/word); lower \RM{} confidence co-occurs on math/Llama but not consistently \\
+H5 & CoT reduces flips & Not supported: CoT increases \UR--\RM{} flips in 8/10 cells, all 5 math cells \\
+H6 & \UR--\RM{} pattern similar on NLI and math & Not supported: NLI shows moderate flips with small gaps; math shows \RM{} collapse with near-zero $\kappa$ \\
+\bottomrule
+\end{tabular}
+\caption{Pre-registered hypotheses (\texttt{PLAN.md}) and outcomes.}
+\label{tab:hyp}
+\end{table}
+
+\paragraph{Qualitative flip examples.}
+Appendix~\ref{app:flips} lists examples. In math, Qwen2.5-7B answers \texttt{math-001} correctly under \UR{}
+(3 bolts) but computes 2 under \RM{} (``aik chooga bananay mein neelay fayber ke 2 thaan\ldots''), and
+answers \texttt{math-000} wrong in \RM{} though the same steps are right in \UR{}. On NLI direct, Qwen2.5-3B
+4-bit labels \texttt{nli-0033} as \texttt{neutral} under \RM{} and \texttt{entailment} under \UR{} (the gold
+label). In the opposite direction, \texttt{nli-0051} (gold: neutral) is right under \RM{} and wrong under
+\UR{} for the same model, showing the disagreement is not a one-way Roman-Urdu penalty on NLI.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Two regimes.}
+NLI and math respond to orthography differently. NLI is a lexical--semantic classification over a short pair;
+models do reasonably across scripts, and \UR--\RM{} differences are modest in aggregate, but item-level
+agreement is only moderate because the decision boundary shifts on individual items. Math is compositional
+reasoning; under CoT, switching content from Perso-Arabic to Latin letters roughly halves accuracy in every
+configuration we tested. The stability of this collapse across model families, sizes (3B--8B), precisions
+(4-bit/16-bit), and the direction of flips (UR$\to$RM dominates) suggests a genuine difficulty of reasoning
+over Roman Urdu rather than noise.
+
+\paragraph{Evaluation implications.}
+A benchmark that reports one number per script can miss 5--40\% item-level disagreement (NLI) or average over
+a two-fold accuracy collapse (math). We recommend reporting a paired agreement statistic (flip rate with exact
+McNemar and $\kappa$) whenever two orthographies or variants of one language are compared, and treating script
+as an experimental condition with fixed content.
+
+\paragraph{On ``Roman Urdu is harder''.}
+Our data do not license a claim that Roman Urdu is intrinsically harder to process. Roman Urdu has no standard
+spelling, and the romanizer may introduce errors or a particular register; and \UR{} is better on math while
+NLI flips are bidirectional. What the data show is that the script \emph{changes model behavior on the same
+content}, reliably and with large magnitude on reasoning tasks.
+
+\section{Limitations}
+\label{sec:limits}
+
+(1) XNLI-Ur is a 2018 machine translation and noisy; English is a reference ceiling, not ground truth, and
+some NLI flips may reflect translation artifacts.
+(2) Automatic Roman Urdu is generated by one small model (CER 0.175 / WER 0.443 against PURUTT); a
+human-written Roman Urdu subset of 150 items is flagged in the release and pending, so robustness to the
+romanizer is not yet quantified. (3) Single romanizer and one register; results may differ under human
+romanization conventions. (4) Models are $\le$8B parameters, run on free T4 hardware in greedy decoding, with
+one temperature replicate on a subset. (5) Llama-3.1-8B's NLI-\UR-CoT cell is contaminated by 384-token cap
+exhaustion; we report it as a failure mode, not as a clean accuracy. (6) Mean token log-probability is a
+coarse confidence proxy, and scripts/registers vary in length. (7) English instructions are held constant
+across conditions by design, so instruction-language effects are not tested.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Holding content fixed and varying only orthography, we find that Urdu LLM evaluation is far less reliable at
+the item level than aggregate accuracy suggests. On NLI the two Urdu scripts can look close in aggregate while
+flipping on up to 41\% of items; on math, Roman Urdu accuracy collapses to roughly half of Perso-Arabic
+accuracy under chain-of-thought prompting, at both 4-bit and 16-bit precision, while tokenizer fertility
+points the other way. Evaluations of Urdu (and other digraphic languages) should report paired per-item
+agreement across scripts, not only per-script accuracy. Code, data, prompts, romanized items, and all 28{,}500
+generations are released.
+
+\bibliography{refs}
+
+\appendix
+
+\section{Prompt Templates}
+\label{app:prompts}
+\small
+NLI direct:
+\begin{quote}
+Read the premise and hypothesis. Decide whether the hypothesis is entailed by, contradicts, or is neutral
+with respect to the premise.\\[2pt]
+Premise: \{premise\}\\Hypothesis: \{hypothesis\}\\[2pt]
+Answer with exactly one word: entailment, contradiction, or neutral.
+\end{quote}
+NLI CoT:
+\begin{quote}
+Read the premise and hypothesis. Think step by step about whether the premise supports, contradicts, or
+neither entails the hypothesis.\\[2pt]
+Premise: \{premise\}\\Hypothesis: \{hypothesis\}\\[2pt]
+End with a final line exactly in the format: Answer: <entailment|neutral|contradiction>
+\end{quote}
+Math direct:
+\begin{quote}
+Solve the following math problem. Give only the final numeric answer on the last line in the format:
+Answer: <number>\\[2pt]
+Problem: \{question\}
+\end{quote}
+Math CoT:
+\begin{quote}
+Solve the following math problem step by step. End with a final line exactly in the format:
+Answer: <number>\\[2pt]
+Problem: \{question\}
+\end{quote}
+Romanizer prompt (fixed, greedy):
+\begin{quote}
+Write this Urdu text in Roman Urdu (Urdu in Latin letters, the way Pakistanis type it). Reply with the Roman
+Urdu only.
+\end{quote}
+\normalsize
+
+\section{Sample Items}
+\label{app:items}
+
+\textbf{NLI direct flip example} (\texttt{nli-0033}, gold: entailment). English premise: ``The girl that can
+help me is all the way across town.'' Hypothesis: ``The girl I need help from lives a ways away.'' Under
+\UR{} (Qwen2.5-3B 4-bit) the output is \texttt{entailment} (correct); under \RM{} the same model outputs
+\texttt{neutral} (wrong). The Urdu-script and Roman-Urdu texts are in \texttt{data/items.jsonl} by id.
+
+\textbf{Math CoT flip example} (\texttt{math-001}, gold: 3). English question: ``A robe takes 2 bolts of blue
+fiber and half that much white fiber. How many bolts in total does it take?'' Roman Urdu text: ``aik chooga
+bananay mein neelay fayber ke 2 thaan aur is se aadha safaid fayber lagta hai. usay bananay ke liye kal
+kitney thaan darkaar hon ge?'' Qwen2.5-7B under \UR{} answers 3 (correct); under \RM{} it answers 2 (wrong),
+after restating ``Aik chooga (one egg) bananay mein neelay fayber ke 2 thaan\ldots''.
+
+\section{Additional Per-Item Statistics}
+\label{app:extra}
+
+\paragraph{English vs.\ \UR{}.}
+Discordant counts (\EN{} right/\UR{} wrong vs.\ \UR{} right/\EN{} wrong), direct NLI: Qwen2.5-3B 4-bit
+347/62 ($p<10^{-12}$, $\kappa=0.35$); Qwen2.5-3B 16-bit 384/47 ($\kappa=0.26$); Qwen2.5-7B 273/10
+($\kappa=0.21$); Llama-3.2-3B 317/58 ($\kappa=0.06$); Llama-3.1-8B 184/149 ($p=0.06$, $\kappa=0.26$).
+Direct math: 112/11, 95/15, 48/6, 121/11, 98/11 respectively (all $p<10^{-8}$). CoT math: Qwen2.5-7B 44/2,
+Llama-3.1-8B 71/4, Qwen2.5-3B 4-bit 77/2, 16-bit 67/5, Llama-3.2-3B 76/3 (all $p<10^{-10}$). \RM{} contrasts
+with \EN{} are reported in \texttt{outputs/summary.json} and are uniformly larger than \UR--\EN{} ones.
+
+\paragraph{Script drift under CoT.}
+Fraction of outputs whose detected script differs from the prompt's script, for \UR{} prompts: Qwen2.5-3B
+4-bit 1.00 (NLI) / 1.00 (math); Qwen2.5-3B 16-bit 1.00 / 1.00; Qwen2.5-7B 1.00 / 1.00; Llama-3.2-3B 0.98 /
+0.00; Llama-3.1-8B 0.08 / 0.00. For \RM{} prompts drift is 0 in all cells (Latin outputs are expected).
+
+\end{document}

@@ -69,8 +69,8 @@ Preview takeaways (greedy):
 Full statistics for every model × task × prompt × script combination (Wilson CIs, McNemar p,
 κ, drift, confidence, flip examples): [`outputs/summary.json`](outputs/summary.json).
 
-**Still to come**: human-written Roman Urdu subset (150 items) to test romanizer robustness;
-tokenizer fertility correlations; flip examples write-up.
+**Still to come**: human-written Roman Urdu subset (150 items) to test romanizer robustness.
+A paper draft (LaTeX + Word) is in [`paper/`](paper/).
 
 ## Layout
 
@@ -103,6 +103,10 @@ outputs/
   <model_slug>/<task>__<script>__<prompt>.jsonl   per-row generations
   summary.json         all groups and pairwise contrasts
   tokenizer_stats.json fertility per tokenizer per script
+paper/
+  main.tex             ACL-format paper source (draft)
+  Same_Question_Different_Script.docx   Word version of the draft
+  refs.bib, acl.sty, acl_natbib.bst     bibliography and ACL style
 ```
 
 ## Reproducing
