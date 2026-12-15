@@ -2,8 +2,8 @@
 
 **Per-item reliability of Urdu LLM evaluation across Perso-Arabic and Roman orthography**
 
-> Work in progress (last updated 2026-12-15). 3 of 5 model configurations are evaluated;
-> preview numbers below will be finalized as the grid completes.
+> Work in progress (last updated 2026-12-15). All 5 model configurations are evaluated
+> (28,500 predictions); the human-written Roman Urdu subset is still pending.
 
 ## What this is
 
@@ -33,37 +33,44 @@ Pre-registered hypotheses H1–H6 and the full design: [PLAN.md](PLAN.md).
 
 Direct prompt, all 1,000 NLI / 250 math items per script:
 
-| Model (4-bit) | NLI EN | NLI UR | NLI RM | Math EN | Math UR | Math RM |
+| Model (precision) | NLI EN | NLI UR | NLI RM | Math EN | Math UR | Math RM |
 |---|---|---|---|---|---|---|
-| Qwen2.5-7B-Instruct | 65.5 | 39.2 | 36.5 | 29.6 | 12.8 | 9.2 |
-| Llama-3.1-8B-Instruct | 54.6 | 51.1 | 42.7 | 80.0 | 45.2 | 21.2 |
-| Qwen2.5-3B-Instruct | 84.8 | 56.3 | 49.0 | 56.8 | 16.4 | 13.2 |
+| Qwen2.5-7B-Instruct (4-bit) | 65.5 | 39.2 | 36.5 | 29.6 | 12.8 | 9.2 |
+| Llama-3.1-8B-Instruct (4-bit) | 54.6 | 51.1 | 42.7 | 80.0 | 45.2 | 21.2 |
+| Qwen2.5-3B-Instruct (4-bit) | 84.8 | 56.3 | 49.0 | 56.8 | 16.4 | 13.2 |
+| Qwen2.5-3B-Instruct (16-bit) | 83.3 | 49.6 | 43.7 | 65.6 | 33.6 | 16.4 |
+| Llama-3.2-3B-Instruct (16-bit) | 62.0 | 36.1 | 39.3 | 75.6 | 31.6 | 13.2 |
 
 Chain-of-thought, fixed subset (300 NLI / 150 math per script):
 
-| Model (4-bit) | NLI EN | NLI UR | NLI RM | Math EN | Math UR | Math RM |
+| Model (precision) | NLI EN | NLI UR | NLI RM | Math EN | Math UR | Math RM |
 |---|---|---|---|---|---|---|
-| Qwen2.5-7B-Instruct | 77.0 | 57.7 | 52.7 | 94.0 | 66.0 | 34.0 |
-| Llama-3.1-8B-Instruct | 69.3 | 13.0* | 33.7 | 86.7 | 42.0 | 18.7 |
-| Qwen2.5-3B-Instruct | 73.7 | 48.7 | 41.0 | 84.7 | 34.7 | 13.3 |
+| Qwen2.5-7B-Instruct (4-bit) | 77.0 | 57.7 | 52.7 | 94.0 | 66.0 | 34.0 |
+| Llama-3.1-8B-Instruct (4-bit) | 69.3 | 13.0* | 33.7 | 86.7 | 42.0 | 18.7 |
+| Qwen2.5-3B-Instruct (4-bit) | 73.7 | 48.7 | 41.0 | 84.7 | 34.7 | 13.3 |
+| Qwen2.5-3B-Instruct (16-bit) | 77.3 | 47.3 | 44.7 | 85.3 | 44.0 | 18.0 |
+| Llama-3.2-3B-Instruct (16-bit) | 61.7 | 43.3 | 46.0 | 81.3 | 32.7 | 17.3 |
 
-\* 77% of Llama's NLI-UR-CoT rows hit the 384-token cap without ever emitting an answer
+\* 77% of Llama-3.1-8B's NLI-UR-CoT rows hit the 384-token cap without ever emitting an answer
 (degenerate Urdu-script repetition); counted as incorrect.
 
 Preview takeaways (greedy):
 
-- English strongly beats both Urdu conditions on every task and model.
-- UR vs RM: aggregate NLI accuracy is close but per-item flips are real (κ 0.15–0.43).
-- On math CoT, Roman Urdu collapses to roughly half of Urdu-script accuracy (UR ≫ RM, p < 1e-4
-  on all three models).
-- Under CoT, both Qwen models answer Urdu-script prompts in Latin/mixed script 100% of the time.
+- English beats both Urdu conditions on every task and model.
+- UR vs RM: aggregate NLI accuracy is close in some models but per-item flips are real
+  (κ 0.06–0.44); no model has κ > 0.5 on NLI direct UR vs RM.
+- On math, Roman Urdu is below Urdu script on all five configs, both direct and CoT
+  (CoT UR vs RM exact McNemar p < 1e-3 on every model; e.g. Qwen2.5-7B 57-vs-9, Llama-3.1-8B
+  44-vs-9, Qwen2.5-3B 4-bit 38-vs-6, Qwen2.5-3B 16-bit 50-vs-11, Llama-3.2-3B 33-vs-10 flips).
+- fp16 vs 4-bit at 3B: same qualitative pattern (Roman-Urdu math collapse persists at 16-bit).
+- Under CoT, both Qwen models answer Urdu-script prompts in Latin/mixed script 100% of the time;
+  Llama-3.2-3B does so on NLI (98%) but not math (0%); Llama-3.1-8B stays in script.
 
 Full statistics for every model × task × prompt × script combination (Wilson CIs, McNemar p,
 κ, drift, confidence, flip examples): [`outputs/summary.json`](outputs/summary.json).
 
-**Still to come**: `Qwen2.5-3B-Instruct` 16-bit and `Llama-3.2-3B-Instruct` 16-bit (quantization
-check, RQ3); human-written Roman Urdu subset (150 items) to test romanizer robustness; tokenizer
-fertility correlations.
+**Still to come**: human-written Roman Urdu subset (150 items) to test romanizer robustness;
+tokenizer fertility correlations; flip examples write-up.
 
 ## Layout
 
