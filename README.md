@@ -89,11 +89,14 @@ code/
   build_annotator.py   builds tools/annotate.html for the 150-item human subset
   apply_human.py       merges the annotator export into data/items_human.jsonl
   test_prompts.py      unit tests for parsers and script detection
+scripts/
+  verify_paper_numbers.py  recomputes every number in the paper from outputs/summary.json and raw JSONL
 data/
   items.jsonl          1,250 items with en / ur / roman fields
   pilot_ids.json (50), cot_ids.json (450), temp_ids.json (200)
   purutt_eval.json     150 PURUTT human Urdu-Roman pairs (romanizer validation)
   human_sample.json    150-item annotation template (100 NLI + 50 math)
+  roman_cache.jsonl     texts returned by the Google romanizer before rate-limiting (provenance only)
 tools/
   annotate.html        mobile annotator for hand-written Roman Urdu
   kaggle_grid.ipynb    single-commit Kaggle notebook running the whole grid
@@ -103,9 +106,13 @@ outputs/
   <model_slug>/<task>__<script>__<prompt>.jsonl   per-row generations
   summary.json         all groups and pairwise contrasts
   tokenizer_stats.json fertility per tokenizer per script
+outputs_pilot/
+  outputs/romanizer_purutt.jsonl   romanizer predictions on the 150 PURUTT pairs (CER/WER check)
 paper/
   main.tex             ACL-format paper source (draft)
-  Same_Question_Different_Script.docx   Word version of the draft
+  main.pdf             compiled draft
+  Same_Question_Different_Script.docx   Word version, rebuilt from main.tex by build_docx.py
+  build_docx.py        main.tex + refs.bib -> docx (standard library only)
   refs.bib, acl.sty, acl_natbib.bst     bibliography and ACL style
 ```
 
@@ -146,4 +153,4 @@ here for research reproducibility with the same terms. XNLI's Urdu split is mach
 model-generated (CER 0.175 / WER 0.443 vs. 150 human PURUTT references); the human-written
 subset is still pending.
 
-Author: Rana Zaid (GitHub: [RanaZaid26194](https://github.com/RanaZaid26194))
+Author: Muhammad Zaid Mehmood (GitHub: [RanaZaid26194](https://github.com/RanaZaid26194))
