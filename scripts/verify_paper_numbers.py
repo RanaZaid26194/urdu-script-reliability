@@ -543,7 +543,7 @@ def main():
         v = it["ur"]
         ur_texts.update([v] if isinstance(v, str) else [x for x in v.values() if x])
     check_text("Design: unique Urdu texts romanized", "2,042 unique texts",
-               "All 2,042 unique texts were romanized in one pass",
+               "All 2,042 unique texts were romanized with the same model and prompt, in two passes (the original items first, 388 s on a T4, then the replacement items; zero failures)",
                f"{len(ur_texts)} unique UR strings in items.jsonl", len(ur_texts) == 2042)
     roman_nonempty = sum(1 for it in items for v in it["roman"].values() if v.strip())
     add("Design: romanized items present",

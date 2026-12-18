@@ -57,7 +57,9 @@ fig.tight_layout(w_pad=1.0); save(fig,'fig_nli_direct')
 
 # ---- math CoT
 fig,(a,b2)=plt.subplots(1,2,figsize=(6.3,1.95),gridspec_kw={'width_ratios':[1.5,1]})
-acc_dots(a,'math','cot'); a.set_ylim(0,105); legend(a,'upper right'); panel(a,'(a)')
+acc_dots(a,'math','cot'); a.set_ylim(0,105); panel(a,'(a)')
+h=[Line2D([],[],marker=MK[k],color=COL[k],ls='',ms=4.2,label=NAME[k]) for k in ('en','ur','roman')]
+a.legend(handles=h,ncol=3,fontsize=6.8,frameon=False,loc='lower right',bbox_to_anchor=(1.0,1.0),handletextpad=0.2,columnspacing=1.0)
 for i,(m,bt,_) in enumerate(CONFIGS):
     r=g(m,bt,'math','cot','roman')['acc']/g(m,bt,'math','cot','ur')['acc']
     b2.plot(i,r,'^',color=COL['roman'],ms=4.4); b2.text(i+0.12,r,f'{r:.2f}',fontsize=6.4,va='center',ha='left')
