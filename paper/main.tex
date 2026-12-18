@@ -651,6 +651,21 @@ a human-written Roman Urdu subset (150 items) is flagged in the release and stil
 
 \appendix
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_flip_direction.pdf}
+  \caption{Direction of the \UR--\RM{} flips. Squares are items \UR{} gets right and \RM{} wrong, triangles the reverse, as a share of all items in the cell. (a) NLI with direct prompting. (b) Math with chain-of-thought prompting.}
+  \label{fig:flipdir}
+\end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_tokenizer.pdf}
+  \caption{Mean tokens per word by script for the two tokenizer families, averaged over the NLI and math inputs.}
+  \label{fig:tokenizer}
+\end{figure}
+
+
 \section{Prompt Templates}
 \label{app:prompts}
 \small
@@ -701,19 +716,7 @@ bananay mein neelay fayber ke 2 thaan aur is se aadha safaid fayber lagta hai. u
 kitney thaan darkaar hon ge?'' Qwen2.5-7B under \UR{} answers 3 (correct); under \RM{} it answers 2 (wrong),
 after restating ``Aik chooga (one egg) bananay mein neelay fayber ke 2 thaan\ldots''.
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig_flip_direction.pdf}
-  \caption{Direction of the \UR--\RM{} flips. Squares are items \UR{} gets right and \RM{} wrong, triangles the reverse, as a share of all items in the cell. (a) NLI with direct prompting. (b) Math with chain-of-thought prompting.}
-  \label{fig:flipdir}
-\end{figure*}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/fig_tokenizer.pdf}
-  \caption{Mean tokens per word by script for the two tokenizer families, averaged over the NLI and math inputs.}
-  \label{fig:tokenizer}
-\end{figure}
 
 \section{Additional Per-Item Statistics}
 \label{app:extra}
