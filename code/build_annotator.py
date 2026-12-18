@@ -39,6 +39,8 @@ HTML = r"""<!doctype html>
 <header>
   <div id="count">0 / 0</div>
   <div class="bar"><div id="fill"></div></div>
+  <button id="import" title="Load an exported human_roman.json back in">Import</button>
+  <input type="file" id="importfile" accept="application/json" hidden>
   <button id="export" title="Download JSON">Export</button>
 </header>
 <main>
@@ -130,6 +132,26 @@ document.getElementById('export').onclick = () => {
   a.href = URL.createObjectURL(blob);
   a.download = 'human_roman.json';
   a.click();
+};
+document.getElementById('import').onclick = () => document.getElementById('importfile').click();
+document.getElementById('importfile').onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const rows = JSON.parse(await file.text());
+    let n = 0;
+    for (const r of rows) {
+      if (!DATA.find(x => x.id === r.id)) continue;
+      store[r.id] = store[r.id] || {};
+      for (const [f, v] of Object.entries(r.roman_human || {})) {
+        // only fill boxes that are still empty here, never overwrite what you typed
+        if ((v || '').trim() && !(store[r.id][f] || '').trim()) { store[r.id][f] = v; n++; }
+      }
+    }
+    persist(); render();
+    savedEl.textContent = `imported ${n} fields`;
+  } catch (err) { alert('could not read that file'); }
+  e.target.value = '';
 };
 document.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'Enter') go(1); });
 render();

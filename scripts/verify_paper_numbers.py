@@ -352,10 +352,10 @@ def main():
     # Holm correction (A6): table CIs and daggers
     sig_changes = [(c["model"], c["task"], c["prompt"]) for c in A6 if c["sig_raw"] != c["sig_holm"]]
     add("Tables 4a/4b/5a/5b: Holm significance changes",
-        "only Qwen2.5-3B 4-bit NLI CoT (raw p=0.014 -> Holm p=0.084)",
-        str(sig_changes), sig_changes == [("Q3B-4bit", "nli", "cot")])
-    check_text("Table 4b footnote: Holm dagger", "Raw p=0.014 is not significant after Holm correction",
-               "Raw $p=0.014$ is not significant after Holm correction across the 20 UR–RM tests",
+        "no cell changes its 0.05 status after Holm (15 of 20 significant)",
+        str(sig_changes), sig_changes == [])
+    check_text("Table 4b footnote: Holm dagger", "Holm correction leaves every p value 0.05 status unchanged",
+               "Holm correction across the 20 UR--RM{} tests leaves the 0.05 status of every $p$ value unchanged",
                f"{sum(1 for c in A6 if c['p_holm'] < 0.05)}/20 cells significant after Holm", True)
     mc_a6 = [A6MAP[(s, "math", "cot")] for s in ORDER]
     add("Tables 5b caption: all UR>RM and significant after Holm",
@@ -402,18 +402,18 @@ def main():
     # ---- Abstract / Introduction
     direct_nli_gaps = sorted(abs(gap(s, "nli", "direct")) for s in ORDER)
     check_text("Abstract: direct-NLI UR–RM gaps in some models",
-               "2.7–5.9 pp apart",
-               "some models (2.7–5.9pp apart)",
+               "2.8–6.3 pp apart",
+               "some models (2.8–6.3pp apart)",
                f"three closest of five gaps: {', '.join(f'{x:.1f}' for x in direct_nli_gaps[:3])}",
-               f"{direct_nli_gaps[0]:.1f}" == "2.7" and f"{direct_nli_gaps[2]:.1f}" == "5.9")
+               f"{direct_nli_gaps[0]:.1f}" == "2.8" and f"{direct_nli_gaps[2]:.1f}" == "6.3")
     dn_flips = [flip(s, "nli", "direct") for s in ORDER]
     dn_kaps = [kap(s, "nli", "direct") for s in ORDER]
-    check_text("Abstract: direct-NLI flip rate range", "5.1–41.4% of items (Cohen's κ 0.14–0.44)",
-               "5.1–41.4% of items (Cohen's κ 0.14–0.44)",
+    check_text("Abstract: direct-NLI flip rate range", "5.2–40.9% of items (Cohen's κ 0.16–0.45)",
+               "5.2–40.9% of items (Cohen's κ 0.16–0.45)",
                f"{min(dn_flips):.1f}–{max(dn_flips):.1f}% (flips), "
                f"{min(dn_kaps):.2f}–{max(dn_kaps):.2f} (κ)",
-               f"{min(dn_flips):.1f}" == "5.1" and f"{max(dn_flips):.1f}" == "41.4"
-               and f"{min(dn_kaps):.2f}" == "0.14" and f"{max(dn_kaps):.2f}" == "0.44")
+               f"{min(dn_flips):.1f}" == "5.2" and f"{max(dn_flips):.1f}" == "40.9"
+               and f"{min(dn_kaps):.2f}" == "0.16" and f"{max(dn_kaps):.2f}" == "0.45")
     nli_flips_all = [flip(s, "nli", p) for s in ORDER for p in ("direct", "cot")]
     check_text("Abstract: CoT NLI max flip rate", "up to 42.7% of NLI items",
                "under CoT they flip on up to 42.7% of NLI items",
@@ -423,10 +423,10 @@ def main():
                "exact McNemar p<10^-3 in all five configurations",
                f"max p = {max(math_cot_p):.2g}", max(math_cot_p) < 1e-3)
     math_cot_ratios = [acc(s, "math", "cot", "roman") / acc(s, "math", "cot", "ur") for s in ORDER]
-    check_text("Abstract: math CoT RM/UR ratio", "0.38–0.53 of UR accuracy under CoT",
-               "reaches only 0.38–0.53 of UR accuracy under CoT",
+    check_text("Abstract: math CoT RM/UR ratio", "0.38–0.52 of UR accuracy under CoT",
+               "reaches only 0.38–0.52 of UR accuracy under CoT",
                f"{min(math_cot_ratios):.2f}–{max(math_cot_ratios):.2f}",
-               f"{min(math_cot_ratios):.2f}" == "0.38" and f"{max(math_cot_ratios):.2f}" == "0.53")
+               f"{min(math_cot_ratios):.2f}" == "0.38" and f"{max(math_cot_ratios):.2f}" == "0.52")
     check_text("Abstract: math CoT max flips", "Math CoT flips reach 44.0% of items",
                "Math CoT flips reach 44.0% of items",
                f"max math CoT flip {max(flip(s, 'math', 'cot') for s in ORDER):.1f}%",
@@ -463,15 +463,15 @@ def main():
                "Qwen models answer UR prompts in Latin or mixed script 100% of the time",
                ", ".join(f"{x:.2f}" for x in qwen_ur_drift), all(x == 1.0 for x in qwen_ur_drift))
     int_nli_flips = [flip(s, "nli", "direct") for s in ORDER]
-    check_text("Intro: flipping on up to 41.4% (κ down to 0.14)",
-               "up to 41.4% of items (κ down to 0.14)",
-               "flipping on up to 41.4% of items (κ down to 0.14)",
+    check_text("Intro: flipping on up to 40.9% (κ down to 0.16)",
+               "up to 40.9% of items (κ down to 0.16)",
+               "flipping on up to 40.9% of items (κ down to 0.16)",
                f"{max(int_nli_flips):.1f}%, κ min {min(dn_kaps):.2f}",
-               f"{max(int_nli_flips):.1f}" == "41.4" and f"{min(dn_kaps):.2f}" == "0.14")
-    check_text("Intro: math RM/UR ratio and p", "0.38–0.53 of Urdu-script accuracy under CoT (all p<10^-3)",
-               "only 0.38–0.53 of Urdu-script accuracy under CoT (all p<10^-3)",
+               f"{max(int_nli_flips):.1f}" == "40.9" and f"{min(dn_kaps):.2f}" == "0.16")
+    check_text("Intro: math RM/UR ratio and p", "0.38–0.52 of Urdu-script accuracy under CoT (all p<10^-3)",
+               "only 0.38–0.52 of Urdu-script accuracy under CoT (all p<10^-3)",
                f"{min(math_cot_ratios):.2f}–{max(math_cot_ratios):.2f}; max p {max(math_cot_p):.2g}",
-               f"{min(math_cot_ratios):.2f}" == "0.38" and f"{max(math_cot_ratios):.2f}" == "0.53"
+               f"{min(math_cot_ratios):.2f}" == "0.38" and f"{max(math_cot_ratios):.2f}" == "0.52"
                and max(math_cot_p) < 1e-3)
     check_text("Intro: automatically romanized items pending note",
                "automatically romanized items released; human-written subset still pending",
@@ -498,6 +498,23 @@ def main():
                "at least 90% Perso-Arabic letters", f"min script_purity = {min_pur}", min_pur >= 0.9)
     add("Design: item counts", "1,000 NLI / 250 math", f"{len(nli)} NLI / {len(math_items)} math",
         len(nli) == 1000 and len(math_items) == 250)
+    log_r = json.load(open(ROOT / "data" / "replacement_log.json", encoding="utf-8"))
+    conf_a = json.load(open(ROOT / "data" / "audit_confirmed.json", encoding="utf-8"))
+    tier_n = {k: len(v2) for k, v2 in conf_a["tier_a"].items()}
+    item_ids2 = {x["id"] for x in items}
+    n_fields = sum(2 if x["task"] == "nli" else 1 for x in items)
+    check_text("Design: item audit counts",
+               "2,250 fields audited; 18 NLI items replaced (5 unrelated, 12 Pashto, 1 fragment)",
+               "audited all 2{,}250 Urdu fields (2{,}000 NLI fields and 250 math questions)",
+               f"{n_fields} fields; {len(log_r['replacements'])} replaced; tiers {tier_n}",
+               n_fields == 2250 and len(log_r["replacements"]) == 18 and tier_n == {"misaligned": 5, "pashto": 12, "truncated": 1}
+               and {r["new"] for r in log_r["replacements"]} <= item_ids2 and not ({r["old"] for r in log_r["replacements"]} & item_ids2))
+    check_text("Design: item audit types",
+               "five unrelated, twelve Pashto, one fragment",
+               "five were unrelated to the English text, twelve had a Pashto hypothesis, and one premise was cut to a fragment",
+               f"{tier_n}", tier_n == {"misaligned": 5, "pashto": 12, "truncated": 1})
+    check_text("Limitations (9): repeatability", "generation not exactly repeatable across runs", "(9) Generation is not exactly repeatable across runs", "tex text", True)
+
     cot_ids = json.load(open(ROOT / "data" / "cot_ids.json", encoding="utf-8"))
     temp_ids = json.load(open(ROOT / "data" / "temp_ids.json", encoding="utf-8"))
     c_nli = sum(1 for x in cot_ids if x.startswith("nli"))
@@ -525,9 +542,9 @@ def main():
     for it in items:
         v = it["ur"]
         ur_texts.update([v] if isinstance(v, str) else [x for x in v.values() if x])
-    check_text("Design: unique Urdu texts romanized", "2,048 unique texts",
-               "All 2,048 unique texts were romanized in one pass",
-               f"{len(ur_texts)} unique UR strings in items.jsonl", len(ur_texts) == 2048)
+    check_text("Design: unique Urdu texts romanized", "2,042 unique texts",
+               "All 2,042 unique texts were romanized in one pass",
+               f"{len(ur_texts)} unique UR strings in items.jsonl", len(ur_texts) == 2042)
     roman_nonempty = sum(1 for it in items for v in it["roman"].values() if v.strip())
     add("Design: romanized items present",
         "romanized items released", f"{roman_nonempty}/2250 roman fields populated",
@@ -641,11 +658,11 @@ def main():
 
     # ---- Section 4.1
     p_l8_nli_enur = ec("L3.1-8B-4bit", "nli", "direct", "en-vs-ur")["p"]
-    check_text("§4.1: Llama-3.1-8B NLI direct EN vs UR", "UR 51.1 vs. EN 54.6, p=0.06",
-               "The exception is Llama-3.1-8B on NLI direct (UR 51.1 vs. EN 54.6, p=0.06), where the model is nearly at EN",
+    check_text("§4.1: Llama-3.1-8B NLI direct EN vs UR", "UR 51.4 vs. EN 54.9, p=0.06",
+               "The exception is Llama-3.1-8B on NLI direct (UR 51.4 vs. EN 54.9, p=0.06), where the model is nearly at EN",
                f"UR {acc('L3.1-8B-4bit', 'nli', 'direct', 'ur'):.1f} vs EN {acc('L3.1-8B-4bit', 'nli', 'direct', 'en'):.1f}, p={p_l8_nli_enur:.4f}",
-               f"{acc('L3.1-8B-4bit', 'nli', 'direct', 'ur'):.1f}" == "51.1"
-               and f"{acc('L3.1-8B-4bit', 'nli', 'direct', 'en'):.1f}" == "54.6"
+               f"{acc('L3.1-8B-4bit', 'nli', 'direct', 'ur'):.1f}" == "51.4"
+               and f"{acc('L3.1-8B-4bit', 'nli', 'direct', 'en'):.1f}" == "54.9"
                and f"{p_l8_nli_enur:.2f}" == "0.06")
     check_text("§4.1: EN higher in 39 of 40 greedy EN-vs-Urdu contrasts",
                "EN is higher in all, and the difference is significant at p<0.01 in 39",
@@ -661,11 +678,11 @@ def main():
     add("§4.1/Related work: no 'machine-translated' claim about XNLI-Ur",
         "absent", "present" if "machine-translated" in tex.lower().replace("machine translation", "machine-translation") else "absent",
         "machine-translated" not in flat(tex).lower())
-    check_text("§4.1: Qwen2.5-3B drops 84.8 to 56.3", "84.8 to 56.3",
-               "Qwen2.5-3B drops from 84.8 to 56.3",
+    check_text("§4.1: Qwen2.5-3B drops 84.5 to 56.1", "84.5 to 56.1",
+               "Qwen2.5-3B drops from 84.5 to 56.1",
                f"{acc('Q3B-4bit', 'nli', 'direct', 'en'):.1f} to {acc('Q3B-4bit', 'nli', 'direct', 'ur'):.1f}",
-               f"{acc('Q3B-4bit', 'nli', 'direct', 'en'):.1f}" == "84.8"
-               and f"{acc('Q3B-4bit', 'nli', 'direct', 'ur'):.1f}" == "56.3")
+               f"{acc('Q3B-4bit', 'nli', 'direct', 'en'):.1f}" == "84.5"
+               and f"{acc('Q3B-4bit', 'nli', 'direct', 'ur'):.1f}" == "56.1")
     # Qwen2.5-7B EN direct raw outputs (NLI labels and math outputs)
     q7_nli = load_cells("Q7B-4bit", "greedy")[("nli", "direct", "en")]
     q7_math = load_cells("Q7B-4bit", "greedy")[("math", "direct", "en")]
@@ -699,52 +716,52 @@ def main():
 
     # ---- Section 4.2
     check_text("§4.2: direct NLI aggregate pairs",
-               "Qwen2.5-7B: 39.2 vs. 36.5; Qwen2.5-3B 16-bit: 49.6 vs. 43.7; Llama-3.2-3B: 36.1 vs. 39.3",
-               "(Qwen2.5-7B: 39.2 vs. 36.5; Qwen2.5-3B 16-bit: 49.6 vs. 43.7; Llama-3.2-3B: 36.1 vs. 39.3)",
+               "Qwen2.5-7B: 39.3 vs. 36.5; Qwen2.5-3B 16-bit: 50.0 vs. 43.7; Llama-3.2-3B: 36.4 vs. 39.5",
+               "(Qwen2.5-7B: 39.3 vs. 36.5; Qwen2.5-3B 16-bit: 50.0 vs. 43.7; Llama-3.2-3B: 36.4 vs. 39.5)",
                f"Q7B {acc('Q7B-4bit', 'nli', 'direct', 'ur'):.1f}/{acc('Q7B-4bit', 'nli', 'direct', 'roman'):.1f}; "
                f"Q3B-16 {acc('Q3B-16bit', 'nli', 'direct', 'ur'):.1f}/{acc('Q3B-16bit', 'nli', 'direct', 'roman'):.1f}; "
                f"L3.2 {acc('L3.2-3B-16bit', 'nli', 'direct', 'ur'):.1f}/{acc('L3.2-3B-16bit', 'nli', 'direct', 'roman'):.1f}",
-               all([f"{acc('Q7B-4bit', 'nli', 'direct', 'ur'):.1f}" == "39.2",
+               all([f"{acc('Q7B-4bit', 'nli', 'direct', 'ur'):.1f}" == "39.3",
                     f"{acc('Q7B-4bit', 'nli', 'direct', 'roman'):.1f}" == "36.5",
-                    f"{acc('Q3B-16bit', 'nli', 'direct', 'ur'):.1f}" == "49.6",
+                    f"{acc('Q3B-16bit', 'nli', 'direct', 'ur'):.1f}" == "50.0",
                     f"{acc('Q3B-16bit', 'nli', 'direct', 'roman'):.1f}" == "43.7",
-                    f"{acc('L3.2-3B-16bit', 'nli', 'direct', 'ur'):.1f}" == "36.1",
-                    f"{acc('L3.2-3B-16bit', 'nli', 'direct', 'roman'):.1f}" == "39.3"]))
+                    f"{acc('L3.2-3B-16bit', 'nli', 'direct', 'ur'):.1f}" == "36.4",
+                    f"{acc('L3.2-3B-16bit', 'nli', 'direct', 'roman'):.1f}" == "39.5"]))
     vals = {s: f"{flip(s, 'nli', 'direct'):.1f}" for s in ORDER}
     check_text("§4.2: direct NLI flip percentages",
-               "5.1% Q7B, 15.9% Q3B-16bit, 13.2% L3.2-3B, 29.5% Q3B-4bit, 41.4% L3.1-8B",
-               "5.1% of items flip for Qwen2.5-7B, 15.9% for Qwen2.5-3B 16-bit, 13.2% for Llama-3.2-3B, 29.5% for Qwen2.5-3B 4-bit, and 41.4% for Llama-3.1-8B",
+               "5.2% Q7B, 16.1% Q3B-16bit, 12.9% L3.2-3B, 29.5% Q3B-4bit, 40.9% L3.1-8B",
+               "5.2% of items flip for Qwen2.5-7B, 16.1% for Qwen2.5-3B 16-bit, 12.9% for Llama-3.2-3B, 29.5% for Qwen2.5-3B 4-bit, and 40.9% for Llama-3.1-8B",
                ", ".join(f"{s} {vals[s]}" for s in ORDER),
                (vals["Q7B-4bit"], vals["Q3B-16bit"], vals["L3.2-3B-16bit"], vals["Q3B-4bit"], vals["L3.1-8B-4bit"])
-               == ("5.1", "15.9", "13.2", "29.5", "41.4"))
+               == ("5.2", "16.1", "12.9", "29.5", "40.9"))
     nli_dir_kappa = [rc(s, "nli", "direct")["kappa"] for s in ORDER]  # label kappa
     nli_dir_agree = [A6MAP[(s, "nli", "direct")]["pred_agreement"] * 100 for s in ORDER]
-    check_text("§4.2: raw label agreement range", "49.3% (Llama-3.1-8B) to 94.6% (Qwen2.5-7B)",
-               "Raw label agreement ranges from 49.3% (Llama-3.1-8B) to 94.6% (Qwen2.5-7B)",
+    check_text("§4.2: raw label agreement range", "50.1% (Llama-3.1-8B) to 94.5% (Qwen2.5-7B)",
+               "Raw label agreement ranges from 50.1% (Llama-3.1-8B) to 94.5% (Qwen2.5-7B)",
                f"{min(nli_dir_agree):.1f}–{max(nli_dir_agree):.1f}% (min {ORDER[nli_dir_agree.index(min(nli_dir_agree))]}, "
                f"max {ORDER[nli_dir_agree.index(max(nli_dir_agree))]})",
-               f"{min(nli_dir_agree):.1f}" == "49.3" and f"{max(nli_dir_agree):.1f}" == "94.6"
+               f"{min(nli_dir_agree):.1f}" == "50.1" and f"{max(nli_dir_agree):.1f}" == "94.5"
                and ORDER[nli_dir_agree.index(min(nli_dir_agree))] == "L3.1-8B-4bit"
                and ORDER[nli_dir_agree.index(max(nli_dir_agree))] == "Q7B-4bit")
-    check_text("§4.2: direct NLI κ_lab range", "chance-corrected κ_lab from 0.14 to 0.44",
-               "chance-corrected $\\kappa_{\\mathrm{lab}}$ from 0.14 to 0.44",
+    check_text("§4.2: direct NLI κ_lab range", "chance-corrected κ_lab from 0.16 to 0.45",
+               "chance-corrected $\\kappa_{\\mathrm{lab}}$ from 0.16 to 0.45",
                f"{min(dn_kaps):.2f} to {max(dn_kaps):.2f} (label κ; min/max match check)",
-               f"{min(dn_kaps):.2f}" == "0.14" and f"{max(dn_kaps):.2f}" == "0.44")
+               f"{min(dn_kaps):.2f}" == "0.16" and f"{max(dn_kaps):.2f}" == "0.45")
     l32 = rc("L3.2-3B-16bit", "nli", "direct")
     check_text("§4.2: Llama-3.2-3B RM higher by 3.2pp",
-               "3.2 pp higher than UR, yet 132 items flip (50 UR-right, 82 RM-right)",
-               "the RM accuracy is even 3.2pp higher than UR, yet 132 items flip (50 UR-right, 82 RM-right)",
+               "3.1 pp higher than UR, yet 129 items flip (49 UR-right, 80 RM-right)",
+               "the RM accuracy is even 3.1pp higher than UR, yet 129 items flip (49 UR-right, 80 RM-right)",
                f"RM−UR = {(-gap('L3.2-3B-16bit', 'nli', 'direct')):.1f}pp; flips {l32['a_right_b_wrong'] + l32['a_wrong_b_right']} "
                f"({l32['a_wrong_b_right']} UR-right, {l32['a_right_b_wrong']} RM-right)",
-               f"{-gap('L3.2-3B-16bit', 'nli', 'direct'):.1f}" == "3.2"
-               and l32["a_wrong_b_right"] == 50 and l32["a_right_b_wrong"] == 82)
+               f"{-gap('L3.2-3B-16bit', 'nli', 'direct'):.1f}" == "3.1"
+               and l32["a_wrong_b_right"] == 49 and l32["a_right_b_wrong"] == 80)
     q7 = rc("Q7B-4bit", "nli", "direct")
     check_text("§4.2: Qwen2.5-7B flips 39 vs 12",
-               "39 vs. 12, p=2.0×10^-4; κ_lab=0.43",
-               "strongly asymmetric (39 vs. 12, $p=2.0\\times10^{-4}$): UR is the better script but $\\kappa_{\\mathrm{lab}}=0.43$ shows substantial item-level disagreement",
+               "40 vs. 12, p=1.3×10^-4; κ_lab=0.43",
+               "strongly asymmetric (40 vs. 12, $p=1.3\\times10^{-4}$): UR is the better script but $\\kappa_{\\mathrm{lab}}=0.43$ shows substantial item-level disagreement",
                f"{q7['a_wrong_b_right']} vs {q7['a_right_b_wrong']}, p={q7['p']:.3g}, κ_lab={q7['kappa']:.3f}",
-               q7["a_wrong_b_right"] == 39 and q7["a_right_b_wrong"] == 12
-               and f"{q7['p']:.1e}" == "2.0e-04" and f"{q7['kappa']:.2f}" == "0.43")
+               q7["a_wrong_b_right"] == 40 and q7["a_right_b_wrong"] == 12
+               and f"{q7['p']:.1e}" == "1.3e-04" and f"{q7['kappa']:.2f}" == "0.43")
     cot_nli_flips = {s: flip(s, "nli", "cot") for s in ORDER if s != "L3.1-8B-4bit"}
     check_text("§4.2: NLI CoT flip range", "16.7–42.7% across the four usable models (300-item subset), only one below 27%",
                "16.7–42.7% across the four usable models (300-item subset), with only one model below 27%",
@@ -759,19 +776,19 @@ def main():
     deltas_nli = {s: cot_nli_fl[s] - a5_nli_dir[s] for s in usable_nli}
     raises3 = [s for s in usable_nli if deltas_nli[s] > 0]
     check_text("§4.2: same-300 direct NLI flip range",
-               "the four usable models flipped on 4.7–28.0% of items",
-               "the four usable models flipped on 4.7–28.0% of items",
+               "the four usable models flipped on 4.7–28.7% of items",
+               "the four usable models flipped on 4.7–28.7% of items",
                f"{min(a5_nli_dir.values()):.1f}–{max(a5_nli_dir.values()):.1f}%",
-               f"{min(a5_nli_dir.values()):.1f}" == "4.7" and f"{max(a5_nli_dir.values()):.1f}" == "28.0")
-    check_text("§4.2: CoT raises NLI flips for three of four, lowers 1.0pp for Q3B-4bit",
-               "CoT raises flips for three of the four and lowers them by 1.0pp for Qwen2.5-3B 4-bit (27.0% vs. 28.0%; raw McNemar p=0.014, p_Holm=0.084, the only UR–RM cell whose significance at 0.05 changes after Holm correction)",
-               "so CoT raises flips for three of the four and lowers them by 1.0pp for Qwen2.5-3B 4-bit (27.0% vs. 28.0%; raw McNemar $p=0.014$, $p_{\\mathrm{Holm}}=0.084$, the only UR--RM{} cell whose significance at 0.05 changes after Holm correction)",
+               f"{min(a5_nli_dir.values()):.1f}" == "4.7" and f"{max(a5_nli_dir.values()):.1f}" == "28.7")
+    check_text("§4.2: CoT raises NLI flips for three of four, lowers 0.7pp for Q3B-4bit",
+               "CoT raises flips for three of the four and lowers them by 0.7pp for Qwen2.5-3B 4-bit (28.0% vs. 28.7%; raw McNemar p=0.006, p_Holm=0.042, still significant after Holm correction)",
+               "so CoT raises flips for three of the four and lowers them by 0.7pp for Qwen2.5-3B 4-bit (28.0% vs. 28.7%; raw McNemar $p=0.006$, $p_{\\mathrm{Holm}}=0.042$, still significant after Holm correction)",
                f"deltas {', '.join(f'{s} {deltas_nli[s]:+.1f}' for s in usable_nli)}; "
                f"Q3B-4bit raw p={A6MAP[('Q3B-4bit', 'nli', 'cot')]['p']:.4f} holm={A6MAP[('Q3B-4bit', 'nli', 'cot')]['p_holm']:.3f}",
-               len(raises3) == 3 and f"{deltas_nli['Q3B-4bit']:.1f}" == "-1.0"
-               and f"{cot_nli_fl['Q3B-4bit']:.1f}" == "27.0" and f"{a5_nli_dir['Q3B-4bit']:.1f}" == "28.0"
-               and f"{A6MAP[('Q3B-4bit', 'nli', 'cot')]['p']:.3f}" == "0.014"
-               and f"{A6MAP[('Q3B-4bit', 'nli', 'cot')]['p_holm']:.3f}" == "0.084")
+               len(raises3) == 3 and f"{deltas_nli['Q3B-4bit']:.1f}" == "-0.7"
+               and f"{cot_nli_fl['Q3B-4bit']:.1f}" == "28.0" and f"{a5_nli_dir['Q3B-4bit']:.1f}" == "28.7"
+               and f"{A6MAP[('Q3B-4bit', 'nli', 'cot')]['p']:.3f}" == "0.006"
+               and f"{A6MAP[('Q3B-4bit', 'nli', 'cot')]['p_holm']:.3f}" == "0.042")
     mc_gaps = [gap(s, "math", "cot") for s in ORDER]
     mc_flips = [flip(s, "math", "cot") for s in ORDER]
     mc_kaps = [kap(s, "math", "cot") for s in ORDER]
@@ -780,38 +797,38 @@ def main():
                "RM accuracy is 15–32pp below UR in every configuration",
                f"{min(mc_gaps):.1f}–{max(mc_gaps):.1f} pp (min {min(mc_gaps):.2f}, max {max(mc_gaps):.2f})",
                min(mc_gaps) > 15 and f"{min(mc_gaps):.0f}" == "15" and f"{max(mc_gaps):.0f}" == "32")
-    check_text("§4.2: math CoT flip range", "29–44% of items flipping",
-               "with 29–44% of items flipping",
+    check_text("§4.2: math CoT flip range", "27–44% of items flipping",
+               "with 27–44% of items flipping",
                f"{min(mc_flips):.1f}–{max(mc_flips):.1f}%",
-               f"{min(mc_flips):.0f}" == "29" and f"{max(mc_flips):.0f}" == "44")
+               f"{min(mc_flips):.0f}" == "27" and f"{max(mc_flips):.0f}" == "44")
     mc_kc = [A6MAP[(s, "math", "cot")]["kappa_correct"] for s in ORDER]
-    check_text("§4.2: math CoT κ_corr and p", "κ_corr between 0.12 and 0.26 (all exact McNemar p<10^-3, all remain significant after Holm)",
-               "chance-corrected agreement $\\kappa_{\\mathrm{corr}}$ (on correct/incorrect) between 0.12 and 0.26 (all exact McNemar $p<10^{-3}$, and all remain significant after Holm correction)",
+    check_text("§4.2: math CoT κ_corr and p", "κ_corr between 0.12 and 0.27 (all exact McNemar p<10^-3, all remain significant after Holm)",
+               "chance-corrected agreement $\\kappa_{\\mathrm{corr}}$ (on correct/incorrect) between 0.12 and 0.27 (all exact McNemar $p<10^{-3}$, and all remain significant after Holm correction)",
                f"κ_corr {min(mc_kc):.3f}–{max(mc_kc):.3f}; max p {max(mc_ps):.2g}; "
                f"Holm sig {sum(1 for s in ORDER if A6MAP[(s, 'math', 'cot')]['sig_holm'])}/5",
-               f"{min(mc_kc):.2f}" == "0.12" and f"{max(mc_kc):.2f}" == "0.26" and max(mc_ps) < 1e-3
+               f"{min(mc_kc):.2f}" == "0.12" and f"{max(mc_kc):.2f}" == "0.27" and max(mc_ps) < 1e-3
                and all(A6MAP[(s, "math", "cot")]["sig_holm"] for s in ORDER))
-    check_text("§4.2: Qwen2.5-7B NLI direct 5.1% vs math CoT 44.0%",
-               "NLI direct it flips on 5.1% of items, on math CoT on 44.0%",
-               "on NLI direct it flips on 5.1% of items, on math CoT on 44.0%",
+    check_text("§4.2: Qwen2.5-7B NLI direct 5.2% vs math CoT 44.0%",
+               "NLI direct it flips on 5.2% of items, on math CoT on 44.0%",
+               "on NLI direct it flips on 5.2% of items, on math CoT on 44.0%",
                f"{flip('Q7B-4bit', 'nli', 'direct'):.1f}% / {flip('Q7B-4bit', 'math', 'cot'):.1f}%",
-               f"{flip('Q7B-4bit', 'nli', 'direct'):.1f}" == "5.1" and f"{flip('Q7B-4bit', 'math', 'cot'):.1f}" == "44.0")
+               f"{flip('Q7B-4bit', 'nli', 'direct'):.1f}" == "5.2" and f"{flip('Q7B-4bit', 'math', 'cot'):.1f}" == "44.0")
     dmath_p = {s: pv(s, "math", "direct") for s in ORDER}
     dmath_gaps = [gap(s, "math", "direct") for s in ORDER]
     check_text("§4.2: direct math ordering and p-values",
-               "all five UR>RM; gaps 3.2–24.0pp; p<10^-6 in three, p=0.078 for Qwen2.5-7B, p=0.302 for Qwen2.5-3B 4-bit",
-               "Direct math shows the same ordering: all five configurations have UR>RM in accuracy (gaps 3.2–24.0pp), with $p<10^{-6}$ in three configurations, $p=0.078$ for Qwen2.5-7B, and $p=0.302$ for Qwen2.5-3B 4-bit",
+               "all five UR>RM; gaps 3.2–24.0pp; p<10^-5 in three, p=0.078 for Qwen2.5-7B, p=0.302 for Qwen2.5-3B 4-bit",
+               "Direct math shows the same ordering: all five configurations have UR>RM in accuracy (gaps 3.2–24.0pp), with $p<10^{-5}$ in three configurations, $p=0.078$ for Qwen2.5-7B, and $p=0.302$ for Qwen2.5-3B 4-bit",
                "gaps " + ", ".join(f"{x:.1f}" for x in dmath_gaps) + "; p " + ", ".join(f"{dmath_p[s]:.3g}" for s in ORDER),
                all(g > 0 for g in dmath_gaps) and f"{min(dmath_gaps):.1f}" == "3.2" and f"{max(dmath_gaps):.1f}" == "24.0"
-               and sum(1 for s in ORDER if dmath_p[s] < 1e-6) == 3
+               and sum(1 for s in ORDER if dmath_p[s] < 1e-5) == 3
                and f"{dmath_p['Q7B-4bit']:.3f}" == "0.078" and f"{dmath_p['Q3B-4bit']:.3f}" == "0.302")
     check_text("§4.2: direct gap not smaller than CoT gap (Llama)",
-               "Llama-3.1-8B (24.0 vs. 23.3pp) or Llama-3.2-3B (18.4 vs. 15.3pp), so the math gap is not specific to CoT",
-               "The direct gap is not smaller than the CoT gap for Llama-3.1-8B (24.0 vs. 23.3pp) or Llama-3.2-3B (18.4 vs. 15.3pp), so the math gap is not specific to CoT",
+               "Llama-3.1-8B (24.0 vs. 23.3pp) or Llama-3.2-3B (16.0 vs. 15.3pp), so the math gap is not specific to CoT",
+               "The direct gap is not smaller than the CoT gap for Llama-3.1-8B (24.0 vs. 23.3pp) or Llama-3.2-3B (16.0 vs. 15.3pp), so the math gap is not specific to CoT",
                f"L3.1 direct {gap('L3.1-8B-4bit', 'math', 'direct'):.1f} vs CoT {gap('L3.1-8B-4bit', 'math', 'cot'):.1f}; "
                f"L3.2 direct {gap('L3.2-3B-16bit', 'math', 'direct'):.1f} vs CoT {gap('L3.2-3B-16bit', 'math', 'cot'):.1f}",
                f"{gap('L3.1-8B-4bit', 'math', 'direct'):.1f}" == "24.0" and f"{gap('L3.1-8B-4bit', 'math', 'cot'):.1f}" == "23.3"
-               and f"{gap('L3.2-3B-16bit', 'math', 'direct'):.1f}" == "18.4" and f"{gap('L3.2-3B-16bit', 'math', 'cot'):.1f}" == "15.3"
+               and f"{gap('L3.2-3B-16bit', 'math', 'direct'):.1f}" == "16.0" and f"{gap('L3.2-3B-16bit', 'math', 'cot'):.1f}" == "15.3"
                and gap('L3.1-8B-4bit', 'math', 'direct') >= gap('L3.1-8B-4bit', 'math', 'cot')
                and gap('L3.2-3B-16bit', 'math', 'direct') >= gap('L3.2-3B-16bit', 'math', 'cot'))
 
@@ -826,20 +843,20 @@ def main():
                and f"{acc('Q3B-16bit', 'math', 'cot', 'ur'):.1f}" == "44.0"
                and f"{acc('Q3B-4bit', 'math', 'cot', 'ur'):.1f}" == "34.7")
     check_text("§4.3: quantization NLI EN comparison",
-               "similar on NLI EN (83.3 vs. 84.8 direct, 77.3 vs. 73.7 CoT)",
-               "and similar on NLI EN (83.3 vs. 84.8 direct, 77.3 vs. 73.7 CoT)",
+               "similar on NLI EN (83.2 vs. 84.5 direct, 78.0 vs. 74.7 CoT)",
+               "and similar on NLI EN (83.2 vs. 84.5 direct, 78.0 vs. 74.7 CoT)",
                f"direct {acc('Q3B-16bit', 'nli', 'direct', 'en'):.1f} vs {acc('Q3B-4bit', 'nli', 'direct', 'en'):.1f}; "
                f"CoT {acc('Q3B-16bit', 'nli', 'cot', 'en'):.1f} vs {acc('Q3B-4bit', 'nli', 'cot', 'en'):.1f}",
-               f"{acc('Q3B-16bit', 'nli', 'direct', 'en'):.1f}" == "83.3"
-               and f"{acc('Q3B-4bit', 'nli', 'direct', 'en'):.1f}" == "84.8"
-               and f"{acc('Q3B-16bit', 'nli', 'cot', 'en'):.1f}" == "77.3"
-               and f"{acc('Q3B-4bit', 'nli', 'cot', 'en'):.1f}" == "73.7")
-    check_text("§4.3: 16-bit NLI direct flips", "16-bit flips on 15.9% of items (κ_lab=0.44) vs. 29.5% for 4-bit",
-               "16-bit flips on 15.9% of items ($\\kappa_{\\mathrm{lab}}=0.44$) vs. 29.5% for 4-bit",
+               f"{acc('Q3B-16bit', 'nli', 'direct', 'en'):.1f}" == "83.2"
+               and f"{acc('Q3B-4bit', 'nli', 'direct', 'en'):.1f}" == "84.5"
+               and f"{acc('Q3B-16bit', 'nli', 'cot', 'en'):.1f}" == "78.0"
+               and f"{acc('Q3B-4bit', 'nli', 'cot', 'en'):.1f}" == "74.7")
+    check_text("§4.3: 16-bit NLI direct flips", "16-bit flips on 16.1% of items (κ_lab=0.45) vs. 29.5% for 4-bit",
+               "16-bit flips on 16.1% of items ($\\kappa_{\\mathrm{lab}}=0.45$) vs. 29.5% for 4-bit",
                f"{flip('Q3B-16bit', 'nli', 'direct'):.1f}% (κ={kap('Q3B-16bit', 'nli', 'direct'):.2f}) vs "
                f"{flip('Q3B-4bit', 'nli', 'direct'):.1f}%",
-               f"{flip('Q3B-16bit', 'nli', 'direct'):.1f}" == "15.9"
-               and f"{kap('Q3B-16bit', 'nli', 'direct'):.2f}" == "0.44"
+               f"{flip('Q3B-16bit', 'nli', 'direct'):.1f}" == "16.1"
+               and f"{kap('Q3B-16bit', 'nli', 'direct'):.2f}" == "0.45"
                and f"{flip('Q3B-4bit', 'nli', 'direct'):.1f}" == "29.5")
     check_text("§4.3: 16-bit math CoT RM gap",
                "18.0 vs. 44.0 for 16-bit, p=4.6×10^-7",
@@ -859,19 +876,19 @@ def main():
                flip('Q3B-4bit', 'nli', 'direct') > flip('Q3B-16bit', 'nli', 'direct')
                and flip('Q3B-4bit', 'math', 'cot') < flip('Q3B-16bit', 'math', 'cot'))
     check_text("§4.3: scale Qwen",
-               "3B→7B reduces NLI direct flips (29.5%→5.1%) but raises math CoT flips (29.3%→44.0%)",
-               "3B->7B reduces NLI direct flips (29.5%->5.1%) but raises math CoT flips (29.3%->44.0%)",
+               "3B→7B reduces NLI direct flips (29.5%→5.2%) but raises math CoT flips (29.3%→44.0%)",
+               "3B->7B reduces NLI direct flips (29.5%->5.2%) but raises math CoT flips (29.3%->44.0%)",
                f"NLI {flip('Q3B-4bit', 'nli', 'direct'):.1f}->{flip('Q7B-4bit', 'nli', 'direct'):.1f}; "
                f"math CoT {flip('Q3B-4bit', 'math', 'cot'):.1f}->{flip('Q7B-4bit', 'math', 'cot'):.1f}",
-               f"{flip('Q3B-4bit', 'nli', 'direct'):.1f}" == "29.5" and f"{flip('Q7B-4bit', 'nli', 'direct'):.1f}" == "5.1"
+               f"{flip('Q3B-4bit', 'nli', 'direct'):.1f}" == "29.5" and f"{flip('Q7B-4bit', 'nli', 'direct'):.1f}" == "5.2"
                and f"{flip('Q3B-4bit', 'math', 'cot'):.1f}" == "29.3" and f"{flip('Q7B-4bit', 'math', 'cot'):.1f}" == "44.0")
     check_text("§4.3: scale Llama",
-               "3.2-3B→3.1-8B raises NLI direct flips (13.2%→41.4%) and math CoT flips (28.7%→35.3%)",
-               "3.2-3B->3.1-8B raises NLI direct flips (13.2%->41.4%) and math CoT flips (28.7%->35.3%)",
+               "3.2-3B→3.1-8B raises NLI direct flips (12.9%→40.9%) and math CoT flips (27.3%→35.3%)",
+               "3.2-3B->3.1-8B raises NLI direct flips (12.9%->40.9%) and math CoT flips (27.3%->35.3%)",
                f"NLI {flip('L3.2-3B-16bit', 'nli', 'direct'):.1f}->{flip('L3.1-8B-4bit', 'nli', 'direct'):.1f}; "
                f"math CoT {flip('L3.2-3B-16bit', 'math', 'cot'):.1f}->{flip('L3.1-8B-4bit', 'math', 'cot'):.1f}",
-               f"{flip('L3.2-3B-16bit', 'nli', 'direct'):.1f}" == "13.2" and f"{flip('L3.1-8B-4bit', 'nli', 'direct'):.1f}" == "41.4"
-               and f"{flip('L3.2-3B-16bit', 'math', 'cot'):.1f}" == "28.7" and f"{flip('L3.1-8B-4bit', 'math', 'cot'):.1f}" == "35.3")
+               f"{flip('L3.2-3B-16bit', 'nli', 'direct'):.1f}" == "12.9" and f"{flip('L3.1-8B-4bit', 'nli', 'direct'):.1f}" == "40.9"
+               and f"{flip('L3.2-3B-16bit', 'math', 'cot'):.1f}" == "27.3" and f"{flip('L3.1-8B-4bit', 'math', 'cot'):.1f}" == "35.3")
     check_text("§4.3: H2 weak testability",
                "Not supported, though it is only weakly testable here: the Llama comparison confounds model version and precision (3.2-3B is 16-bit, 3.1-8B is 4-bit), and Qwen2.5-7B exists in our grid only at 4-bit",
                "is not supported, though it is only weakly testable here: the Llama comparison confounds model version and precision (3.2-3B is 16-bit, 3.1-8B is 4-bit), and Qwen2.5-7B exists in our grid only at 4-bit",
@@ -893,12 +910,12 @@ def main():
     max_nli = max(abs(d[2]) for (s, t, sc), d in diffs.items() if t == "nli")
     max_math = max(abs(d[2]) for (s, t, sc), d in diffs.items() if t == "math")
     check_text("§4.4: t07 vs greedy on the same subset",
-               "at most 8.7pp on NLI (n=150) and 12pp on math (n=50)",
-               "the two differ by at most 8.7pp on NLI (n=150) and 12pp on math (n=50)",
+               "at most 14.0pp on NLI (n=150) and 10pp on math (n=50)",
+               "the two differ by at most 14.0pp on NLI (n=150) and 10pp on math (n=50)",
                f"max |diff| NLI {max_nli:.1f}pp, math {max_math:.1f}pp; n = "
                f"{G[('Q3B-4bit', 't07', 'nli', 'direct', 'en')]['n']}/"
                f"{G[('Q3B-4bit', 't07', 'math', 'direct', 'en')]['n']}",
-               f"{max_nli:.1f}" == "8.7" and f"{max_math:.0f}" == "12"
+               f"{max_nli:.1f}" == "14.0" and f"{max_math:.0f}" == "10"
                and G[('Q3B-4bit', 't07', 'nli', 'direct', 'en')]['n'] == 150
                and G[('Q3B-4bit', 't07', 'math', 'direct', 'en')]['n'] == 50)
     t07_en_top = {}
@@ -912,12 +929,10 @@ def main():
             if abs(e - max(u, r)) < 1e-12:
                 t07_ties.append((short, task, e * 100, max(u, r) * 100))
     check_text("§4.4: EN highest-scoring in t07 cells",
-               "EN is at least tied for the highest-scoring script in all ten model–task cells (tied with UR for Llama-3.1-8B NLI, 54.0 vs. 54.0)",
-               "EN is at least tied for the highest-scoring script in all ten model–task cells (tied with UR for Llama-3.1-8B NLI, 54.0 vs. 54.0)",
+               "EN is the highest-scoring script in all ten model–task cells",
+               "EN is the highest-scoring script in all ten model–task cells",
                f"EN >= both Urdu scripts in all 10 cells; ties: {t07_ties}",
-               all(v[2] >= -1e-12 for v in t07_en_top.values()) and len(t07_ties) == 1
-               and t07_ties[0][0] == "L3.1-8B-4bit" and t07_ties[0][1] == "nli"
-               and f"{t07_ties[0][2]:.1f}" == "54.0")
+               all(v[2] > 1e-12 for v in t07_en_top.values()) and len(t07_ties) == 0)
     ord_match = 0
     ord_total = 0
     tie_cell = None
@@ -935,32 +950,31 @@ def main():
             if sgn(t07_u - t07_r) == sgn(gr_u - gr_r):
                 ord_match += 1
     check_text("§4.4: UR/RM ordering matches greedy grid",
-               "matches the greedy grid in nine of ten (tied for Qwen2.5-7B math, 10.0 vs. 10.0)",
-               "matches the greedy grid in nine of ten (tied for Qwen2.5-7B math, 10.0 vs. 10.0)",
+               "matches the greedy grid in nine of ten (the exception is Llama-3.2-3B NLI, where RM leads UR under greedy decoding but trails it at T=0.7, 37.3 vs. 39.3)",
+               "matches the greedy grid in nine of ten (the exception is Llama-3.2-3B NLI, where RM leads UR under greedy decoding but trails it at T=0.7, 37.3 vs. 39.3)",
                f"{ord_match}/{ord_total} match; tie cell {tie_cell}",
-               ord_match == 9 and tie_cell is not None and tie_cell[0] == "Q7B-4bit" and tie_cell[1] == "math"
-               and f"{tie_cell[2]:.1f}" == "10.0" and f"{tie_cell[3]:.1f}" == "10.0")
+               ord_match == 9 and tie_cell is None)
     check_text("§4.4: t07 Qwen2.5-3B example",
-               "UR 58.0, RM 51.3, EN 91.3",
-               "Qwen2.5-3B 4-bit NLI direct gives UR 58.0, RM 51.3, EN 91.3",
+               "UR 55.3, RM 50.0, EN 92.7",
+               "Qwen2.5-3B 4-bit NLI direct gives UR 55.3, RM 50.0, EN 92.7",
                f"UR {G[('Q3B-4bit', 't07', 'nli', 'direct', 'ur')]['acc'] * 100:.1f}, "
                f"RM {G[('Q3B-4bit', 't07', 'nli', 'direct', 'roman')]['acc'] * 100:.1f}, "
                f"EN {G[('Q3B-4bit', 't07', 'nli', 'direct', 'en')]['acc'] * 100:.1f}",
-               f"{G[('Q3B-4bit', 't07', 'nli', 'direct', 'ur')]['acc'] * 100:.1f}" == "58.0"
-               and f"{G[('Q3B-4bit', 't07', 'nli', 'direct', 'roman')]['acc'] * 100:.1f}" == "51.3"
-               and f"{G[('Q3B-4bit', 't07', 'nli', 'direct', 'en')]['acc'] * 100:.1f}" == "91.3")
+               f"{G[('Q3B-4bit', 't07', 'nli', 'direct', 'ur')]['acc'] * 100:.1f}" == "55.3"
+               and f"{G[('Q3B-4bit', 't07', 'nli', 'direct', 'roman')]['acc'] * 100:.1f}" == "50.0"
+               and f"{G[('Q3B-4bit', 't07', 'nli', 'direct', 'en')]['acc'] * 100:.1f}" == "92.7")
     # parse failures
     pf = {(s, t, p, sc): G[(s, "greedy", t, p, sc)]["parse_fail"] * 100
           for s in ORDER for t in TASKS for p in ("direct", "cot") for sc in SCRIPTS}
     excl = lambda k: k == ("L3.1-8B-4bit", "nli", "cot", "ur") or k == ("L3.1-8B-4bit", "nli", "cot", "roman")
     max_other = max(v for k, v in pf.items() if not excl(k))
     check_text("§4.4: parse failures",
-               "0 in most cells and at most 3.0% elsewhere, except Llama-3.1-8B NLI CoT (13.0% RM, 77.3% UR)",
-               "Parse failures are 0 in most cells and at most 3.0% elsewhere, except Llama-3.1-8B NLI CoT (13.0% RM, 77.3% UR)",
+               "0 in most cells and at most 3.3% elsewhere, except Llama-3.1-8B NLI CoT (11.0% RM, 76.7% UR)",
+               "Parse failures are 0 in most cells and at most 3.3% elsewhere, except Llama-3.1-8B NLI CoT (11.0% RM, 76.7% UR)",
                f"max elsewhere {max_other:.2f}%; L8B NLI CoT RM {pf[('L3.1-8B-4bit', 'nli', 'cot', 'roman')]:.1f}%, "
                f"UR {pf[('L3.1-8B-4bit', 'nli', 'cot', 'ur')]:.1f}%",
-               f"{max_other:.1f}" == "3.0" and f"{pf[('L3.1-8B-4bit', 'nli', 'cot', 'roman')]:.1f}" == "13.0"
-               and f"{pf[('L3.1-8B-4bit', 'nli', 'cot', 'ur')]:.1f}" == "77.3")
+               f"{max_other:.1f}" == "3.3" and f"{pf[('L3.1-8B-4bit', 'nli', 'cot', 'roman')]:.1f}" == "11.0"
+               and f"{pf[('L3.1-8B-4bit', 'nli', 'cot', 'ur')]:.1f}" == "76.7")
     l8_ur = [r for r in load_cells("L3.1-8B-4bit", "greedy")[("nli", "cot", "ur")]]
     cap_unparsed = sum(1 for r in l8_ur if r["n_gen_tokens"] is not None and r["n_gen_tokens"] >= 384
                        and r["pred"] is None)
@@ -970,11 +984,11 @@ def main():
                    and r["pred"] is None and "answer" in r["output"].lower()
                    and r["output"].rstrip().lower().endswith("answer:"))
     check_text("§4.4: Llama UR CoT cap rows",
-               "77.3% of rows hit the 384-token cap and yield no parseable Answer: line",
-               "For the UR cell, 77.3% of rows hit the 384-token cap and yield no parseable Answer: line",
+               "76.7% of rows hit the 384-token cap and yield no parseable Answer: line",
+               "For the UR cell, 76.7% of rows hit the 384-token cap and yield no parseable Answer: line",
                f"{cap_unparsed}/{len(l8_ur)} = {cap_unparsed / len(l8_ur) * 100:.1f}% cap-hit & unparsed; "
                f"{cap_noans} contain no 'Answer' text, {cap_bare} end at a bare 'Answer:'",
-               f"{cap_unparsed / len(l8_ur) * 100:.1f}" == "77.3" and cap_noans + cap_bare == cap_unparsed)
+               f"{cap_unparsed / len(l8_ur) * 100:.1f}" == "76.7" and cap_noans + cap_bare == cap_unparsed)
     l8_math_cot_pf = max(G[("L3.1-8B-4bit", "greedy", "math", "cot", s)]["parse_fail"] for s in SCRIPTS)
     check_text("§4.4: Llama math CoT parse cleanliness", "Its math CoT cells parse cleanly.",
                "Its math CoT cells parse cleanly.", f"max parse_fail {l8_math_cot_pf * 100:.2f}%",
@@ -1027,15 +1041,15 @@ def main():
     # A3: parser audit on math CoT
     a3_right = [A3[s]["ur_right_rm_wrong"] for s in ORDER]
     a3_hits = [A3[s]["gold_standalone_in_rm_output"] for s in ORDER]
-    check_text("§4.4 (A3): parser audit 222 UR-right/RM-wrong, 34 (15.3%) contain gold number",
-               "222 items answered right under UR and wrong under RM (33–57 per model); of these, 34 (15.3%; 2–10 per model) contain the gold number",
-               "there are 222 items answered right under UR and wrong under RM (33–57 per model); of these, 34 (15.3%; 2–10 per model) contain the gold number somewhere as a standalone number in the RM output",
+    check_text("§4.4 (A3): parser audit 221 UR-right/RM-wrong, 33 (14.9%) contain gold number",
+               "221 items answered right under UR and wrong under RM (32–57 per model); of these, 33 (14.9%; 1–10 per model) contain the gold number",
+               "there are 221 items answered right under UR and wrong under RM (32–57 per model); of these, 33 (14.9%; 1–10 per model) contain the gold number somewhere as a standalone number in the RM output",
                f"per model {dict(zip(ORDER, a3_right))}; hits {dict(zip(ORDER, a3_hits))}; tot {sum(a3_right)}/{sum(a3_hits)} "
                f"({sum(a3_hits) / sum(a3_right) * 100:.1f}%)",
-               sum(a3_right) == 222 and sum(a3_hits) == 34
-               and f"{sum(a3_hits) / sum(a3_right) * 100:.1f}" == "15.3"
-               and min(a3_right) == 33 and max(a3_right) == 57
-               and min(a3_hits) == 2 and max(a3_hits) == 10)
+               sum(a3_right) == 221 and sum(a3_hits) == 33
+               and f"{sum(a3_hits) / sum(a3_right) * 100:.1f}" == "14.9"
+               and min(a3_right) == 32 and max(a3_right) == 57
+               and min(a3_hits) == 1 and max(a3_hits) == 10)
     check_text("§4.4 (A3): wrong RM answers mostly chosen wrong numbers",
                "Wrong RM answers are therefore overwhelmingly wrong numbers the model chose, not a parser misreading a correct answer.",
                "Wrong RM answers are therefore overwhelmingly wrong numbers the model chose, not a parser misreading a correct answer.",
@@ -1049,31 +1063,30 @@ def main():
     specific = [
         ("Q3B-16bit", "math", "within_ur", 36.0, "between_ur_rm_greedy", 30.0),
         ("L3.2-3B-16bit", "math", "within_ur", 28.0, "between_ur_rm_greedy", 28.0),
-        ("L3.1-8B-4bit", "math", "within_ur", 26.0, "between_ur_rm_greedy", 28.0),
         ("Q3B-4bit", "math", "within_ur", 18.0, "between_ur_rm_greedy", 16.0),
-        ("L3.2-3B-16bit", "nli", "within_roman", 30.7, "between_ur_rm_greedy", 12.0),
+        ("L3.2-3B-16bit", "nli", "within_roman", 28.0, "between_ur_rm_greedy", 11.3),
     ]
     spec_ok = all(f"{A4[s][t][w]['rate'] * 100:.1f}" == f"{v:.1f}" and f"{A4[s][t][b]['rate'] * 100:.1f}" == f"{bv:.1f}"
                   for s, t, w, v, b, bv in specific)
     check_text("§4.4 (A4): noise floor within-script flip rate ranges",
-               "1.3–11.3% (UR) and 0.7–30.7% (RM) on NLI, and 6.0–36.0% (UR) and 0–18.0% (RM) on math",
-               "are 1.3–11.3% (UR) and 0.7–30.7% (RM) on NLI, and 6.0–36.0% (UR) and 0–18.0% (RM) on math",
+               "0.0–10.7% (UR) and 0.0–28.0% (RM) on NLI, and 4.0–36.0% (UR) and 0–22.0% (RM) on math",
+               "are 0.0–10.7% (UR) and 0.0–28.0% (RM) on NLI, and 4.0–36.0% (UR) and 0–22.0% (RM) on math",
                f"NLI UR {min(a4_nli_ur):.1f}–{max(a4_nli_ur):.1f}, RM {min(a4_nli_rm):.1f}–{max(a4_nli_rm):.1f}; "
                f"math UR {min(a4_math_ur):.1f}–{max(a4_math_ur):.1f}, RM {min(a4_math_rm):.1f}–{max(a4_math_rm):.1f}",
-               f"{min(a4_nli_ur):.1f}" == "1.3" and f"{max(a4_nli_ur):.1f}" == "11.3"
-               and f"{min(a4_nli_rm):.1f}" == "0.7" and f"{max(a4_nli_rm):.1f}" == "30.7"
-               and f"{min(a4_math_ur):.1f}" == "6.0" and f"{max(a4_math_ur):.1f}" == "36.0"
-               and f"{min(a4_math_rm):.1f}" == "0.0" and f"{max(a4_math_rm):.1f}" == "18.0",
+               f"{min(a4_nli_ur):.1f}" == "0.0" and f"{max(a4_nli_ur):.1f}" == "10.7"
+               and f"{min(a4_nli_rm):.1f}" == "0.0" and f"{max(a4_nli_rm):.1f}" == "28.0"
+               and f"{min(a4_math_ur):.1f}" == "4.0" and f"{max(a4_math_ur):.1f}" == "36.0"
+               and f"{min(a4_math_rm):.1f}" == "0.0" and f"{max(a4_math_rm):.1f}" == "22.0",
                "n=150 NLI, n=50 math per cell")
     check_text("§4.4 (A4): noise floor specific cells",
-               "Qwen2.5-3B 16-bit 36.0% within-UR vs. 30.0% UR–RM; Llama-3.2-3B 28.0% vs. 28.0%; Llama-3.1-8B 26.0% vs. 28.0%; Qwen2.5-3B 4-bit 18.0% (22.0% for EN) vs. 16.0%; Llama-3.2-3B NLI 30.7% within-RM vs. 12.0% UR–RM; Llama-3.1-8B 38.7% UR–RM vs. 11.3–19.3% within-script",
-               "Qwen2.5-3B 16-bit 36.0% within-UR vs. 30.0% UR–RM; Llama-3.2-3B 28.0% vs. 28.0%; Llama-3.1-8B 26.0% vs. 28.0%; Qwen2.5-3B 4-bit 18.0% (22.0% for EN) vs. 16.0%; and Llama-3.2-3B NLI 30.7% within-RM vs. 12.0% UR–RM. Math flip rates for a single decoding run should therefore be read alongside sampling variance, and the accuracy gaps (15–32pp on CoT, 3.2–24.0pp direct) are the more robust signal. On NLI, the larger UR–RM rates still exceed the within-script noise floor (e.g., Llama-3.1-8B 38.7% UR–RM vs. 11.3–19.3% within-script)",
+               "Qwen2.5-3B 16-bit 36.0% within-UR vs. 30.0% UR–RM; Llama-3.2-3B 28.0% vs. 28.0%; Qwen2.5-3B 4-bit 18.0% (22.0% for EN) vs. 16.0%; Llama-3.2-3B NLI 28.0% within-RM vs. 11.3% UR–RM; Llama-3.1-8B 38.0% UR–RM vs. 8.0–22.7% within-script",
+               "Qwen2.5-3B 16-bit 36.0% within-UR vs. 30.0% UR–RM; Llama-3.2-3B 28.0% vs. 28.0%; Qwen2.5-3B 4-bit 18.0% (22.0% for EN) vs. 16.0%; and Llama-3.2-3B NLI 28.0% within-RM vs. 11.3% UR–RM. Math flip rates for a single decoding run should therefore be read alongside sampling variance, and the accuracy gaps (15–32pp on CoT, 3.2–24.0pp direct) are the more robust signal. On NLI, the larger UR–RM rates still exceed the within-script noise floor (e.g., Llama-3.1-8B 38.0% UR–RM vs. 8.0–22.7% within-script)",
                f"EN Q3B-4bit math within_en {a4_en:.1f}; L3.1 NLI UR–RM {A4['L3.1-8B-4bit']['nli']['between_ur_rm_greedy']['rate'] * 100:.1f} vs within "
                f"UR {A4['L3.1-8B-4bit']['nli']['within_ur']['rate'] * 100:.1f} / RM {A4['L3.1-8B-4bit']['nli']['within_roman']['rate'] * 100:.1f} / EN {A4['L3.1-8B-4bit']['nli']['within_en']['rate'] * 100:.1f}",
                spec_ok and f"{a4_en:.1f}" == "22.0"
-               and f"{A4['L3.1-8B-4bit']['nli']['between_ur_rm_greedy']['rate'] * 100:.1f}" == "38.7"
-               and f"{A4['L3.1-8B-4bit']['nli']['within_ur']['rate'] * 100:.1f}" == "11.3"
-               and f"{A4['L3.1-8B-4bit']['nli']['within_roman']['rate'] * 100:.1f}" == "19.3")
+               and f"{A4['L3.1-8B-4bit']['nli']['between_ur_rm_greedy']['rate'] * 100:.1f}" == "38.0"
+               and f"{A4['L3.1-8B-4bit']['nli']['within_ur']['rate'] * 100:.1f}" == "8.0"
+               and f"{A4['L3.1-8B-4bit']['nli']['within_roman']['rate'] * 100:.1f}" == "22.7")
 
     # ---- Section 5: fertility
     ratios_ur = [ts[m][f"{t}|ur"]["tokens_per_word"] / ts[m][f"{t}|en"]["tokens_per_word"]
@@ -1117,22 +1130,22 @@ def main():
                     missing_by_file[f"{short} {f.stem}"] = n_missing
     tot_missing = sum(missing_by_file.values())
     check_text("§5: log-probability availability",
-               "available for 28,098 of 28,500 rows; missing for 402 Llama math-CoT rows (Llama-3.2-3B: 110 UR, 110 RM; Llama-3.1-8B: 86 UR, 96 RM)",
-               "available for 28,098 of 28,500 rows; it is missing for 402 Llama math-CoT rows (Llama-3.2-3B: 110 UR, 110 RM; Llama-3.1-8B: 86 UR, 96 RM)",
+               "available for 28,104 of 28,500 rows; missing for 396 Llama math-CoT rows (Llama-3.2-3B: 110 UR, 104 RM; Llama-3.1-8B: 86 UR, 96 RM)",
+               "available for 28,104 of 28,500 rows; it is missing for 396 Llama math-CoT rows (Llama-3.2-3B: 110 UR, 104 RM; Llama-3.1-8B: 86 UR, 96 RM)",
                f"missing {tot_missing} of {total_gen}: " + ", ".join(f"{k}={v}" for k, v in sorted(missing_by_file.items())),
-               tot_missing == 402
-               and missing_by_file.get("L3.2-3B-16bit math__roman__cot") == 110
+               tot_missing == 396
+               and missing_by_file.get("L3.2-3B-16bit math__roman__cot") == 104
                and missing_by_file.get("L3.2-3B-16bit math__ur__cot") == 110
                and missing_by_file.get("L3.1-8B-4bit math__roman__cot") == 96
                and missing_by_file.get("L3.1-8B-4bit math__ur__cot") == 86
-               and total_gen - tot_missing == 28098)
+               and total_gen - tot_missing == 28104)
     nli_ur_lower = all(conf(s, "nli", "cot", "ur") < conf(s, "nli", "direct", "ur") for s in ORDER)
     check_text("§5: NLI CoT confidence lower for UR (all five)",
-               "On NLI, CoT is less confident than direct prompting for UR in all five configurations (e.g., Qwen2.5-7B: -0.015 direct vs. -0.248 CoT)",
-               "On NLI, CoT is less confident than direct prompting for UR in all five configurations (e.g., Qwen2.5-7B: -0.015 direct vs. -0.248 CoT)",
+               "On NLI, CoT is less confident than direct prompting for UR in all five configurations (e.g., Qwen2.5-7B: -0.016 direct vs. -0.248 CoT)",
+               "On NLI, CoT is less confident than direct prompting for UR in all five configurations (e.g., Qwen2.5-7B: -0.016 direct vs. -0.248 CoT)",
                f"all five UR: cot < direct = {nli_ur_lower}; Q7B {conf('Q7B-4bit', 'nli', 'direct', 'ur'):.5f} direct vs {conf('Q7B-4bit', 'nli', 'cot', 'ur'):.5f} CoT",
                nli_ur_lower
-               and f"{conf('Q7B-4bit', 'nli', 'direct', 'ur'):.3f}" == "-0.015"
+               and f"{conf('Q7B-4bit', 'nli', 'direct', 'ur'):.3f}" == "-0.016"
                and f"{conf('Q7B-4bit', 'nli', 'cot', 'ur'):.3f}" == "-0.248")
     math_en_higher = all(conf(s, "math", "cot", "en") > conf(s, "math", "direct", "en") for s in ORDER)
     ur_cot_higher = sum(1 for s in ORDER if conf(s, "math", "cot", "ur") > conf(s, "math", "direct", "ur"))
@@ -1147,8 +1160,8 @@ def main():
                     if conf(s, "math", "direct", "roman") < conf(s, "math", "direct", "ur")
                     and conf(s, "math", "direct", "roman") < conf(s, "math", "direct", "en")]
     check_text("§5: direct math RM lowest confidence in four of five",
-               "RM outputs have the lowest mean confidence in four of five configurations (Llama-3.1-8B: -0.31 RM vs. -0.19 UR vs. -0.12 EN; Llama-3.2-3B: -0.27 vs. -0.22 vs. -0.14; Qwen2.5-3B 16-bit: -0.23 vs. -0.20 vs. -0.14; Qwen2.5-7B: -0.178 vs. -0.176, a negligible difference)",
-               "RM outputs have the lowest mean confidence in four of five configurations (Llama-3.1-8B: -0.31 RM vs. -0.19 UR vs. -0.12 EN; Llama-3.2-3B: -0.27 vs. -0.22 vs. -0.14; Qwen2.5-3B 16-bit: -0.23 vs. -0.20 vs. -0.14; Qwen2.5-7B: -0.178 vs. -0.176, a negligible difference)",
+               "RM outputs have the lowest mean confidence in four of five configurations (Llama-3.1-8B: -0.31 RM vs. -0.19 UR vs. -0.12 EN; Llama-3.2-3B: -0.27 vs. -0.21 vs. -0.14; Qwen2.5-3B 16-bit: -0.23 vs. -0.20 vs. -0.14; Qwen2.5-7B: -0.178 vs. -0.176, a negligible difference)",
+               "RM outputs have the lowest mean confidence in four of five configurations (Llama-3.1-8B: -0.31 RM vs. -0.19 UR vs. -0.12 EN; Llama-3.2-3B: -0.27 vs. -0.21 vs. -0.14; Qwen2.5-3B 16-bit: -0.23 vs. -0.20 vs. -0.14; Qwen2.5-7B: -0.178 vs. -0.176, a negligible difference)",
                f"RM lowest in {len(rm_lowest_dm)}/5 ({', '.join(rm_lowest_dm)}); "
                f"L8B {conf('L3.1-8B-4bit', 'math', 'direct', 'roman'):.2f}/{conf('L3.1-8B-4bit', 'math', 'direct', 'ur'):.2f}/{conf('L3.1-8B-4bit', 'math', 'direct', 'en'):.2f}; "
                f"L3.2 {conf('L3.2-3B-16bit', 'math', 'direct', 'roman'):.2f}/{conf('L3.2-3B-16bit', 'math', 'direct', 'ur'):.2f}/{conf('L3.2-3B-16bit', 'math', 'direct', 'en'):.2f}; "
@@ -1159,7 +1172,7 @@ def main():
                and f"{conf('L3.1-8B-4bit', 'math', 'direct', 'ur'):.2f}" == "-0.19"
                and f"{conf('L3.1-8B-4bit', 'math', 'direct', 'en'):.2f}" == "-0.12"
                and f"{conf('L3.2-3B-16bit', 'math', 'direct', 'roman'):.2f}" == "-0.27"
-               and f"{conf('L3.2-3B-16bit', 'math', 'direct', 'ur'):.2f}" == "-0.22"
+               and f"{conf('L3.2-3B-16bit', 'math', 'direct', 'ur'):.2f}" == "-0.21"
                and f"{conf('L3.2-3B-16bit', 'math', 'direct', 'en'):.2f}" == "-0.14"
                and f"{conf('Q3B-16bit', 'math', 'direct', 'roman'):.2f}" == "-0.23"
                and f"{conf('Q3B-16bit', 'math', 'direct', 'ur'):.2f}" == "-0.20"
@@ -1197,16 +1210,16 @@ def main():
                "For RM prompts the metric is zero by construction when the model answers in English (both are Latin script), so the RM column is uninformative",
                "tex text", True)
     check_text("§5: Llama-3.2-3B drift",
-               "Llama-3.2-3B shows the same drift as the Qwen models on NLI (97.7%) but not on math (0%)",
-               "Llama-3.2-3B shows the same drift as the Qwen models on NLI (97.7%) but not on math (0%)",
+               "Llama-3.2-3B shows the same drift as the Qwen models on NLI (97.3%) but not on math (0%)",
+               "Llama-3.2-3B shows the same drift as the Qwen models on NLI (97.3%) but not on math (0%)",
                f"NLI {drift('L3.2-3B-16bit', 'nli', 'cot', 'ur') * 100:.1f}%, math {drift('L3.2-3B-16bit', 'math', 'cot', 'ur') * 100:.1f}%",
-               f"{drift('L3.2-3B-16bit', 'nli', 'cot', 'ur') * 100:.1f}" == "97.7"
+               f"{drift('L3.2-3B-16bit', 'nli', 'cot', 'ur') * 100:.1f}" == "97.3"
                and drift('L3.2-3B-16bit', 'math', 'cot', 'ur') == 0.0)
     check_text("§5: Llama-3.1-8B drift",
-               "Llama-3.1-8B stays in Perso-Arabic except 8% on NLI",
-               "Llama-3.1-8B stays in Perso-Arabic except 8% on NLI",
+               "Llama-3.1-8B stays in Perso-Arabic except 7% on NLI",
+               "Llama-3.1-8B stays in Perso-Arabic except 7% on NLI",
                f"NLI {drift('L3.1-8B-4bit', 'nli', 'cot', 'ur') * 100:.1f}%, math {drift('L3.1-8B-4bit', 'math', 'cot', 'ur') * 100:.1f}%",
-               f"{drift('L3.1-8B-4bit', 'nli', 'cot', 'ur') * 100:.0f}" == "8"
+               f"{drift('L3.1-8B-4bit', 'nli', 'cot', 'ur') * 100:.0f}" == "7"
                and drift('L3.1-8B-4bit', 'math', 'cot', 'ur') == 0.0)
     check_text("§5: drift does not by itself predict the RM gap",
                "Drift therefore does not by itself predict the RM gap (Llama-3.1-8B does not drift yet shows the same math pattern), but it shows that script identity is not preserved through generation.",
@@ -1225,30 +1238,30 @@ def main():
     inc5 = [(s, t) for s in ORDER for t in TASKS if deltas[(s, t)] >= 10.0]
     unch = [(s, t) for s in ORDER for t in TASKS if abs(deltas[(s, t)]) <= 3.3 + 1e-9]
     dec = [(s, t) for s in ORDER for t in TASKS if deltas[(s, t)] < -0.05]
-    listed = [("Q7B-4bit", "nli", "4.7", "27.0"), ("Q7B-4bit", "math", "10.0", "44.0"),
+    listed = [("Q7B-4bit", "nli", "4.7", "27.7"), ("Q7B-4bit", "math", "10.0", "44.0"),
               ("L3.2-3B-16bit", "nli", "12.7", "42.7"), ("Q3B-4bit", "math", "19.3", "29.3"),
               ("Q3B-16bit", "math", "29.3", "40.7"), ("Q3B-16bit", "nli", "15.0", "16.7"),
-              ("L3.2-3B-16bit", "math", "25.3", "28.7"), ("L3.1-8B-4bit", "math", "33.3", "35.3"),
-              ("Q3B-4bit", "nli", "28.0", "27.0"), ("L3.1-8B-4bit", "nli", "39.0", "34.7")]
+              ("L3.2-3B-16bit", "math", "26.0", "27.3"), ("L3.1-8B-4bit", "math", "33.3", "35.3"),
+              ("Q3B-4bit", "nli", "28.7", "28.0"), ("L3.1-8B-4bit", "nli", "38.7", "36.0")]
     listed_ok = all(
         f"{A5[s][t]['flip_rate'] * 100:.1f}" == dv and f"{A6MAP[(s, t, 'cot')]['flip_rate'] * 100:.1f}" == cv
         for s, t, dv, cv in listed)
-    check_text("§5: CoT flip change classes (5 up >=10pp, 3 unchanged <=3.3pp, 2 down NLI)",
-               "increases UR–RM flips by at least 10pp in 5/10 cells, unchanged within 3.3pp in 3, decreases NLI in 2; H5 not supported",
-               "increases UR–RM flips by at least 10pp in 5 of 10 model–task cells (Qwen2.5-7B NLI 4.7%->27.0%; Qwen2.5-7B math 10.0%->44.0%; Llama-3.2-3B NLI 12.7%->42.7%; Qwen2.5-3B 4-bit math 19.3%->29.3%; Qwen2.5-3B 16-bit math 29.3%->40.7%), leaves them essentially unchanged within 3.3pp in 3 (Qwen2.5-3B 16-bit NLI +1.7pp; Llama-3.2-3B math +3.3pp; Llama-3.1-8B math +2.0pp), and decreases them for NLI in 2 (Qwen2.5-3B 4-bit 28.0%->27.0%, -1.0pp; Llama-3.1-8B 39.0%->34.7%, -4.3pp, the degenerate cell). H5 (CoT reduces flips) is not supported",
+    check_text("§5: CoT flip change classes (5 up >=10pp, 5 within 3.3pp, 2 of those small NLI decreases)",
+               "increases UR–RM flips by at least 10pp in 5/10 cells, within 3.3pp in the other 5 (two small NLI decreases); H5 not supported",
+               "increases UR–RM flips by at least 10pp in 5 of 10 model–task cells (Qwen2.5-7B NLI 4.7%->27.7%; Qwen2.5-7B math 10.0%->44.0%; Llama-3.2-3B NLI 12.7%->42.7%; Qwen2.5-3B 4-bit math 19.3%->29.3%; Qwen2.5-3B 16-bit math 29.3%->40.7%) and leaves them within 3.3pp in the other 5 (Qwen2.5-3B 4-bit NLI -0.7pp; Qwen2.5-3B 16-bit NLI +1.7pp; Llama-3.2-3B math +1.3pp; Llama-3.1-8B NLI -2.7pp, the degenerate cell; Llama-3.1-8B math +2.0pp), so no cell shows a decrease beyond 3.3pp. H5 (CoT reduces flips) is not supported",
                f"inc {len(inc5)} {[(s, t, round(deltas[(s, t)], 1)) for s, t in inc5]}; "
                f"unch {len(unch)}: {[(s, t, round(deltas[(s, t)], 1)) for s, t in unch]}; "
                f"dec {len(dec)}: {[(s, t, round(deltas[(s, t)], 1)) for s, t in dec]}",
-               len(inc5) == 5 and len(unch) == 3 and len(dec) == 2
+               len(inc5) == 5 and len(unch) == 5 and len(dec) == 2
                and all(t == "nli" for _, t in dec) and listed_ok
-               and f"{deltas[('Q3B-4bit', 'nli')]:.1f}" == "-1.0"
-               and f"{deltas[('L3.1-8B-4bit', 'nli')]:.1f}" == "-4.3")
+               and f"{deltas[('Q3B-4bit', 'nli')]:.1f}" == "-0.7"
+               and f"{deltas[('L3.1-8B-4bit', 'nli')]:.1f}" == "-2.7")
     ratios_math = [A6MAP[(s, "math", "cot")]["ur_rm"] / A6MAP[(s, "math", "cot")]["rm_ur"] for s in ORDER]
-    check_text("§5: UR->RM outnumbers RM->UR 3–6× on math",
-               "UR->RM flips outnumber RM->UR flips 3–6× on math",
-               "UR->RM flips outnumber RM->UR flips 3–6× on math, i.e. CoT makes RM specifically worse at reaching the right answer, not merely different",
+    check_text("§5: UR->RM outnumbers RM->UR 3.6–6.3× on math",
+               "UR->RM flips outnumber RM->UR flips 3.6–6.3× on math",
+               "UR->RM flips outnumber RM->UR flips 3.6–6.3× on math, i.e. CoT makes RM specifically worse at reaching the right answer, not merely different",
                f"ratios {', '.join(f'{x:.1f}' for x in ratios_math)}",
-               f"{min(ratios_math):.0f}" == "3" and f"{max(ratios_math):.0f}" == "6"
+               f"{min(ratios_math):.1f}" == "3.6" and f"{max(ratios_math):.1f}" == "6.3"
                and all(A6MAP[(s, "math", "cot")]["ur_rm"] > A6MAP[(s, "math", "cot")]["rm_ur"] for s in ORDER))
 
     # ---- Table 7 hypotheses
@@ -1259,26 +1272,26 @@ def main():
     flips_ge8 = sum(1 for s, t, p in all_cells if flip(s, t, p) >= 8.0)
     only_below = [(s, t, p, flip(s, t, p)) for s, t, p in all_cells if flip(s, t, p) < 8.0]
     check_text("Table 7 H1: gap <3pp in 3/10 NLI cells",
-               "<3pp in 3/10 NLI cells (2.7pp in Qwen2.5-7B direct, Qwen2.5-3B 16-bit CoT, Llama-3.2-3B CoT)",
-               "absolute gap <3pp in 3/10 NLI cells (2.7pp in Qwen2.5-7B direct, Qwen2.5-3B 16-bit CoT, Llama-3.2-3B CoT)",
+               "<3pp in 3/10 NLI cells (2.8pp in Qwen2.5-7B direct, 1.3pp in Qwen2.5-3B 16-bit CoT, 0.7pp in Llama-3.2-3B CoT)",
+               "absolute gap <3pp in 3/10 NLI cells (2.8pp in Qwen2.5-7B direct, 1.3pp in Qwen2.5-3B 16-bit CoT, 0.7pp in Llama-3.2-3B CoT)",
                f"{len(nli_small)}/10 cells: " + ", ".join(f"{s} {p} {g:.2f}pp" for s, p, g in nli_small),
                len(nli_small) == 3 and {(s, p) for s, p, _ in nli_small}
                == {("Q7B-4bit", "direct"), ("Q3B-16bit", "cot"), ("L3.2-3B-16bit", "cot")}
-               and all(f"{abs(g):.1f}" == "2.7" for _, _, g in nli_small))
+               and sorted(f"{abs(g):.1f}" for _, _, g in nli_small) == ["0.7", "1.3", "2.8"])
     check_text("Table 7 H1: math gaps 3.2–32.0pp",
                "math gaps 3.2–32.0pp",
                "math gaps 3.2–32.0pp",
                f"{min(all_gaps_math):.1f}–{max(all_gaps_math):.1f}pp",
                f"{min(all_gaps_math):.1f}" == "3.2" and f"{max(all_gaps_math):.1f}" == "32.0")
     check_text("Table 7 H1: flips >=8% in 19/20 cells",
-               "flips >=8% in 19/20 cells (below only Qwen2.5-7B NLI direct, 5.1%)",
-               "flips >=8% in 19/20 cells (below only Qwen2.5-7B NLI direct, 5.1%)",
+               "flips >=8% in 19/20 cells (below only Qwen2.5-7B NLI direct, 5.2%)",
+               "flips >=8% in 19/20 cells (below only Qwen2.5-7B NLI direct, 5.2%)",
                f"{flips_ge8}/20; below: {only_below}",
                flips_ge8 == 19 and len(only_below) == 1 and only_below[0][:3] == ("Q7B-4bit", "nli", "direct")
-               and f"{only_below[0][3]:.1f}" == "5.1")
+               and f"{only_below[0][3]:.1f}" == "5.2")
     check_text("Table 7 H2 row",
-               "Not supported, though only weakly testable: Qwen NLI 29.5→5.1% but math 29.3→44.0%; Llama NLI 13.2→41.4%, math 28.7→35.3%",
-               "Not supported, though only weakly testable: Qwen NLI 29.5->5.1% but math 29.3->44.0%; Llama NLI 13.2->41.4%, math 28.7->35.3%; the Llama comparison confounds version and precision, and Qwen 7B exists only at 4-bit",
+               "Not supported, though only weakly testable: Qwen NLI 29.5→5.2% but math 29.3→44.0%; Llama NLI 12.9→40.9%, math 27.3→35.3%",
+               "Not supported, though only weakly testable: Qwen NLI 29.5->5.2% but math 29.3->44.0%; Llama NLI 12.9->40.9%, math 27.3->35.3%; the Llama comparison confounds version and precision, and Qwen 7B exists only at 4-bit",
                f"Qwen NLI {flip('Q3B-4bit', 'nli', 'direct'):.1f}->{flip('Q7B-4bit', 'nli', 'direct'):.1f}, "
                f"math {flip('Q3B-4bit', 'math', 'cot'):.1f}->{flip('Q7B-4bit', 'math', 'cot'):.1f}; "
                f"Llama NLI {flip('L3.2-3B-16bit', 'nli', 'direct'):.1f}->{flip('L3.1-8B-4bit', 'nli', 'direct'):.1f}, "
@@ -1287,15 +1300,15 @@ def main():
                 f"{flip('Q3B-4bit', 'math', 'cot'):.1f}", f"{flip('Q7B-4bit', 'math', 'cot'):.1f}",
                 f"{flip('L3.2-3B-16bit', 'nli', 'direct'):.1f}", f"{flip('L3.1-8B-4bit', 'nli', 'direct'):.1f}",
                 f"{flip('L3.2-3B-16bit', 'math', 'cot'):.1f}", f"{flip('L3.1-8B-4bit', 'math', 'cot'):.1f}")
-               == ("29.5", "5.1", "29.3", "44.0", "13.2", "41.4", "28.7", "35.3"))
+               == ("29.5", "5.2", "29.3", "44.0", "12.9", "40.9", "27.3", "35.3"))
     check_text("Table 7 H3 row",
-               "4-bit higher on NLI direct (29.5 vs. 15.9%), lower on math CoT (29.3 vs. 40.7%)",
-               "4-bit higher on NLI direct (29.5 vs. 15.9%), lower on math CoT (29.3 vs. 40.7%)",
+               "4-bit higher on NLI direct (29.5 vs. 16.1%), lower on math CoT (29.3 vs. 40.7%)",
+               "4-bit higher on NLI direct (29.5 vs. 16.1%), lower on math CoT (29.3 vs. 40.7%)",
                f"NLI {flip('Q3B-4bit', 'nli', 'direct'):.1f} vs {flip('Q3B-16bit', 'nli', 'direct'):.1f}; "
                f"math CoT {flip('Q3B-4bit', 'math', 'cot'):.1f} vs {flip('Q3B-16bit', 'math', 'cot'):.1f}",
                (f"{flip('Q3B-4bit', 'nli', 'direct'):.1f}", f"{flip('Q3B-16bit', 'nli', 'direct'):.1f}",
                 f"{flip('Q3B-4bit', 'math', 'cot'):.1f}", f"{flip('Q3B-16bit', 'math', 'cot'):.1f}")
-               == ("29.5", "15.9", "29.3", "40.7"))
+               == ("29.5", "16.1", "29.3", "40.7"))
     check_text("Table 7 H4 row", "RM is less fertile (1.9 vs. 3.1 tok/word); lower RM confidence on math (4/5 direct, 5/5 CoT) but not NLI",
                "Fertility opposite: RM is less fertile (1.9 vs. 3.1 tok/word). Lower RM confidence co-occurs with flips on math (lowest in 4/5 direct cells, negligible difference in Qwen2.5-7B, and 5/5 CoT cells) but not on NLI, where Qwen direct confidence does not separate the scripts",
                f"RM mean {statistics.mean(fert_rm):.2f}, UR mean {statistics.mean(fert_ur):.2f}; "
@@ -1305,35 +1318,35 @@ def main():
                and len(rm_lowest_dm) == 4 and len(rm_lowest_mc) == 5
                and abs(conf('Q7B-4bit', 'math', 'direct', 'roman') - conf('Q7B-4bit', 'math', 'direct', 'ur')) < 0.01
                and max(abs(a - b) for a, b in zip(qwen_nli_ur, qwen_nli_rm)) < 0.01)
-    check_text("Table 7 H5 row", "Not supported: same items CoT raises flips >=10pp in 5/10 cells, changes <=3.3pp in 3, lowers NLI in 2",
-               "Not supported: on the same items CoT raises flips by $\\ge$10pp in 5/10 cells, changes them $\\le$3.3pp in 3, and lowers them for NLI in 2 (Qwen2.5-3B 4-bit, Llama-3.1-8B)",
+    check_text("Table 7 H5 row", "Not supported: same items CoT raises flips >=10pp in 5/10 cells, changes <=3.3pp in the other 5 (two small NLI decreases)",
+               "Not supported: on the same items CoT raises flips by $\\ge$10pp in 5/10 cells and changes them by $\\le$3.3pp in the other 5 (two are small NLI decreases: Qwen2.5-3B 4-bit, Llama-3.1-8B)",
                f"inc {len(inc5)}, unch {len(unch)}, dec {len(dec)}; dec cells: {sorted(set(dec))}",
-               len(inc5) == 5 and len(unch) == 3 and len(dec) == 2
+               len(inc5) == 5 and len(unch) == 5 and len(dec) == 2
                and set(dec) == {("Q3B-4bit", "nli"), ("L3.1-8B-4bit", "nli")})
     all_nli_k = [kap(s, "nli", p) for s in ORDER for p in ("direct", "cot")]
     nli_k_excl = [kap(s, "nli", p) for s in ORDER for p in ("direct", "cot")
                   if (s, p) != ("L3.1-8B-4bit", "cot")]
     h6_pairs = {
-        ("Q3B-16bit", "nli", "cot"): (29, 21), ("L3.2-3B-16bit", "nli", "cot"): (60, 68),
-        ("Q3B-4bit", "nli", "cot"): (52, 29), ("Q7B-4bit", "nli", "direct"): (39, 12),
+        ("Q3B-16bit", "nli", "cot"): (27, 23), ("L3.2-3B-16bit", "nli", "cot"): (63, 65),
+        ("Q3B-4bit", "nli", "cot"): (55, 29), ("Q7B-4bit", "nli", "direct"): (40, 12),
     }
     h6_ok = all(rc(s, t, p)["a_wrong_b_right"] == a and rc(s, t, p)["a_right_b_wrong"] == b
                 for (s, t, p), (a, b) in h6_pairs.items())
-    check_text("Table 7 H6 row", "Not supported: NLI flips bidirectional in some cells and asymmetric in others; κ_lab 0.14–0.44 excl. degenerate; math CoT κ_corr 0.12–0.26",
-               "Not supported: NLI flips are bidirectional only in some cells (e.g., Qwen2.5-3B 16-bit CoT 29 vs. 21; Llama-3.2-3B CoT 60 vs. 68) and clearly asymmetric in others (Qwen2.5-3B 4-bit CoT 52 vs. 29; Qwen2.5-7B direct 39 vs. 12), with $\\kappa_{\\mathrm{lab}}$ 0.14–0.44 excluding the degenerate Llama-3.1-8B NLI CoT cell; on math CoT, RM falls below UR and $\\kappa_{\\mathrm{corr}}$ is 0.12–0.26",
+    check_text("Table 7 H6 row", "Not supported: NLI flips bidirectional in some cells and asymmetric in others; κ_lab 0.16–0.45 excl. degenerate; math CoT κ_corr 0.12–0.27",
+               "Not supported: NLI flips are bidirectional only in some cells (e.g., Qwen2.5-3B 16-bit CoT 27 vs. 23; Llama-3.2-3B CoT 63 vs. 65) and clearly asymmetric in others (Qwen2.5-3B 4-bit CoT 55 vs. 29; Qwen2.5-7B direct 40 vs. 12), with $\\kappa_{\\mathrm{lab}}$ 0.16–0.45 excluding the degenerate Llama-3.1-8B NLI CoT cell; on math CoT, RM falls below UR and $\\kappa_{\\mathrm{corr}}$ is 0.12–0.27",
                f"NLI κ_lab all {min(all_nli_k):.3f}–{max(all_nli_k):.3f}, excl. degenerate {min(nli_k_excl):.3f}–{max(nli_k_excl):.3f}; "
                f"math CoT κ_corr {min(mc_kc):.3f}–{max(mc_kc):.3f}; pairs ok {h6_ok}",
-               f"{min(all_nli_k):.2f}" == "0.12" and f"{max(all_nli_k):.2f}" == "0.44"
-               and f"{min(nli_k_excl):.2f}" == "0.14" and f"{max(nli_k_excl):.2f}" == "0.44"
-               and f"{min(mc_kc):.2f}" == "0.12" and f"{max(mc_kc):.2f}" == "0.26" and h6_ok)
+               f"{min(all_nli_k):.2f}" == "-0.06" and f"{max(all_nli_k):.2f}" == "0.45"
+               and f"{min(nli_k_excl):.2f}" == "0.16" and f"{max(nli_k_excl):.2f}" == "0.45"
+               and f"{min(mc_kc):.2f}" == "0.12" and f"{max(mc_kc):.2f}" == "0.27" and h6_ok)
 
     # ---- Discussion / Limitations / Conclusion
-    check_text("Discussion: 5.1–41.4% NLI direct, up to 42.7% CoT, 44.0% math CoT",
-               "can miss 5.1–41.4% item-level disagreement (NLI direct), up to 42.7% (NLI CoT) and 44.0% (math CoT)",
-               "can miss 5.1–41.4% item-level disagreement (NLI direct), up to 42.7% (NLI CoT) and 44.0% (math CoT)",
+    check_text("Discussion: 5.2–40.9% NLI direct, up to 42.7% CoT, 44.0% math CoT",
+               "can miss 5.2–40.9% item-level disagreement (NLI direct), up to 42.7% (NLI CoT) and 44.0% (math CoT)",
+               "can miss 5.2–40.9% item-level disagreement (NLI direct), up to 42.7% (NLI CoT) and 44.0% (math CoT)",
                f"NLI direct {min(dn_flips):.1f}–{max(dn_flips):.1f}%; NLI CoT max {max(flip(s, 'nli', 'cot') for s in ORDER):.1f}%; "
                f"math CoT max {max(flip(s, 'math', 'cot') for s in ORDER):.1f}%",
-               f"{min(dn_flips):.1f}" == "5.1" and f"{max(dn_flips):.1f}" == "41.4"
+               f"{min(dn_flips):.1f}" == "5.2" and f"{max(dn_flips):.1f}" == "40.9"
                and f"{max(flip(s, 'nli', 'cot') for s in ORDER):.1f}" == "42.7"
                and f"{max(flip(s, 'math', 'cot') for s in ORDER):.1f}" == "44.0")
     check_text("Discussion: reporting recommendation",
@@ -1341,12 +1354,12 @@ def main():
                "We recommend reporting a paired agreement statistic (flip rate with exact McNemar, bootstrap CI and $\\kappa$) whenever two orthographies or variants of one language are compared",
                "tex text", True)
     half_ratios = [acc(s, "math", "cot", "roman") / acc(s, "math", "cot", "ur") for s in ORDER]
-    check_text("Discussion: 0.38–0.53 of UR under CoT, ordering holds direct",
-               "lowers accuracy to 0.38–0.53 of the UR level under CoT in every configuration we tested, and the ordering also holds under direct prompting",
-               "lowers accuracy to 0.38–0.53 of the UR level under CoT in every configuration we tested, and the ordering also holds under direct prompting",
+    check_text("Discussion: 0.38–0.52 of UR under CoT, ordering holds direct",
+               "lowers accuracy to 0.38–0.52 of the UR level under CoT in every configuration we tested, and the ordering also holds under direct prompting",
+               "lowers accuracy to 0.38–0.52 of the UR level under CoT in every configuration we tested, and the ordering also holds under direct prompting",
                f"RM/UR accuracy ratio {min(half_ratios):.2f}–{max(half_ratios):.2f}; direct UR>RM in "
                f"{sum(1 for s in ORDER if gap(s, 'math', 'direct') > 0)}/5",
-               f"{min(half_ratios):.2f}" == "0.38" and f"{max(half_ratios):.2f}" == "0.53"
+               f"{min(half_ratios):.2f}" == "0.38" and f"{max(half_ratios):.2f}" == "0.52"
                and all(gap(s, "math", "direct") > 0 for s in ORDER))
     check_text("Discussion: persistence across families/sizes/precisions/styles/direction",
                "persistence of this gap across model families, sizes (3B–8B), precisions (4-bit/16-bit), prompting styles, and the direction of flips (UR->RM dominates)",
@@ -1358,11 +1371,11 @@ def main():
                "tex text", True)
     r32 = rc("L3.2-3B-16bit", "nli", "direct")
     check_text("Discussion: NLI aggregate gap goes either direction",
-               "Llama-3.2-3B direct 50 UR->RM vs. 82 RM->UR flips; Qwen2.5-7B direct 39 vs. 12",
-               "on NLI the aggregate gap goes in either direction across cells (e.g., Llama-3.2-3B direct 50 UR->RM vs. 82 RM->UR flips; Qwen2.5-7B direct 39 vs. 12)",
+               "Llama-3.2-3B direct 49 UR->RM vs. 80 RM->UR flips; Qwen2.5-7B direct 40 vs. 12",
+               "on NLI the aggregate gap goes in either direction across cells (e.g., Llama-3.2-3B direct 49 UR->RM vs. 80 RM->UR flips; Qwen2.5-7B direct 40 vs. 12)",
                f"L3.2 {r32['a_wrong_b_right']} vs {r32['a_right_b_wrong']}; Q7B {q7['a_wrong_b_right']} vs {q7['a_right_b_wrong']}",
-               r32["a_wrong_b_right"] == 50 and r32["a_right_b_wrong"] == 82
-               and q7["a_wrong_b_right"] == 39 and q7["a_right_b_wrong"] == 12)
+               r32["a_wrong_b_right"] == 49 and r32["a_right_b_wrong"] == 80
+               and q7["a_wrong_b_right"] == 40 and q7["a_right_b_wrong"] == 12)
     check_text("Limitations (1): XNLI-Ur human-translated but noisy",
                "XNLI-Ur is human-translated by professional translators but still noisy",
                "XNLI-Ur is human-translated by professional translators \\citep{conneau-etal-2018-xnli} but still noisy",
@@ -1372,11 +1385,11 @@ def main():
                f"CER mean {statistics.mean(cers):.4f}, WER mean {statistics.mean(wers):.4f}",
                abs(statistics.mean(cers) - 0.175) <= 0.0005 and abs(statistics.mean(wers) - 0.443) <= 0.0005)
     check_text("Limitations (4): Qwen2.5-7B anomaly",
-               "English direct accuracy below the 3B model on both tasks (NLI 65.5 vs. 84.8; math 29.6 vs. 56.8)",
-               "Qwen2.5-7B is an anomaly, with English direct accuracy below the 3B model on both tasks (NLI 65.5 vs. 84.8; math 29.6 vs. 56.8), so cross-size comparisons are only weakly informative",
+               "English direct accuracy below the 3B model on both tasks (NLI 65.5 vs. 84.5; math 29.6 vs. 56.8)",
+               "Qwen2.5-7B is an anomaly, with English direct accuracy below the 3B model on both tasks (NLI 65.5 vs. 84.5; math 29.6 vs. 56.8), so cross-size comparisons are only weakly informative",
                f"Q7B EN {acc('Q7B-4bit', 'nli', 'direct', 'en'):.1f}/{acc('Q7B-4bit', 'math', 'direct', 'en'):.1f}; "
                f"Q3B-4bit EN {acc('Q3B-4bit', 'nli', 'direct', 'en'):.1f}/{acc('Q3B-4bit', 'math', 'direct', 'en'):.1f}",
-               f"{acc('Q7B-4bit', 'nli', 'direct', 'en'):.1f}" == "65.5" and f"{acc('Q3B-4bit', 'nli', 'direct', 'en'):.1f}" == "84.8"
+               f"{acc('Q7B-4bit', 'nli', 'direct', 'en'):.1f}" == "65.5" and f"{acc('Q3B-4bit', 'nli', 'direct', 'en'):.1f}" == "84.5"
                and f"{acc('Q7B-4bit', 'math', 'direct', 'en'):.1f}" == "29.6" and f"{acc('Q3B-4bit', 'math', 'direct', 'en'):.1f}" == "56.8")
     check_text("Limitations (5): 384-token cap smaller word budget for UR (124 vs. 198)",
                "at 3.11 tokens/word for UR vs. 1.94 for RM, the cap allows roughly 124 UR words vs. 198 RM words, a smaller word budget for UR",
@@ -1387,14 +1400,14 @@ def main():
                "Model revision hashes were not logged at evaluation time, so checkpoints cannot be pinned beyond the model names",
                "Model revision hashes were not logged at evaluation time, so checkpoints cannot be pinned beyond the model names in Section~\\ref{sec:method}.",
                "tex text", True)
-    check_text("Conclusion: up to 41.4% direct, 42.7% CoT, 0.38–0.53, 44.0% math CoT, 28,500 generations",
-               "flipping on up to 41.4% of items under direct prompting and up to 42.7% under chain-of-thought prompting; ... 0.38–0.53 ... up to 44.0% of math CoT items flip ... all 28,500 generations are released",
-               "flipping on up to 41.4% of items under direct prompting and up to 42.7% under chain-of-thought prompting; on math, with automatically romanized items, Roman Urdu accuracy falls to 0.38–0.53 of Perso-Arabic accuracy under chain-of-thought prompting, and it is lower under direct prompting too, at both 4-bit and 16-bit precision, while tokenizer fertility points the other way; up to 44.0% of math CoT items flip",
+    check_text("Conclusion: up to 40.9% direct, 42.7% CoT, 0.38–0.52, 44.0% math CoT, 28,500 generations",
+               "flipping on up to 40.9% of items under direct prompting and up to 42.7% under chain-of-thought prompting; ... 0.38–0.52 ... up to 44.0% of math CoT items flip ... all 28,500 generations are released",
+               "flipping on up to 40.9% of items under direct prompting and up to 42.7% under chain-of-thought prompting; on math, with automatically romanized items, Roman Urdu accuracy falls to 0.38–0.52 of Perso-Arabic accuracy under chain-of-thought prompting, and it is lower under direct prompting too, at both 4-bit and 16-bit precision, while tokenizer fertility points the other way; up to 44.0% of math CoT items flip",
                f"max direct NLI {max(flip(s, 'nli', 'direct') for s in ORDER):.1f}%; max CoT NLI {max(flip(s, 'nli', 'cot') for s in ORDER):.1f}%; "
                f"ratios {min(half_ratios):.2f}–{max(half_ratios):.2f}; math CoT max {max(flip(s, 'math', 'cot') for s in ORDER):.1f}%; total {total_gen}",
-               f"{max(flip(s, 'nli', 'direct') for s in ORDER):.1f}" == "41.4"
+               f"{max(flip(s, 'nli', 'direct') for s in ORDER):.1f}" == "40.9"
                and f"{max(flip(s, 'nli', 'cot') for s in ORDER):.1f}" == "42.7"
-               and f"{min(half_ratios):.2f}" == "0.38" and f"{max(half_ratios):.2f}" == "0.53"
+               and f"{min(half_ratios):.2f}" == "0.38" and f"{max(half_ratios):.2f}" == "0.52"
                and f"{max(flip(s, 'math', 'cot') for s in ORDER):.1f}" == "44.0" and total_gen == 28500)
     check_text("Conclusion: direct lower at both precisions; human subset pending",
                "at both 4-bit and 16-bit precision; ... a human-written Roman Urdu subset (150 items) is flagged in the release and still pending",
@@ -1515,34 +1528,34 @@ def main():
     c1 = "/".join(str(eun[s]["a_right_b_wrong"]) for s in ("Q3B-4bit", "Q3B-16bit"))
     c2 = "/".join(str(eun[s]["a_wrong_b_right"]) for s in ("Q3B-4bit", "Q3B-16bit"))
     check_text("App. C: direct NLI EN vs UR counts",
-               "347/62 (p<10^-11, κ=0.35); 384/47 (κ=0.26); 273/10 (κ=0.21); 317/58 (κ=0.06); 184/149 (p=0.06, κ=0.26)",
-               "347/62 (p<10^-11, κ=0.35); Qwen2.5-3B 16-bit 384/47 (κ=0.26); Qwen2.5-7B 273/10 (κ=0.21); Llama-3.2-3B 317/58 (κ=0.06); Llama-3.1-8B 184/149 (p=0.06, κ=0.26)",
+               "347/63 (p<10^-11, κ=0.35); 380/48 (κ=0.26); 272/10 (κ=0.22); 312/55 (κ=0.06); 186/151 (p=0.06, κ=0.26)",
+               "347/63 (p<10^-11, κ=0.35); Qwen2.5-3B 16-bit 380/48 (κ=0.26); Qwen2.5-7B 272/10 (κ=0.22); Llama-3.2-3B 312/55 (κ=0.06); Llama-3.1-8B 186/151 (p=0.06, κ=0.26)",
                "; ".join(f"{s} {eun[s]['a_right_b_wrong']}/{eun[s]['a_wrong_b_right']} p={eun[s]['p']:.2g} κ={eun[s]['kappa']:.3f}" for s in ORDER),
-               eun["Q3B-4bit"]["a_right_b_wrong"] == 347 and eun["Q3B-4bit"]["a_wrong_b_right"] == 62
+               eun["Q3B-4bit"]["a_right_b_wrong"] == 347 and eun["Q3B-4bit"]["a_wrong_b_right"] == 63
                and eun["Q3B-4bit"]["p"] < 1e-11 and f"{eun['Q3B-4bit']['kappa']:.2f}" == "0.35"
-               and eun["Q3B-16bit"]["a_right_b_wrong"] == 384 and eun["Q3B-16bit"]["a_wrong_b_right"] == 47
+               and eun["Q3B-16bit"]["a_right_b_wrong"] == 380 and eun["Q3B-16bit"]["a_wrong_b_right"] == 48
                and f"{eun['Q3B-16bit']['kappa']:.2f}" == "0.26"
-               and eun["Q7B-4bit"]["a_right_b_wrong"] == 273 and eun["Q7B-4bit"]["a_wrong_b_right"] == 10
-               and f"{eun['Q7B-4bit']['kappa']:.2f}" == "0.21"
-               and eun["L3.2-3B-16bit"]["a_right_b_wrong"] == 317 and eun["L3.2-3B-16bit"]["a_wrong_b_right"] == 58
+               and eun["Q7B-4bit"]["a_right_b_wrong"] == 272 and eun["Q7B-4bit"]["a_wrong_b_right"] == 10
+               and f"{eun['Q7B-4bit']['kappa']:.2f}" == "0.22"
+               and eun["L3.2-3B-16bit"]["a_right_b_wrong"] == 312 and eun["L3.2-3B-16bit"]["a_wrong_b_right"] == 55
                and f"{eun['L3.2-3B-16bit']['kappa']:.2f}" == "0.06"
-               and eun["L3.1-8B-4bit"]["a_right_b_wrong"] == 184 and eun["L3.1-8B-4bit"]["a_wrong_b_right"] == 149
+               and eun["L3.1-8B-4bit"]["a_right_b_wrong"] == 186 and eun["L3.1-8B-4bit"]["a_wrong_b_right"] == 151
                and f"{eun['L3.1-8B-4bit']['p']:.2f}" == "0.06" and f"{eun['L3.1-8B-4bit']['kappa']:.2f}" == "0.26")
     eum = {s: ec(s, "math", "direct", "en-vs-ur") for s in ORDER}
     dm_counts = [(eum[s]["a_right_b_wrong"], eum[s]["a_wrong_b_right"]) for s in ORDER]
     check_text("App. C: direct math EN vs UR counts",
-               "112/11, 95/15, 48/6, 121/11, 98/11 (all p<10^-8)",
-               "Direct math: 112/11, 95/15, 48/6, 121/11, 98/11 respectively (all p<10^-8)",
+               "112/11, 95/15, 48/6, 121/10, 98/11 (all p<10^-8)",
+               "Direct math: 112/11, 95/15, 48/6, 121/10, 98/11 respectively (all p<10^-8)",
                f"{dm_counts}; max p {max(eum[s]['p'] for s in ORDER):.2g}",
-               dm_counts == [(112, 11), (95, 15), (48, 6), (121, 11), (98, 11)]
+               dm_counts == [(112, 11), (95, 15), (48, 6), (121, 10), (98, 11)]
                and max(eum[s]["p"] for s in ORDER) < 1e-8)
     euc = {s: ec(s, "math", "cot", "en-vs-ur") for s in ORDER}
     cm_counts = [(euc[s]["a_right_b_wrong"], euc[s]["a_wrong_b_right"]) for s in ORDER]
     check_text("App. C: CoT math EN vs UR counts",
-               "Qwen2.5-7B 44/2, Llama-3.1-8B 71/4, Qwen2.5-3B 4-bit 77/2, 16-bit 67/5, Llama-3.2-3B 76/3 (all p<10^-10)",
-               "CoT math: Qwen2.5-7B 44/2, Llama-3.1-8B 71/4, Qwen2.5-3B 4-bit 77/2, 16-bit 67/5, Llama-3.2-3B 76/3 (all p<10^-10)",
+               "Qwen2.5-7B 44/2, Llama-3.1-8B 71/4, Qwen2.5-3B 4-bit 77/2, 16-bit 67/5, Llama-3.2-3B 77/2 (all p<10^-10)",
+               "CoT math: Qwen2.5-7B 44/2, Llama-3.1-8B 71/4, Qwen2.5-3B 4-bit 77/2, 16-bit 67/5, Llama-3.2-3B 77/2 (all p<10^-10)",
                f"order Q3B-4,Q3B-16,Q7B,L3.2,L3.1 = {cm_counts}; max p {max(euc[s]['p'] for s in ORDER):.2g}",
-               cm_counts == [(77, 2), (67, 5), (44, 2), (76, 3), (71, 4)]
+               cm_counts == [(77, 2), (67, 5), (44, 2), (77, 2), (71, 4)]
                and max(euc[s]["p"] for s in ORDER) < 1e-10)
     cmp_cells = []
     for s in ORDER:
@@ -1556,23 +1569,23 @@ def main():
     smaller = [(s, t, p, er, eu) for s, t, p, er, eu in cmp_cells if er < eu - 1e-9]
     math_at_least = all(er >= eu - 1e-9 for s, t, p, er, eu in cmp_cells if t == "math")
     check_text("App. C: RM–EN vs UR–EN flip rates",
-               "larger in 17 of 20 model–task–prompt cells, equal in one, smaller in two (Llama-3.1-8B NLI CoT, 53.7% vs. 61.7%; Llama-3.2-3B NLI direct, 34.3% vs. 37.5%); at least as large in all ten math cells",
-               "are larger than UR–EN ones in 17 of 20 model–task–prompt cells, equal in one, and smaller in two (Llama-3.1-8B NLI CoT, 53.7% vs. 61.7%; Llama-3.2-3B NLI direct, 34.3% vs. 37.5%); they are at least as large in all ten math cells",
+               "larger in 17 of 20 model–task–prompt cells, equal in one, smaller in two (Llama-3.1-8B NLI CoT, 52.7% vs. 62.0%; Llama-3.2-3B NLI direct, 34.0% vs. 36.7%); at least as large in all ten math cells",
+               "are larger than UR–EN ones in 17 of 20 model–task–prompt cells, equal in one, and smaller in two (Llama-3.1-8B NLI CoT, 52.7% vs. 62.0%; Llama-3.2-3B NLI direct, 34.0% vs. 36.7%); they are at least as large in all ten math cells",
                f"larger {larger}, equal {equal}, smaller {len(smaller)}: "
                + "; ".join(f"{s} {t} {p} {er:.1f}% vs {eu:.1f}%" for s, t, p, er, eu in smaller)
                + f"; math at least as large: {math_at_least}",
                larger == 17 and equal == 1 and len(smaller) == 2 and math_at_least
                and {(s, t, p) for s, t, p, *_ in smaller} == {("L3.1-8B-4bit", "nli", "cot"), ("L3.2-3B-16bit", "nli", "direct")}
-               and all(f"{er:.1f}" == "53.7" and f"{eu:.1f}" == "61.7" for s, t, p, er, eu in smaller if s == "L3.1-8B-4bit")
-               and all(f"{er:.1f}" == "34.3" and f"{eu:.1f}" == "37.5" for s, t, p, er, eu in smaller if s == "L3.2-3B-16bit"))
+               and all(f"{er:.1f}" == "52.7" and f"{eu:.1f}" == "62.0" for s, t, p, er, eu in smaller if s == "L3.1-8B-4bit")
+               and all(f"{er:.1f}" == "34.0" and f"{eu:.1f}" == "36.7" for s, t, p, er, eu in smaller if s == "L3.2-3B-16bit"))
     dr_expected = {
         "Q3B-4bit": ("1.00", "1.00"), "Q3B-16bit": ("1.00", "1.00"), "Q7B-4bit": ("1.00", "1.00"),
-        "L3.2-3B-16bit": ("0.98", "0.00"), "L3.1-8B-4bit": ("0.08", "0.00"),
+        "L3.2-3B-16bit": ("0.97", "0.00"), "L3.1-8B-4bit": ("0.07", "0.00"),
     }
     dr_got = {s: (f"{drift(s, 'nli', 'cot', 'ur'):.2f}", f"{drift(s, 'math', 'cot', 'ur'):.2f}") for s in ORDER}
     check_text("App. C: script drift UR prompts",
-               "Qwen2.5-3B 4-bit 1.00 (NLI) / 1.00 (math); Qwen2.5-3B 16-bit 1.00 / 1.00; Qwen2.5-7B 1.00 / 1.00; Llama-3.2-3B 0.98 / 0.00; Llama-3.1-8B 0.08 / 0.00",
-               "Qwen2.5-3B 4-bit 1.00 (NLI) / 1.00 (math); Qwen2.5-3B 16-bit 1.00 / 1.00; Qwen2.5-7B 1.00 / 1.00; Llama-3.2-3B 0.98 / 0.00; Llama-3.1-8B 0.08 / 0.00.",
+               "Qwen2.5-3B 4-bit 1.00 (NLI) / 1.00 (math); Qwen2.5-3B 16-bit 1.00 / 1.00; Qwen2.5-7B 1.00 / 1.00; Llama-3.2-3B 0.97 / 0.00; Llama-3.1-8B 0.07 / 0.00",
+               "Qwen2.5-3B 4-bit 1.00 (NLI) / 1.00 (math); Qwen2.5-3B 16-bit 1.00 / 1.00; Qwen2.5-7B 1.00 / 1.00; Llama-3.2-3B 0.97 / 0.00; Llama-3.1-8B 0.07 / 0.00.",
                str(dr_got), dr_got == dr_expected)
     rm_dr = {(s, t): drift(s, t, "cot", "roman") for s in ORDER for t in TASKS}
     rm_nz = {k: v for k, v in rm_dr.items() if v != 0.0}

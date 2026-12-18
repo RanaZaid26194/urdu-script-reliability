@@ -10,6 +10,7 @@ Usage:  python paper/build_docx.py [--tex paper/main.tex] [--bib paper/refs.bib]
                                   [--out paper/Same_Question_Different_Script.docx]
 """
 import argparse
+import struct
 import re
 import zipfile
 from pathlib import Path
@@ -468,11 +469,12 @@ def prepass(body, ctx):
     app = False
     appsec = 0
     tcount = 0
+    fcount = 0
     next_t = None
     i = 0
     while i < len(body):
         cands = []
-        for key in ("\\section{", "\\subsection{", "\\appendix", "\\begin{table", "\\setcounter{table}"):
+        for key in ("\\section{", "\\subsection{", "\\appendix", "\\begin{table", "\\begin{figure", "\\setcounter{table}"):
             k = body.find(key, i)
             if k != -1:
                 cands.append((k, key))
@@ -524,6 +526,15 @@ def prepass(body, ctx):
             if m:
                 tcount = int(m.group(1))
             i = j
+        elif key == "\\begin{figure":
+            j = body.find("}", k)
+            env = body[k + len("\\begin{"):j]
+            end, i = find_end_env(body, k, env)
+            fblock = body[k:end]
+            fcount += 1
+            lm = re.search(r"\\label\{([^}]*)\}", fblock)
+            if lm:
+                labels[lm.group(1)] = str(fcount)
         elif key == "\\begin{table":
             j = body.find("}", k)
             env = body[k + len("\\begin{"):j]
@@ -684,6 +695,41 @@ def table_block(block, ctx, key):
     return xml
 
 
+def png_size(path):
+    with open(path, "rb") as f:
+        d = f.read(24)
+    return struct.unpack(">II", d[16:24])
+
+
+def figure_block(block, ctx):
+    m = re.search(r"\\includegraphics(?:\[([^\]]*)\])?\{([^}]*)\}", block)
+    name = Path(m.group(2)).stem
+    png = ROOT / "paper" / "figures" / (name + ".png")
+    wide = "textwidth" in (m.group(1) or "")
+    width_in = 6.2 if wide else 3.1
+    wpx, hpx = png_size(png)
+    cx = int(width_in * 914400)
+    cy = int(cx * hpx / wpx)
+    n = len(ctx["media"]) + 1
+    rid = f"rIdFig{n}"
+    ctx["media"].append((rid, f"media/{name}.png", png))
+    pic = ('<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing>'
+           f'<wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="{n}" name="{name}"/>'
+           '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+           '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+           '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+           f'<pic:nvPicPr><pic:cNvPr id="{n}" name="{name}.png"/><pic:cNvPicPr/></pic:nvPicPr>'
+           f'<pic:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+           f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+           '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>')
+    lm = re.search(r"\\label\{([^}]*)\}", block)
+    num = ctx["labels"].get(lm.group(1), "?") if lm else "?"
+    ci = block.find("\\caption{")
+    cap = read_group(block, ci + len("\\caption"))[0] if ci != -1 else ""
+    cap_runs = [{"text": f"Figure {num}: ", "b": True}] + parse_inline(re.sub(r"\s+", " ", cap).strip(), ctx)
+    return pic + p_xml(cap_runs, sz=18)
+
+
 def parse_body(body, ctx):
     out = []
     i = 0
@@ -708,6 +754,12 @@ def parse_body(body, ctx):
             lm = re.search(r"\\label\{([^}]*)\}", block)
             key = lm.group(1) if lm else None
             out.append(table_block(block, ctx, key))
+            i = i2
+        elif body.startswith("\\begin{figure", i):
+            j0 = body.find("}", i)
+            env = body[i + len("\\begin{"):j0]
+            end, i2 = find_end_env(body, i, env)
+            out.append(figure_block(body[i:end], ctx))
             i = i2
         elif body.startswith("\\begin{itemize}", i):
             e = body.find("\\end{itemize}", i)
@@ -842,7 +894,7 @@ def build(tex_path, bib_path, out_path):
             return f"{chr(ord('A') + state['appsec'] - 1)}.{state['sub']}"
         return f"{state['sec']}.{state['sub']}"
 
-    ctx = {"bib": bib, "labels": {}, "tnumbers": {}, "cited_order": cited_order,
+    ctx = {"bib": bib, "labels": {}, "tnumbers": {}, "media": [], "cited_order": cited_order,
            "secnum": secnum, "subsecnum": subsecnum}
     prepass(body, ctx)
     # the real render walk sees \appendix too: emulate by splitting body at \appendix
@@ -874,14 +926,20 @@ def build(tex_path, bib_path, out_path):
         state["app"] = False
 
     doc = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-           '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+           '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
            '<w:body>' + "".join(xml_parts) + SECTPR + '</w:body></w:document>')
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("[Content_Types].xml", CONTENT_TYPES)
+        ct = CONTENT_TYPES.replace('<Default Extension="xml"', '<Default Extension="png" ContentType="image/png"/><Default Extension="xml"', 1)
+        rels = DOC_RELS.replace("</Relationships>", "".join(
+            f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="{tgt}"/>'
+            for rid, tgt, _ in ctx["media"]) + "</Relationships>")
+        z.writestr("[Content_Types].xml", ct)
         z.writestr("_rels/.rels", ROOT_RELS)
-        z.writestr("word/_rels/document.xml.rels", DOC_RELS)
+        z.writestr("word/_rels/document.xml.rels", rels)
+        for rid, tgt, png in ctx["media"]:
+            z.write(png, "word/" + tgt)
         z.writestr("word/styles.xml", STYLES)
         z.writestr("word/numbering.xml", NUMBERING)
         z.writestr("word/document.xml", doc)

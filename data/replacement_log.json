@@ -1,0 +1,192 @@
+{
+ "rule": "same label, next row of the seeded shuffle used by build_dataset.py, must pass audit checks",
+ "replacements": [
+  {
+   "old": "nli-1355",
+   "new": "nli-3628",
+   "label": "entailment",
+   "reason": "pashto",
+   "in_cot": false,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-1393",
+   "new": "nli-4354",
+   "label": "entailment",
+   "reason": "misaligned",
+   "in_cot": false,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-1397",
+   "new": "nli-3974",
+   "label": "contradiction",
+   "reason": "pashto",
+   "in_cot": false,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-1506",
+   "new": "nli-4320",
+   "label": "contradiction",
+   "reason": "misaligned",
+   "in_cot": false,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-1932",
+   "new": "nli-3200",
+   "label": "neutral",
+   "reason": "misaligned",
+   "in_cot": true,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-2320",
+   "new": "nli-1811",
+   "label": "entailment",
+   "reason": "pashto",
+   "in_cot": false,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-2459",
+   "new": "nli-0331",
+   "label": "entailment",
+   "reason": "misaligned",
+   "in_cot": false,
+   "in_temp": true,
+   "in_human": true
+  },
+  {
+   "old": "nli-2592",
+   "new": "nli-0097",
+   "label": "contradiction",
+   "reason": "pashto",
+   "in_cot": true,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-2618",
+   "new": "nli-2599",
+   "label": "neutral",
+   "reason": "pashto",
+   "in_cot": false,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-2667",
+   "new": "nli-4741",
+   "label": "contradiction",
+   "reason": "pashto",
+   "in_cot": true,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-3489",
+   "new": "nli-3112",
+   "label": "neutral",
+   "reason": "pashto",
+   "in_cot": false,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-3546",
+   "new": "nli-0802",
+   "label": "neutral",
+   "reason": "pashto",
+   "in_cot": false,
+   "in_temp": false,
+   "in_human": true
+  },
+  {
+   "old": "nli-3793",
+   "new": "nli-2568",
+   "label": "contradiction",
+   "reason": "truncated",
+   "in_cot": false,
+   "in_temp": true,
+   "in_human": false
+  },
+  {
+   "old": "nli-4418",
+   "new": "nli-2035",
+   "label": "contradiction",
+   "reason": "pashto",
+   "in_cot": false,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-4442",
+   "new": "nli-4485",
+   "label": "neutral",
+   "reason": "pashto",
+   "in_cot": false,
+   "in_temp": true,
+   "in_human": false
+  },
+  {
+   "old": "nli-4448",
+   "new": "nli-3205",
+   "label": "contradiction",
+   "reason": "pashto",
+   "in_cot": true,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-4867",
+   "new": "nli-2227",
+   "label": "entailment",
+   "reason": "misaligned",
+   "in_cot": true,
+   "in_temp": false,
+   "in_human": false
+  },
+  {
+   "old": "nli-4936",
+   "new": "nli-4534",
+   "label": "contradiction",
+   "reason": "pashto",
+   "in_cot": false,
+   "in_temp": true,
+   "in_human": false
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "id": "nli-4138",
+   "label": "entailment",
+   "reasons": [
+    "premise:alignment 0.93"
+   ]
+  },
+  {
+   "id": "nli-2024",
+   "label": "neutral",
+   "reasons": [
+    "premise:pashto words"
+   ]
+  },
+  {
+   "id": "nli-1319",
+   "label": "neutral",
+   "reasons": [
+    "hypothesis:no urdu function words"
+   ]
+  }
+ ],
+ "cache_rows": 2014,
+ "cache_clashes": 0
+}
