@@ -1,0 +1,62 @@
+{
+ "note": "tier_a = gross defects, planned for replacement. tier_b = aligned but meaning altered or poor, not replaced. checked by reading, see audit_report.md",
+ "tier_a": {
+  "misaligned": {
+   "nli-1393": "premise",
+   "nli-1506": "premise",
+   "nli-1932": "hypothesis",
+   "nli-2459": "premise",
+   "nli-4867": "premise"
+  },
+  "pashto": {
+   "nli-1355": "hypothesis",
+   "nli-1397": "hypothesis",
+   "nli-2320": "hypothesis",
+   "nli-2592": "hypothesis",
+   "nli-2618": "hypothesis",
+   "nli-2667": "hypothesis",
+   "nli-3489": "hypothesis",
+   "nli-3546": "hypothesis",
+   "nli-4418": "hypothesis",
+   "nli-4442": "hypothesis",
+   "nli-4448": "hypothesis",
+   "nli-4936": "hypothesis"
+  },
+  "truncated": {
+   "nli-3793": "premise"
+  }
+ },
+ "tier_b": {
+  "nli-0022": "premise",
+  "nli-0012": "premise",
+  "nli-0600": "hypothesis",
+  "nli-1072": "hypothesis",
+  "nli-1082": "hypothesis",
+  "nli-1143": "hypothesis",
+  "nli-1342": "premise",
+  "nli-1487": "hypothesis",
+  "nli-2270": "premise",
+  "nli-2510": "premise",
+  "nli-2908": "hypothesis",
+  "nli-3816": "premise",
+  "nli-4233": "premise",
+  "nli-4411": "hypothesis",
+  "nli-4586": "hypothesis"
+ },
+ "roman_issues": {
+  "arabic_script_left_in_roman": [
+   "nli-0957",
+   "nli-1215",
+   "nli-1216",
+   "nli-2441"
+  ],
+  "digit_lost": [
+   "nli-0147"
+  ],
+  "already_in_paper": [
+   "math-147",
+   "math-183",
+   "math-210"
+  ]
+ }
+}
