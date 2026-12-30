@@ -1,6 +1,6 @@
 # makes the paper figures from outputs/summary.json and outputs/tokenizer_stats.json
 # run from the research folder: python scripts/make_figures.py   -> paper/figures/*.pdf
-import json,math,logging,textwrap
+import json,math,logging,sys,textwrap
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
@@ -94,6 +94,30 @@ if tsp.exists():
         for i,v in enumerate(vals): ax.text(i+(j-1)*w,v+0.05,f'{v:.2f}',ha='center',fontsize=6)
     ax.set_xticks(range(len(names))); ax.set_xticklabels(names,fontsize=7); ax.set_ylabel('Tokens per word'); ax.set_ylim(0,3.7); tidy(ax)
     ax.legend(ncol=3,fontsize=6.8,frameon=False,loc='upper left',handlelength=1.0,handletextpad=0.4,columnspacing=1.0); fig.tight_layout(); save(fig,'fig_tokenizer')
+
+# ---- hand written roman urdu subset (150 items, direct prompting)
+sys.path.insert(0, str(ROOT / 'scripts'))
+try:
+    import human_analysis
+    HUM = human_analysis.compute(ROOT)
+except Exception as e:
+    HUM = None
+    print('skipping the human figure:', e)
+if HUM:
+    fig,axs=plt.subplots(1,2,figsize=(6.3,1.95))
+    shorts=[sh for _,sh in human_analysis.MODELS]
+    series=(('acc_ur',COL['ur'],'s',-0.24,'UR'),('acc_rma',COL['roman'],'^',0,'RM auto'),('acc_rmh','#7a4f9a','D',0.24,'RM hand'))
+    for ax,task,lab in ((axs[0],'nli','(a)'),(axs[1],'math','(b)')):
+        for key,col,mk,dx,name in series:
+            for i,sh in enumerate(shorts):
+                v=HUM['cells'][f'{sh}|{task}']; lo,hi=v['ci_'+key[4:]]; y=v[key]
+                ax.errorbar(i+dx,y,yerr=[[y-100*lo],[100*hi-y]],fmt=mk,color=col,ms=3.8,lw=0.8,capsize=1.4,capthick=0.6)
+        ax.set_xticks(range(len(shorts))); ax.set_xticklabels([x[2] for x in CONFIGS],fontsize=5.8,rotation=30,ha='right',rotation_mode='anchor')
+        ax.set_xlim(-0.6,len(shorts)-0.4); ax.set_ylim(0,100); ax.set_ylabel('Accuracy (%)' if task=='nli' else ''); tidy(ax); panel(ax,lab)
+    hh=[Line2D([],[],marker=mk,color=col,ls='',ms=4,label=name) for _,col,mk,_,name in series]
+    fig.tight_layout(w_pad=1.0)
+    fig.legend(handles=hh,ncol=3,fontsize=6.8,frameon=False,loc='lower center',bbox_to_anchor=(0.5,0.98),handletextpad=0.2,columnspacing=1.2)
+    save(fig,'fig_human')
 
 # ---- overview schematic, kept plain
 EN_TXT='The girl that can help me is all the way across town.'

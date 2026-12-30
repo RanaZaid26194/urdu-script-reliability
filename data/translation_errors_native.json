@@ -1,0 +1,541 @@
+{
+ "source": "native Urdu speaker (author) reading of the 150 item human subset while typing Roman Urdu; Roman Urdu follows the Urdu as written, nothing corrected",
+ "items_flagged": 62,
+ "nli_items_flagged": 59,
+ "math_items_flagged": 3,
+ "fields_flagged": 75,
+ "types": {
+  "garbled": 17,
+  "gender": 4,
+  "meaning": 14,
+  "missing content": 1,
+  "wrong word": 39
+ },
+ "rows": [
+  {
+   "id": "nli-0331",
+   "field": "premise",
+   "type": "gender",
+   "urdu": "وہ غلط تھا",
+   "note": "\"she was wrong\" uses the masculine"
+  },
+  {
+   "id": "nli-0642",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "درد",
+   "note": "\"is a pain\" became literal pain, and \"one thing / another\" is jumbled"
+  },
+  {
+   "id": "nli-0642",
+   "field": "hypothesis",
+   "type": "meaning",
+   "urdu": "الگ کرنا بعد",
+   "note": "order reversed: load first, then separate"
+  },
+  {
+   "id": "nli-0671",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "گولی",
+   "note": "\"golly\" became bullet"
+  },
+  {
+   "id": "nli-0731",
+   "field": "premise",
+   "type": "meaning",
+   "urdu": "نہیں ہیں یا نہیں ہے",
+   "note": "confused double negation; hypothesis also has the typo چیگ"
+  },
+  {
+   "id": "nli-0740",
+   "field": "premise",
+   "type": "missing content",
+   "urdu": "ادھار کے اتحاد",
+   "note": "most of the English is dropped and \"credit union\" is translated literally"
+  },
+  {
+   "id": "nli-0869",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "رہائشی",
+   "note": "\"more honest settlements\" became residents; sentence does not parse"
+  },
+  {
+   "id": "nli-1266",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "بلبیریم",
+   "note": "\"nonequilibrium\" and \"work\" are mistranslated"
+  },
+  {
+   "id": "nli-1273",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "جہود",
+   "note": "comparison and Hebrew phrase are broken"
+  },
+  {
+   "id": "nli-1336",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "نصوص",
+   "note": "\"niches\" became texts"
+  },
+  {
+   "id": "nli-1356",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "یقین میں",
+   "note": "\"make-believe\" became belief"
+  },
+  {
+   "id": "nli-1388",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "وشال",
+   "note": "\"giant molecular clouds\" and the temperature are broken"
+  },
+  {
+   "id": "nli-1388",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "آلودگی",
+   "note": "\"molecular clouds\" became pollution clouds"
+  },
+  {
+   "id": "nli-1419",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "پروجیکٹ",
+   "note": "\"protege\" became project, \"alumni\" became عالمگیر"
+  },
+  {
+   "id": "nli-1419",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "تمام عالم",
+   "note": "\"alumni\" became scholars"
+  },
+  {
+   "id": "nli-1476",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "یہ دوسری",
+   "note": "\"or\" written as \"this\""
+  },
+  {
+   "id": "nli-1532",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "دہلی",
+   "note": "\"damme\" became دوم and \"roar\" became Delhi"
+  },
+  {
+   "id": "nli-1532",
+   "field": "hypothesis",
+   "type": "garbled",
+   "urdu": "زیادہ تھا",
+   "note": "does not say that more than one gun fired"
+  },
+  {
+   "id": "nli-1571",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "خوفزدگی",
+   "note": "\"scorn\" became fear; sentence does not parse"
+  },
+  {
+   "id": "nli-1721",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "متعدد",
+   "note": "\"mutinous\" became multiple"
+  },
+  {
+   "id": "nli-1760",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "آسان",
+   "note": "\"stern composure\" is broken; مگر repeated, کس for اس"
+  },
+  {
+   "id": "nli-1784",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "رب",
+   "note": "\"Lord\" became God (also in hypothesis)"
+  },
+  {
+   "id": "nli-1851",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "پلانٹر کی طرف سے",
+   "note": "question about being afraid is lost; gun \"boomed\" became spread"
+  },
+  {
+   "id": "nli-1891",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "زاویہ",
+   "note": "\"Blood\" (a name) became blood and \"Ogle\" became angle"
+  },
+  {
+   "id": "nli-1891",
+   "field": "hypothesis",
+   "type": "gender",
+   "urdu": "اندھی",
+   "note": "feminine \"blind\" used for the captain"
+  },
+  {
+   "id": "nli-1953",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "اعداد و شمار",
+   "note": "\"figure\" became statistics"
+  },
+  {
+   "id": "nli-1953",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "خورد بین",
+   "note": "\"telescope\" became microscope"
+  },
+  {
+   "id": "nli-1979",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "ایک فیشن",
+   "note": "\"after a fashion\" read literally"
+  },
+  {
+   "id": "nli-1997",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "گهس گیا",
+   "note": "\"ran into\" became barged into; name written بشث"
+  },
+  {
+   "id": "nli-2100",
+   "field": "premise",
+   "type": "meaning",
+   "urdu": "مہنگا",
+   "note": "\"very much at home\" became very expensive"
+  },
+  {
+   "id": "nli-2104",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "خزانہ بیچ",
+   "note": "place name \"Treasure Beach\" translated"
+  },
+  {
+   "id": "nli-2200",
+   "field": "hypothesis",
+   "type": "meaning",
+   "urdu": "تیار",
+   "note": "\"dressed up\" became ready"
+  },
+  {
+   "id": "nli-2255",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "بووم ٹاؤن",
+   "note": "Dawson City losing capital status to Whitehorse is lost"
+  },
+  {
+   "id": "nli-2368",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "اجنبی",
+   "note": "\"boisterous\" became strange; \"houses\" became goes home"
+  },
+  {
+   "id": "nli-2416",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "پونچھ",
+   "note": "\"mint-condition\" became poonch; sentence is broken"
+  },
+  {
+   "id": "nli-2441",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "وحی بغاوت",
+   "note": "\"savage uprising\" and who massacred whom are broken"
+  },
+  {
+   "id": "nli-2441",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "میئروں",
+   "note": "\"Mayans\" became mayors"
+  },
+  {
+   "id": "nli-2472",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "سوراخ گھومتا",
+   "note": "\"silver disc surrounds a hole\" is broken"
+  },
+  {
+   "id": "nli-2515",
+   "field": "hypothesis",
+   "type": "meaning",
+   "urdu": "نمائندے",
+   "note": "\"hiring data scientists\" became keeping representatives of data"
+  },
+  {
+   "id": "nli-2682",
+   "field": "premise",
+   "type": "meaning",
+   "urdu": "ادھار دئے گئے فنڈ",
+   "note": "lending and borrowing funds are confused"
+  },
+  {
+   "id": "nli-2682",
+   "field": "hypothesis",
+   "type": "meaning",
+   "urdu": "قرضے دینا",
+   "note": "says lending is not profitable, not that interest is lost"
+  },
+  {
+   "id": "nli-2800",
+   "field": "hypothesis",
+   "type": "garbled",
+   "urdu": "یرونی",
+   "note": "\"outsourcing\" became obtaining a contract; typo for بیرونی"
+  },
+  {
+   "id": "nli-2971",
+   "field": "premise",
+   "type": "meaning",
+   "urdu": "گھریلو",
+   "note": "\"inhouse\" became domestic and \"least cited\" is broken (same premise in nli-2972)"
+  },
+  {
+   "id": "nli-2972",
+   "field": "premise",
+   "type": "meaning",
+   "urdu": "گھریلو",
+   "note": "same premise as nli-2971"
+  },
+  {
+   "id": "nli-2981",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "دہلی",
+   "note": "\"combustion unit\" became Delhi"
+  },
+  {
+   "id": "nli-3003",
+   "field": "hypothesis",
+   "type": "meaning",
+   "urdu": "نصف سالہ طالب علم",
+   "note": "\"for half a year\" became a half year old student"
+  },
+  {
+   "id": "nli-3025",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "ابدرروف",
+   "note": "sentence does not parse"
+  },
+  {
+   "id": "nli-3187",
+   "field": "hypothesis",
+   "type": "meaning",
+   "urdu": "کے ساتھ مل کر",
+   "note": "\"against al Qaeda\" became with al Qaeda"
+  },
+  {
+   "id": "nli-3538",
+   "field": "premise",
+   "type": "meaning",
+   "urdu": "حاصل کرنے کے لئے",
+   "note": "\"receiving this letter\" became to get this letter"
+  },
+  {
+   "id": "nli-3562",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "توسیع کر رہے ہو",
+   "note": "who is inviting whom is reversed"
+  },
+  {
+   "id": "nli-3562",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "فتنہ",
+   "note": "\"Philanthropy\" became strife"
+  },
+  {
+   "id": "nli-3651",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "طبقات",
+   "note": "\"classes\" became social classes"
+  },
+  {
+   "id": "nli-3651",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "لاکھوں",
+   "note": "\"lockers\" became lakhs"
+  },
+  {
+   "id": "nli-3704",
+   "field": "hypothesis",
+   "type": "gender",
+   "urdu": "کرے گی",
+   "note": "feminine verb for the group of donors"
+  },
+  {
+   "id": "nli-3724",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "آرٹ",
+   "note": "\"IRT\" became art"
+  },
+  {
+   "id": "nli-3747",
+   "field": "premise",
+   "type": "meaning",
+   "urdu": "سے پہلے",
+   "note": "\"performing before students\" became performing earlier than students"
+  },
+  {
+   "id": "nli-3865",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "انڈونیشیا",
+   "note": "\"Indiana\" became Indonesia"
+  },
+  {
+   "id": "nli-4011",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "آڈٹ",
+   "note": "\"Much has been made of hiring\" is lost; Apted written as Audit"
+  },
+  {
+   "id": "nli-4324",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "کلیدیوں",
+   "note": "the name \"Keyes\" became keys"
+  },
+  {
+   "id": "nli-4478",
+   "field": "premise",
+   "type": "meaning",
+   "urdu": "قبل از شکست",
+   "note": "\"post-defeat\" became before defeat"
+  },
+  {
+   "id": "nli-4521",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "خوش قسمتی",
+   "note": "\"gratuitously\" became fortunately"
+  },
+  {
+   "id": "nli-4521",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "یمن",
+   "note": "\"Yiddish\" became Yemen"
+  },
+  {
+   "id": "nli-4622",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "منتقلی",
+   "note": "\"dispreferred\" became transfer"
+  },
+  {
+   "id": "nli-4713",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "حدیثوں",
+   "note": "\"senses\" became hadiths"
+  },
+  {
+   "id": "nli-4828",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "لونگھینڈ",
+   "note": "chairman is said to be prepared; \"laudatory\" became bias"
+  },
+  {
+   "id": "nli-4828",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "تعقیبی",
+   "note": "\"introductory\" became follow up"
+  },
+  {
+   "id": "nli-4874",
+   "field": "hypothesis",
+   "type": "gender",
+   "urdu": "چاہتی",
+   "note": "feminine verb for publishers"
+  },
+  {
+   "id": "nli-4879",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "گروپوں",
+   "note": "\"droupies\" became groups; sentence does not parse"
+  },
+  {
+   "id": "nli-4933",
+   "field": "premise",
+   "type": "garbled",
+   "urdu": "بجائے بجائے",
+   "note": "repeated word, \"assistance\" missing"
+  },
+  {
+   "id": "nli-4933",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "خطوط",
+   "note": "\"letters\" (characters) became written letters"
+  },
+  {
+   "id": "nli-4957",
+   "field": "hypothesis",
+   "type": "wrong word",
+   "urdu": "پرانے",
+   "note": "\"some groups\" became old groups"
+  },
+  {
+   "id": "nli-4995",
+   "field": "premise",
+   "type": "wrong word",
+   "urdu": "حرفیات",
+   "note": "\"vocabularies\" is broken"
+  },
+  {
+   "id": "math-171",
+   "field": "question",
+   "type": "wrong word",
+   "urdu": "جانور",
+   "note": "\"invertebrates\" became animals"
+  },
+  {
+   "id": "math-194",
+   "field": "question",
+   "type": "wrong word",
+   "urdu": "رنگ",
+   "note": "\"crayons\" became colours"
+  },
+  {
+   "id": "math-249",
+   "field": "question",
+   "type": "wrong word",
+   "urdu": "نگل کو",
+   "note": "\"Tuesday\" (منگل) is written as نگل"
+  }
+ ]
+}

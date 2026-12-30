@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "nli-0065",
+    "roman_human": {
+      "premise": "me kehna chahta hun, k koi khtra ni tha, ku k agr bomb zameen pr zor se gir b jata, tb b ni phat'ta.",
+      "hypothesis": "waha bomb phtne ka bara khtra tha."
+    }
+  },
+  {
+    "id": "nli-0213",
+    "roman_human": {
+      "premise": "g haan, theek hy, larka yhn hy.",
+      "hypothesis": "wo larka mojud hy."
+    }
+  },
+  {
+    "id": "nli-0496",
+    "roman_human": {
+      "premise": "sb kch munsalik hy or oh khudaya mje ye b ni malum k kis qadar.",
+      "hypothesis": "mje ni malum k kahani kitni lmbi ja rhi hy."
+    }
+  },
+  {
+    "id": "nli-0642",
+    "roman_human": {
+      "premise": "or hm apny kanon ko ek cheez or glass mein ek dusry mein rakhty hyn or ek dusry mein is kaghaz ko ek bar rakhty hyn jb ek bar ye gaari mein bhara hua ho jata hy or ise drd hota hy.",
+      "hypothesis": "kaghaz, sheesha ko load kr k phr  inhe apny container mein alg krna bad  mushkil hy"
+    }
+  },
+  {
+    "id": "nli-0665",
+    "roman_human": {
+      "premise": "so us ne esa krny ki mansuba bandi ki to me umeed krta hun.",
+      "hypothesis": "us ko krny k liye us k pas koi mansuba ni tha."
+    }
+  },
+  {
+    "id": "nli-0671",
+    "roman_human": {
+      "premise": "goli ap janty hyn k us ne kisi b qaiday or meri kisi b baat ki pabandi ni ki or esa mehsoos hota tha k usy is baat ki parwah b ni. zahir hy unho ne phr usy nikal bahr kia.",
+      "hypothesis": "usy qawaid ki perwi krni chaiye thi."
+    }
+  },
+  {
+    "id": "nli-0731",
+    "roman_human": {
+      "premise": "acha ye qayas hy k saat dino mein wo ap k pas manzar ko dekhne k liye ja rhy hyn or is baat ko yakeeni bnana chahty hyn k ap koi sabiqa mujrim ni hyn ya ni hy",
+      "hypothesis": "wo ghaliban agle saat dino k doran background check kren gy."
+    }
+  },
+  {
+    "id": "nli-0740",
+    "roman_human": {
+      "premise": "wo udhaar k ittehad or CEO mein dil chaspi rakhti thi",
+      "hypothesis": "wo is bary mein or jaanne mein dil chaspi rakhti thi k credit union ki  amdn kese hoti hy"
+    }
+  },
+  {
+    "id": "nli-0748",
+    "roman_human": {
+      "premise": "lehaza ye afratafri k ilawa kch ni deta.",
+      "hypothesis": ".ye bht pursukoon hy or koi masla ni krta hy"
+    }
+  },
+  {
+    "id": "nli-0820",
+    "roman_human": {
+      "premise": "ye takreebn bees mint hy",
+      "hypothesis": "ye takreebn bees mint hy."
+    }
+  },
+  {
+    "id": "nli-0840",
+    "roman_human": {
+      "premise": "ah bheriyon k sath dance hm ne ese der se dekha me ne or kya dekha hy ah  bheron ki khamoshi",
+      "hypothesis": "me ne bheriyon k sath dance dekha."
+    }
+  },
+  {
+    "id": "nli-0869",
+    "roman_human": {
+      "premise": "jahan or um log is k bjae is k bjae logon k dilon k dheron ko pakarne k bjaye zyada imandaar rehaishi rhen gy or wo inhe rone or mehsoos krty hyn jese wo kisi ko ache kr k kr rhy hyn.",
+      "hypothesis": "is se log apny istita'at se zyada chanda dety hyn, bas srf is liye k wo ghareeb logon pr tars khaty hyn."
+    }
+  },
+  {
+    "id": "nli-1266",
+    "roman_human": {
+      "premise": "note kren k ek bht asan, compact wzaht ne kisi b balbiriam k nizam ki in khsusiyat ko qabza kr lia hy, or gas k nizam ko masawat mein bahao k tor pr kam nikal dia ja skta hy",
+      "hypothesis": "wzaht krny k liye ye sb pechida hy."
+    }
+  },
+  {
+    "id": "nli-1273",
+    "roman_human": {
+      "premise": "yahudi maqsood k mukably mein aam kismt ka ehsas kahin zyada behtar ni hy, yahudi kol jahood mein zo bij [tmam yahudi ek dusry k liye zimedar hyn].",
+      "hypothesis": "yahudi ek dusry se mohabbat krty hyn."
+    }
+  },
+  {
+    "id": "nli-1278",
+    "roman_human": {
+      "premise": "naam,jese udaas  lrki",
+      "hypothesis": "naam esi larkiyon k jo neeche gir gyin"
+    }
+  },
+  {
+    "id": "nli-1336",
+    "roman_human": {
+      "premise": "is trha, jesa k web mein ashiya ki tanao mein izafe ki jati hy, naye ashiya or khidmaat k liye mumkina nasoos ki tanao b zyada tezi se barhti hy!",
+      "hypothesis": "zyadti k sath ap k pas tafreeq krny ka moka  hy ."
+    }
+  },
+  {
+    "id": "nli-1356",
+    "roman_human": {
+      "premise": "yaqeen mein bchon ki ibtidai koshishon ka ye b pta chalta hy k wo kis trha haqeeqat se mutalliq soch k bary mein challenge krty hyn.",
+      "hypothesis": "bache takhayul ki salahiyat rakhty hyn."
+    }
+  },
+  {
+    "id": "nli-1388",
+    "roman_human": {
+      "premise": "dar haqeeqat, kehkashaon mein vishal sard alocular badal, darja hrart ki mukml darja hrart k bary mein, oxiol prajatiyon k bht pechida murakab, bht carbonaceous, or sitaron ki paidaish ki jagah b hyn.",
+      "hypothesis": "aludgi badal sitaron ki paidaish ni krty."
+    }
+  },
+  {
+    "id": "nli-1419",
+    "roman_human": {
+      "premise": "H H Richardson or un k project Charles Franken McKim alamgeer or McKick k muawin thy,John M Carrrra or Thomas Hasting.",
+      "hypothesis": "Charles Faren McKick, John M Carr or Thomas Hasting tmam aalim thy, lkn H H Richardson kisi or university se ni thy."
+    }
+  },
+  {
+    "id": "nli-1476",
+    "roman_human": {
+      "premise": "angrezi or hispanvi ka majmua- Pachuco zaban jo Cale b kehlati hy , kai zarai se kasheed karda ek dilchasp murakab hy.",
+      "hypothesis": "bht log aj kl Pachuco ki ek ye dusri kism bolty hyn."
+    }
+  },
+  {
+    "id": "nli-1502",
+    "roman_human": {
+      "premise": "Waliden kese zubani kharabi or aam zuban ki taraqqi k darmiyan frq ki shanakht kr skty hyn.",
+      "hypothesis": "ek maa ya baap kese ye jaan skty hyn k zuban ki nashonuma drust ho rhi hy?"
+    }
+  },
+  {
+    "id": "nli-1532",
+    "roman_human": {
+      "premise": "lkn ye England ni hy, dom. dusri bnduk ki Dehli ki trha,or ek gol shot aadhe cable ki lambai k tor pr km se km pani ko phenk dia.",
+      "hypothesis": "ek se zyada bnduk firing se zyada tha."
+    }
+  },
+  {
+    "id": "nli-1536",
+    "roman_human": {
+      "premise": "me Royal Mary se wapis aa rha tha ․․․․",
+      "hypothesis": "me Royal Marri k raste aa rha tha."
+    }
+  },
+  {
+    "id": "nli-1571",
+    "roman_human": {
+      "premise": "or abhi tk wo wohi ho chuka hy jo wo guzishta teen salon mein kiye gye hyn or kya krty hyn,us ne kaha, lkn us ne abhi tk is se phle khofzadgi se is k baghair ghamgeen kaha.",
+      "hypothesis": "us ne ghamgeen tonon mein baat ki"
+    }
+  },
+  {
+    "id": "nli-1680",
+    "roman_human": {
+      "premise": "us ne us ki pilahat or dbao pr ghor kia, khule honton or chaunki hui ankho k sath jo k us p markooz thin, us ki kismt ka fesla krny wala us ka ek fikarmnd gawah.",
+      "hypothesis": "us ne us ko dekhne se inkar kr dia."
+    }
+  },
+  {
+    "id": "nli-1683",
+    "roman_human": {
+      "premise": "or wo us ki yad se kanp uthi.",
+      "hypothesis": "wo  pukar uthi khushi se or elan  kia  is  khyal ka !"
+    }
+  },
+  {
+    "id": "nli-1721",
+    "roman_human": {
+      "premise": "yhn kafi wazeh tor pr ek gher wazeh khtra tha, ek mutaddid rooh wo smj ni ska.",
+      "hypothesis": "is khatre ko be naqab tha ku k ilaqe dhund mein dhak gya tha."
+    }
+  },
+  {
+    "id": "nli-1760",
+    "roman_human": {
+      "premise": "or is sb k liye agarche us k asan ki mazbooti zahiri tor pr barqarar thi mgr mgr khof kis k dil mein sarayat kr gya.",
+      "hypothesis": "us ka dil zyada tr preshan se bhara hua tha ku k us ki sakht toot gyi thi."
+    }
+  },
+  {
+    "id": "nli-1784",
+    "roman_human": {
+      "premise": "mera naam Wade - Rab Julian Wade hy.",
+      "hypothesis": "Rab Julian Wade us ka naam tha."
+    }
+  },
+  {
+    "id": "nli-1807",
+    "roman_human": {
+      "premise": "Pitt ne us ko mutanabey kia k tm apny ap ko Bishop k haath mein sonpne ja rhy ho.",
+      "hypothesis": "Pitt ne kch b ni kaha unko"
+    }
+  },
+  {
+    "id": "nli-1851",
+    "roman_human": {
+      "premise": "or ye kya behtar hyn? - kya ap ko ek lubberly Barbados planter ki trf se hyn? jo kch tm ko Patras hy me kbhi ni janta hun tm darty ho. ek bnduk un k peeche phel gya.",
+      "hypothesis": "mje hmesha se pta tha k tm asani se dr jaty ho, Peter"
+    }
+  },
+  {
+    "id": "nli-1891",
+    "roman_human": {
+      "premise": "captain khoon ki nzr ne un k hal, sakht ankho waly sathiyon ki safon ko,phr ye dubara zawiya pr aram krny aya tha.",
+      "hypothesis": "kaptan khoon andhi hy."
+    }
+  },
+  {
+    "id": "nli-1953",
+    "roman_human": {
+      "premise": "us ne us k adad o shumar pr apny doorbeen ki satah ki.",
+      "hypothesis": "us ne apni khurdbeen ka rukh subah mein mojud tasveer mein kia."
+    }
+  },
+  {
+    "id": "nli-1979",
+    "roman_human": {
+      "premise": "Iman, ap apny ap ko ek fashion k bad zahir krty hyn, us ne kaha.",
+      "hypothesis": "jb kch wkt lgta hy, to hmesha ek wzaht di jati hy."
+    }
+  },
+  {
+    "id": "nli-1985",
+    "roman_human": {
+      "premise": "ye sach hy, ap bewaqoof.",
+      "hypothesis": "ye sach hy."
+    }
+  },
+  {
+    "id": "nli-1997",
+    "roman_human": {
+      "premise": "gali k drwaze k andar bas cabin ki trf jaty hue, wo Miss Bashas mein ghus gya.",
+      "hypothesis": "Miss Bishop ne surkh jooty pehne hue thy."
+    }
+  },
+  {
+    "id": "nli-2050",
+    "roman_human": {
+      "premise": "bartanvi nazad biradri mein asani se dhal jaty hue srf protestant schoolon ne un k bchon ko kabul kia, ashriqi europy  yahydi taraki kr k maaldar  Westmount chale gye ya dubara Toronto ki trf hijrat kr gye.",
+      "hypothesis": "dusry qabeelon ko yahud kabul ni hyn"
+    }
+  },
+  {
+    "id": "nli-2052",
+    "roman_human": {
+      "premise": "agr mumkin ho to, apny ap ko phle hi plot se waqif kr den.",
+      "hypothesis": "phle se agy na barh jao sara maza khrab ho jaye ga"
+    }
+  },
+  {
+    "id": "nli-2100",
+    "roman_human": {
+      "premise": ",europy or Puerto Rican art, Caribbean mein sb se behtreen hy kisi b europy shehr mein bht mehnga mile ga.",
+      "hypothesis": "majmua mein kch europy or Puerto Rican fan art tukre tukre hyn."
+    }
+  },
+  {
+    "id": "nli-2104",
+    "roman_human": {
+      "premise": "Treasure Beach srf wahid tafreeh gah ka ilaqa hy jis k bary mein baat ki ja sakti hy, jahan srf chand ginti k hotel hyn jo k teen reteeli khaleej pr phle hue hyn.",
+      "hypothesis": "ek char sitara hotel hy jo sayyahon k liye dastiyab hy jinhon ne khazana beach ka dora kia hy."
+    }
+  },
+  {
+    "id": "nli-2200",
+    "roman_human": {
+      "premise": "ghora gaariyon mein beth kr ap costume pehne dehatiyon se mil skty hyn jo kheti bari or katai , dumbon ki dekh bhal, chakki mein aata peesne, bunai or bhatti mein ghoron ki naalen tyar krny jese kamon mein masruf hoty hyn.",
+      "hypothesis": "waha gaon mein log tyar hyn."
+    }
+  },
+  {
+    "id": "nli-2255",
+    "roman_human": {
+      "premise": "asal karwai k qareeb or ab b sb se zyada washad gawahi Klondike din k liye frahm krty hyn,Dawson City k  boom town1951 mein bna naqal o hamal or mawasalati markz mein White Horse k ilaqai darul hukumat k tor pr.",
+      "hypothesis": "White Horse ek takatwr alcohol mashrubat ka naam tha."
+    }
+  },
+  {
+    "id": "nli-2326",
+    "roman_human": {
+      "premise": "depression k doran,ye sb se ghareeb sooba tha, bhook k qareeb.",
+      "hypothesis": "ye sooba depression k dor mein faaqon ki nobat tk pohanch chuka tha."
+    }
+  },
+  {
+    "id": "nli-2368",
+    "roman_human": {
+      "premise": "dusra tower gher mamuli tor pr zyada ajnabi, jadeed Toronto stock exchange mein ghir jata hy.",
+      "hypothesis": "dusra tower 1000 foot lmba hy."
+    }
+  },
+  {
+    "id": "nli-2416",
+    "roman_human": {
+      "premise": "lkn tmam naye fikri rafarmatej k sath, museum poonch halat ki qadeem halaton ki tawajo ko bholi ni hy, or is se phle, bilkul kaan Canada bna hua bhaap k azeem zamane se purane train engines ki bartari.",
+      "hypothesis": "museum k pas so carein hyn"
+    }
+  },
+  {
+    "id": "nli-2432",
+    "roman_human": {
+      "premise": "Dam Square apni tareekh mein pehli mrtba khushki se ghir gya.",
+      "hypothesis": "Dam Square landlocked ni tha jb darya is k sath se guzra."
+    }
+  },
+  {
+    "id": "nli-2441",
+    "roman_human": {
+      "premise": "1847 mein, zaat parast jang k naam se jana jata ek whi baghawat ne mayan baghiyon ko safed abadkaron mein qatl e aam kia or takreebn do tehai jazeere pr kabu pany lage.",
+      "hypothesis": "mayoron ne senkron safed bashindon ko halak kia."
+    }
+  },
+  {
+    "id": "nli-0331",
+    "roman_human": {
+      "premise": "lkn jesa k us ki umr bri thi, um, us ne kbhi b tasleem ni kia k wo glt tha lkn us ne apny rawaiye ko tabdeel kia",
+      "hypothesis": "us ne kbhi tasleem ni kia k wo glt thi"
+    }
+  },
+  {
+    "id": "nli-2468",
+    "roman_human": {
+      "premise": "nariyal rum or digr phalon k rum k liye dekho waha zabardast mkhtlif kism k hy.",
+      "hypothesis": "kisi b ashnakatbandi phal ki bina pr ramiyan hyn."
+    }
+  },
+  {
+    "id": "nli-2472",
+    "roman_human": {
+      "premise": "qurban gah k teht, ek chandi ka ek chota sa surakh ghumta hy jis ki jagah pr riwayat hy k Yasu k cross ko do choron k sath sath dono trf se uthaya gya tha.",
+      "hypothesis": "Yasu k agy admi khrab log thy."
+    }
+  },
+  {
+    "id": "nli-2515",
+    "roman_human": {
+      "premise": "mukml tor pr markazi ya mohazzabi CIO tanzeemon ko qaim krny mein, ahem tanzeemen is trha k dhanche k ek majmue k zariye apny malumat wasail ko munazzam krti hyn",
+      "hypothesis": "intzamya apny adad o shumar numainde rakhty hyn."
+    }
+  },
+  {
+    "id": "nli-2681",
+    "roman_human": {
+      "premise": "is trha ki ek fehrist sarkari intzami tor pr voucher ki manzuri deta hy (aam tor pr musafir k supervisor) or tasdeek krny waly afsar k izafi suboot taa k dawon k istidlal ka tayun kia ja ske.",
+      "hypothesis": "fehrist se pta chalta hy k voucher ko kis ne manzur kia hy."
+    }
+  },
+  {
+    "id": "nli-2682",
+    "roman_human": {
+      "premise": "jb wo cheez waqia hoti hy, tb udhar dia gya fund khzane ki security se sood ki qurbani deta hy is k sarmaya kari kiye gye balance pr or is k bajaye udhar diye gye fund se sood wasul krta hy loan ki rkm pr.",
+      "hypothesis": "qarze dena kch mamlaat mein faida mnd ni hota hy, lehaza inhe dusry tareeqo se pura krna hota hy"
+    }
+  },
+  {
+    "id": "nli-2689",
+    "roman_human": {
+      "premise": "lkn commission kisi b purani sifarishat bnane k liye aazad ni hy jb tk k hisab brabr ho.",
+      "hypothesis": "commission ko makhsus usulon ki pairwi krty hue sifarish krni hogi"
+    }
+  },
+  {
+    "id": "nli-2755",
+    "roman_human": {
+      "premise": "24 ye khsusiyat GMRA ehtsab ki reports k liye mozu hon gy.",
+      "hypothesis": "dusri khsusiyat b hyn jo reports k liye b istmal kia ja skta hy."
+    }
+  },
+  {
+    "id": "nli-2800",
+    "roman_human": {
+      "premise": "mustaqbil ki talash mein, jwabi agencion k bary mein takreebn ek tehai ne report kia hy k wo design k jaize k afaal k mazeed outsourcing pr ghor kr rhy hyn.",
+      "hypothesis": "koi agency yaroni zarai se theka hasil krna design ka jaiza lene waly afa'al pr ghor ni kr rhy hyn"
+    }
+  },
+  {
+    "id": "nli-2802",
+    "roman_human": {
+      "premise": "riyasat Texas smjti hy k is ki  mkhtlif aqsam e taleem is k Medicaid mansoobe k lehaz se  moassar ba lagat hyn.",
+      "hypothesis": "Texas ka khyal hy k taleem k mkhtlif kism k faida mnd hyn."
+    }
+  },
+  {
+    "id": "nli-2867",
+    "roman_human": {
+      "premise": "jesa k zameema A mein numaish A-3 mein dikhaya gya hy,ye amal tameerati permit ki darkhwast k processing k sath sath sath ho skta hy.",
+      "hypothesis": "un amlon ko ek hi wkt mein ni kia ja skta"
+    }
+  },
+  {
+    "id": "nli-2971",
+    "roman_human": {
+      "premise": "ghrelu core mein km az km bayan karda wja barqarar rakhna tha",
+      "hypothesis": "core core mein barqarar rakhna bht hi hwala ni dia gya tha."
+    }
+  },
+  {
+    "id": "nli-2972",
+    "roman_human": {
+      "premise": "ghrelu core mein km az km bayan karda wja barqarar rakhna tha",
+      "hypothesis": "androoni core barqarar rakhne ka sb se zyada hwala tha."
+    }
+  },
+  {
+    "id": "nli-2981",
+    "roman_human": {
+      "premise": "mandarja bala bayan karda char marhaley mein se hr ek ko mukml krny ki zrurt andaza shuda wkt ki mudat k mutabik, ek dahan unit pr SCR k aml ko mukml krny k mutawaqe wkt ki mudat takreebn 21 mah hy.",
+      "hypothesis": "Dehli mein SCR k aml ko chand ghnte lagty hyn."
+    }
+  },
+  {
+    "id": "nli-3003",
+    "roman_human": {
+      "premise": "is doran New York k shehr k bar k association mein ek group che maah k doran talib ilm k qarz pr tabadla e khyal kr rha hy.",
+      "hypothesis": "New York shehr mein ek group k zariye nisf salah talib ilm qarz pr tabadla e khyal kia gya hy."
+    }
+  },
+  {
+    "id": "nli-3025",
+    "roman_human": {
+      "premise": "Moussaoui k ilawa, KSM k zariye dono hamlon ki dusri lehr k liye umeedwar k tor pr shanakht do al qaeda sargarmiyon Abdul rauf Jdey, a.k.a.",
+      "hypothesis": "hamlon ki pehli lehr k bad waha mazeed agent dastiyab ni thy."
+    }
+  },
+  {
+    "id": "nli-3086",
+    "roman_human": {
+      "premise": "agr soorat e haal barh jati hy to, ek khtra conference munaqid kia ja skta hy",
+      "hypothesis": "yhn tk k kisi b conference pr behas ni ki ja rhi hy"
+    }
+  },
+  {
+    "id": "nli-3187",
+    "roman_human": {
+      "premise": "mah e June k akhir mein naibeen ki meeting mein, Tenet ko America k sath Taliban k tawun k imkanat pr ghor krny ka kam dia gya tha.",
+      "hypothesis": "June k ikhtitam tk Americi or Taliban ne apny ap ko Al Qaeda k sath mil kr kia tha."
+    }
+  },
+  {
+    "id": "nli-3349",
+    "roman_human": {
+      "premise": "Hannawi (parwaz 93)  or Wail al Sehri(parwaz 11)London se Miami mein pohanch gyi 8 June, 2001 ko isi raste ka istmal krty hue pichle teen k tor pr.",
+      "hypothesis": "dono parwazen 8 June, 2001 ko Miami mein utri"
+    }
+  },
+  {
+    "id": "nli-3392",
+    "roman_human": {
+      "premise": "4 February tk hone wali San Diego ki janib rawangi Hazmi or Mihdhar Los Angeles se San Diego mumkina tor pr Mihdhar Abdullah ki targheeb pr aye thy",
+      "hypothesis": "Hazmi kbhi Los Angeles ni gya hy."
+    }
+  },
+  {
+    "id": "nli-3538",
+    "roman_human": {
+      "premise": "agr hr shakhs is khat ko hasil krny k liye srf $18 deta hy",
+      "hypothesis": "agr ap 18 dollar ki kherat kren gy , to hm ap ko ek tohfa den gy."
+    }
+  },
+  {
+    "id": "nli-0802",
+    "roman_human": {
+      "premise": "ah khudaya, naam, mje naam abhi bhula hy lkn ye Peace of Parliament (parliaman ka aman) hy",
+      "hypothesis": "mje aksar fori tor pr namo ko yad krny mein dikat pesh ati hy."
+    }
+  },
+  {
+    "id": "nli-3562",
+    "roman_human": {
+      "premise": "lehaza aj tm is dawat namey mein tosee kr rhy ho k aj hm ap k sath mil kr mokey pr markz k charter associate k tor pr shamil hone ka moka dety hyn.",
+      "hypothesis": "hm ne fesla kia k ap fitna pr markz k charter associate ni ho skty."
+    }
+  },
+  {
+    "id": "nli-3564",
+    "roman_human": {
+      "premise": "ticket ki frokht or subscribaiyan hume pury sal k liye mali tor pr madad ni kr skti hyn",
+      "hypothesis": "jb tk hamari tickets bikti rhyn hamary pury season ka khrcha nikalta rhy ga."
+    }
+  },
+  {
+    "id": "nli-3651",
+    "roman_human": {
+      "premise": ", chote tabqaat, technology ka istmal), or talba ki taweel mudat se himayat ki  kami  (lockers, food service, talib ilm tanzeemo k dafatir).",
+      "hypothesis": "poori imarat mein srf do lakhon hyn."
+    }
+  },
+  {
+    "id": "nli-3704",
+    "roman_human": {
+      "premise": "atiya dene wala ye group faculty, talib ilmon or amle ki fori zaruriyat ko pura krny mein chancellor ki barah e raast madad kry ga.",
+      "hypothesis": "donors ka group chancellor ki madad kry gi k wo apny khandan k liye ek naya niji jet khriden."
+    }
+  },
+  {
+    "id": "nli-3721",
+    "roman_human": {
+      "premise": "00 che sal k andar – muft safar or military rate 3 dollar.",
+      "hypothesis": "askari nirkh b muft hua krta tha mgr ab inhe kimt leni prti hy."
+    }
+  },
+  {
+    "id": "nli-3724",
+    "roman_human": {
+      "premise": "hm umeed krty hyn k ap un se baat krny se lutf andoz hon gy, lkn aj ap wapsi lifafe mein apny tohfe bhejne se art intzamya k pese mehfooz kr skty hyn",
+      "hypothesis": "apny tohfe ko daak se bhejne se ye IRT $500 bach jayen gy."
+    }
+  },
+  {
+    "id": "nli-3747",
+    "roman_human": {
+      "premise": "Pan - Am media event k liye or riyasat haye muttahida k liye riyasti pesha wrana conferences k liye, K-12 se 6,500 se zaid talib ilmon se phle karkardgi ka muzahira krna",
+      "hypothesis": "tmam 6,500 talba jo mojud hon gy wo karkardgi k liye pre registered hyn."
+    }
+  },
+  {
+    "id": "nli-3761",
+    "roman_human": {
+      "premise": "or hm ye 85 sal se zaid arse tk kr rhy hyn.",
+      "hypothesis": "hm ne esa krna shuru kr dia."
+    }
+  },
+  {
+    "id": "nli-3784",
+    "roman_human": {
+      "premise": "December mein 75 nadir or ehm lipty hue kaghaz or teh ho jany waly pardon k husul ka sang e meel, dunya k fan ko mustakil tor pr IMA k majmue mein mehfooz krny k azm ka suboot hy",
+      "hypothesis": "art hasil kia gya tha, jo bht dilchasp tha."
+    }
+  },
+  {
+    "id": "nli-3789",
+    "roman_human": {
+      "premise": "mje umeed hy me tmhari trf se jld sunu ga.",
+      "hypothesis": "mje umeed hy k hm jld hi baat kren gy."
+    }
+  },
+  {
+    "id": "nli-3853",
+    "roman_human": {
+      "premise": "science mein shaya karda tehqeeqat janwaron k model mein faal dil k khaliyat k phle kamyab transplantation ki dastawezi kr k pesh raft ka suboot frahm krti hyn.",
+      "hypothesis": "kisi ne kbhi dil k khaliye transplant ni kiye or na ye mustaqbil mein hoga"
+    }
+  },
+  {
+    "id": "nli-3865",
+    "roman_human": {
+      "premise": "ek bonus k tor pr, hm ab Indonesia k prosi madad k program (NAP) k 50% tax credit k 100 dollar ya is se zyada donors pesh krty hyn.",
+      "hypothesis": "governor ne srf un logon k liye tax credit manzur kia jo 100 dollar se zyada atiya dety hyn."
+    }
+  },
+  {
+    "id": "nli-4011",
+    "roman_human": {
+      "premise": "bht se insani rabty ko series mein le jany k liye Michael Audit ko mulazmat se zyada bna dia gya hy.",
+      "hypothesis": "Michael Apted ne series ko khrab kr dia ye zor dety hue k is mein se kisi b kism ka grm insani unsr bahr  nikal do"
+    }
+  },
+  {
+    "id": "nli-4100",
+    "roman_human": {
+      "premise": "World Health Organization ne elan kia k tap e diq k ilaaj k liye ek nai hikmat e amli agle dahai mein 10 million ki zindgi bacha skti hy",
+      "hypothesis": "WHO k pas lakhon logon ko TB se mehfooz rkhne ki hikmat e amli mojud hy."
+    }
+  },
+  {
+    "id": "nli-4321",
+    "roman_human": {
+      "premise": "rawan hfte ki riwayati hikmat ye thi k nojwan likhari jese k Glass, jo dbao k zer e asr tut gya hamdrdi k mustahik hyn ku k nizam inhe kamyab sitary bnane pr tula hua hy kbl is k k wo is raah k musafir banen.",
+      "hypothesis": "Glass Times ka ek musanif hy"
+    }
+  },
+  {
+    "id": "nli-4324",
+    "roman_human": {
+      "premise": "baki sb ne srf swal ka jwab dia, mgr Keyes ne to usy barha chrha k btaya hy.",
+      "hypothesis": "kaleediyon ne dusry logon se zyada malumat di."
+    }
+  },
+  {
+    "id": "nli-4438",
+    "roman_human": {
+      "premise": "teesri, yhn tk k agr hm nataij ko kabul krty hyn, to wo tmam bare paimane pr tafreehi mkamat pr lagu ni krty hyn.",
+      "hypothesis": "natija bare tafreehi mkamat se mutalliq ni hyn"
+    }
+  },
+  {
+    "id": "nli-4453",
+    "roman_human": {
+      "premise": "ye lo,  lafz adakara pr click kro, tumhen apna ap mil jaye ga...",
+      "hypothesis": "tm ek mard ho."
+    }
+  },
+  {
+    "id": "nli-4478",
+    "roman_human": {
+      "premise": "hume Americi companio k gher mulki mukably ki shikayat sunne k itne aadi ho chuke hyn k Kodak k kbl az shikast ilzam mehas rone k ilawa kch ni laga.",
+      "hypothesis": "Americi companiyan gher mulki mukabla ka jwab dety hyn."
+    }
+  },
+  {
+    "id": "nli-4521",
+    "roman_human": {
+      "premise": "khush kismati se ye mana jata hy k Yiddish...",
+      "hypothesis": "ye Yemen ki achi wja se farz hy k"
+    }
+  },
+  {
+    "id": "nli-4576",
+    "roman_human": {
+      "premise": "vanilla, jo k ek grm poda ki phali se kasheed kia jata hy, ye hispanvi vainilla se lia gya tha, jis ne phool, phali, ya zaiqa ki nishandahi ki.",
+      "hypothesis": "vanilla ek Dutch lafz k bad namzad kia jata hy."
+    }
+  },
+  {
+    "id": "nli-4622",
+    "roman_human": {
+      "premise": "kisi muntaqili izhar ka mutabadil, kisi k apny chehre k mumkina nuksan se bachne k liye ya, is k sameen, ya kch teesri party k jurm k zariye.",
+      "hypothesis": "nuksan talash krny k liye"
+    }
+  },
+  {
+    "id": "nli-4713",
+    "roman_human": {
+      "premise": "me ne check karda lughat khamosh hyn - glt tor pr to, mje lgta hy k - un hadeson pr",
+      "hypothesis": "dictionariyan un ehsasat k bary me zyada ilm ni rakhtin"
+    }
+  },
+  {
+    "id": "nli-4808",
+    "roman_human": {
+      "premise": "pulse tone koi takneeki istilah ni hy.",
+      "hypothesis": "pulse tone ka istmal uljhan hy ku k ye takneeki tor pr glt hy"
+    }
+  },
+  {
+    "id": "nli-4828",
+    "roman_human": {
+      "premise": "misal k tor pr, ek program ka chairman longhand mein tyar kia gya tha. is bary mein kch tassub taarufi tabsira.",
+      "hypothesis": "koi b taqibi tabsira tyar ni krta."
+    }
+  },
+  {
+    "id": "nli-4874",
+    "roman_human": {
+      "premise": "is k ilawa, shaya krny waly aj kl aam tor pr tehqeeq krny walo ko mtn wali disk or tape frahm krny mein zyada hichkichahat kr shikar ni hoty.",
+      "hypothesis": "publishers muhakikeen ko mtn k tape ni dena chahti hyn."
+    }
+  },
+  {
+    "id": "nli-4879",
+    "roman_human": {
+      "premise": "hackers,ya srf sada groupon,shayad koi musibat ni hy jo computer me ne abhi likha tha us ka tarjuma jargon or zyada riwayati angrezi mein jhagra.",
+      "hypothesis": "hackers ko ye smj ni aye ga jo me ne abhi likha hy."
+    }
+  },
+  {
+    "id": "nli-4896",
+    "roman_human": {
+      "premise": "hm janty thy k ye kya mtlb hy",
+      "hypothesis": "mtlb hm mein se kisi ki smj mein ni a ska."
+    }
+  },
+  {
+    "id": "nli-4933",
+    "roman_human": {
+      "premise": "isi trha, dasti typewriters alfaz bnane k liye ungliyon ki poori taqat pr munhasir hy,barqi (ya electronic) ki bjaye bjaye.",
+      "hypothesis": "typewriters khutoot bnane k liye sarif ko kafi kuwat k sath button ko dhaka dene ki zrurt hoti hy."
+    }
+  },
+  {
+    "id": "nli-4957",
+    "roman_human": {
+      "premise": "ek frq ye hy k dusry grohon ko esa krny ki zrurt hy ku k kam krny k liye inhe mojuda alfaz or jumle mein naya mtlb munsalik krna chaiye ya naya lafz or jumle bnana honge.",
+      "hypothesis": "purane groupon ko naye lafzon ki zrurt hy"
+    }
+  },
+  {
+    "id": "nli-4995",
+    "roman_human": {
+      "premise": "un mein se bht se kediyon ki trf se peda kia ja skta hy jin ki harfiyat us tasawurat, waqiat, ya halat ko adjust krny k liye bht km thy.",
+      "hypothesis": "kwdiyon ne kahaniyan bnai."
+    }
+  },
+  {
+    "id": "math-000",
+    "roman_human": {
+      "question": "Janet ki batkhein rozana 16 andey deti hyn. wo hr subah nashty mein teen andey khati hy or apny doston k liye rozana char andon se muffin bnati hy. baki bch jany waly andey wo kisano ki mndi mein rozana 2 dollar fi taza andey k hisab se bechti hy. wo kisano ki mndi se rozana kitny dollar kmati hy?"
+    }
+  },
+  {
+    "id": "math-009",
+    "roman_human": {
+      "question": "Eliza ko hr hfte phle 40 ghnte kam krny k liye 10 dollar fi ghnta milty hyn. usy izafi wkt (overtime) kam krny pr apni mamul ki ujrat ka 1.2 guna muawza b milta hy. agr Eliza ne is hfte 45 ghnte kam kia, to is hfte us ki kul kmai kitni hogi?"
+    }
+  },
+  {
+    "id": "math-020",
+    "roman_human": {
+      "question": "mere pas 10 liter narangi mashrub hy jo do tehai pani pr mushtmil hy, or me usy 15 liter ananas k mashrub mein shamil krna chahta hun jo teen panchwan hisa pani hy. lkn jb me usy dalta hun to ek liter narangi mashrub gir jata hy. baki 24 liter mein kitna pani hoga?"
+    }
+  },
+  {
+    "id": "math-026",
+    "roman_human": {
+      "question": "Mishka ne 3 jore shorts, 3 jore patloon or 3 jore jooty khridy. ek jora shorts ki kimt 16.50 dollar hy, ek jora patloon ki kimt 22.50 dollar hy, or ek jora jooty ki kimt 42 dollar hy. Mishka ne tmam kapron pr kitny dollar khrch kiye?"
+    }
+  },
+  {
+    "id": "math-029",
+    "roman_human": {
+      "question": "Gloria jooty khrid rhi hoti hy jb usy ek esa jora milta hy jo us k budget mein aata hy. taham, usy un boots or do jori unchi eriyon mein se kisi ek ka intikhab krna hy, jin ki majmui kimt boots se panch dollar km hy. agr ek jori eriyon ki kimt 33 dollar hy or dusri jori is se dugna hy, to boots ki kimt kitni hy?"
+    }
+  },
+  {
+    "id": "math-040",
+    "roman_human": {
+      "question": "Brandon ka iPhone Ben k iPhone se char guna purana hy. Ben ka iPhone Suzy k iPhone se do guna purana hy. agr Suzy ka iPhone 1 sal purana hy, to Brandon ka iPhone kitna purana hy?"
+    }
+  },
+  {
+    "id": "math-055",
+    "roman_human": {
+      "question": "Jean k pas 30 lollipops hyn. Jean ne 2 lollipops kha liye. baki lollipops k sath, Jean hr bag mein 2 lollipops pack krna chahta hy. Jean kitny bag bhr skta hy?"
+    }
+  },
+  {
+    "id": "math-056",
+    "roman_human": {
+      "question": "Peter is hfte film dekhne jany ka mansuba bna rha hy. wo hmesha 7 dollar ka ticket or 7 dollar k popcorn leta hy. agr us k pas hfte k liye 42 dollar hyn, to wo kitni bar film dekhne ja skta hy?"
+    }
+  },
+  {
+    "id": "math-059",
+    "roman_human": {
+      "question": "ek rasbhari ki jhari mein 20 phalon k 6 guche hyn or 67 infradi phal jhari pr bikhry hue hyn. kul mila kr kitni rasbhariyan hyn?"
+    }
+  },
+  {
+    "id": "math-062",
+    "roman_human": {
+      "question": "agr Marcy ek hi company mein 40 sal kam kry to usy 50,000 dollar salana pension milti hy. 20 sal ki mulazmat k bad, wo hr izafi sal k liye pension ki kul rkm k 5 feesad ki haqdar ho jati hy. agr wo 30 sal bad nokri chor deti hy to us ki salana pension kitni hogi?"
+    }
+  },
+  {
+    "id": "math-071",
+    "roman_human": {
+      "question": "Kelian k pas pakwan tyar krny k liye do tarkeebn hyn, ek mein 20 hidayaat hyn or dusri mein pehli k dugna hidayaat hyn. dono pakwan tyar krny k liye Kelian ko kul kitni hidayaat parhni hon gi?"
+    }
+  },
+  {
+    "id": "math-080",
+    "roman_human": {
+      "question": "do larkiyon mein se hr ek ko 24 liter pani ka 1/6 hisa mila. phr ek lrky ne 6 liter pani lia. kitny liter pani baki bch gya?"
+    }
+  },
+  {
+    "id": "math-082",
+    "roman_human": {
+      "question": "Grace ka wzn 125 pound hy. Alex ka wzn Grace k wzn k 4 guna se 2 pound km hy. un dono ka majmui wzn kitny pound hy?"
+    }
+  },
+  {
+    "id": "math-083",
+    "roman_human": {
+      "question": "Dan ne gulab ki 3 jhariyan lgayn. hr jhari pr 25 gulab hyn. hr gulab mein 8 kanty hyn. kul mila kr kitny kanty hue?"
+    }
+  },
+  {
+    "id": "math-085",
+    "roman_human": {
+      "question": "Gene purani yadgari t shirts se ek rzai bna rha hy. us k pas hr chutti k liye ek shirt hy. hr shirt ek alg rzai ka block hy. hr ktar mkhtlif sal ki chutio k blocks pr mushtmil hy. wo sal mein char chutio pr jata hy or 23 sal ki umr se chutia mna rha hy. ab wo 34 sal ka hy. to us k pas majmui tor pr kitny rzai k blocks hyn?"
+    }
+  },
+  {
+    "id": "math-095",
+    "roman_human": {
+      "question": "panchwin jmat k 200 talba mein se 2/5 lrky hyn or larkiyon mein se 2/3 girl scout mein hyn. kitni larkiyan girl scout mein ni hyn?"
+    }
+  },
+  {
+    "id": "math-100",
+    "roman_human": {
+      "question": "ek din Jerome se milne us k char dost aye. phle dost ne 20 mrtba doorbell bjai, jbke dusry dost ne phle dost se 1/4 guna zyada mrtba doorbell bjai. teesre dost ne chothe dost se 10 mrtba zyada doorbell bjai. agr chothe dost ne 60 mrtba doorbell bjai ho, to doorbell kul kitni bar bji?"
+    }
+  },
+  {
+    "id": "math-102",
+    "roman_human": {
+      "question": "John ko nashty, dupehr k khany or rat k khany k sath ek glass pani peena psnd hy. akhir mein, wo sony se phle b ek glass peeta hy. John hfte k aam dino mein esa krta hy, lkn hfte k akhir mein wo aram krna or rat k khany mein (pani ki bajaye) soda peena psnd krta hy. John ek hfte mein pani k kitny glass peeta hy?"
+    }
+  },
+  {
+    "id": "math-103",
+    "roman_human": {
+      "question": "dhund ki ek lehr smundr ki trf se ek shehr pr cha rhi hy. usy hr 3 meel ka fasla tay krny mein 10 mint lagty hyn. agr ye shehr sahil se le kr apny dusry siry tk 42 meel chora hy, to dhund ko pury shehr pr chhane mein kitny mint lagyn gy?"
+    }
+  },
+  {
+    "id": "math-108",
+    "roman_human": {
+      "question": "Henry ek mkami baking mukably k liye cookies bna rha hy. wo pichle sal k mukably mein dugni cookies bnana chahta hy. jb wo baking mukml kr leta hy, to usy ehsas hota hy k us ne apny irady se 15 cookies zyada bna li hyn. inhe thnda krny k liye rakhty hue us se 5 cookies gir jati hyn, or ab us k pas kul 110 cookies bchi hyn. Henry ne pichle sal kitni cookies bnai thin?"
+    }
+  },
+  {
+    "id": "math-109",
+    "roman_human": {
+      "question": "ek mkami gas station 3.00 dollar fi gallon k hisab se gas frokht kr rha hy. agr ap is station pr gas bhrty hyn to ek app company fi gallon 20 cent cashback ki peshkash kr rhi hy. agr koi 10 gallon gas khridta hy to cashback inamaat k bad us ki gas ki kimt kitni hogi?"
+    }
+  },
+  {
+    "id": "math-112",
+    "roman_human": {
+      "question": "ek classroom mein ek whiteboard hy jise 4 asatiza bari bari istmal krty hyn. hr ustad rozana do asbaq parhata hy or hr sbq mein whiteboard istmal krta hy. agr whiteboard ko hr sbq mein 3 bar saf kia jata hy, to ek din mein whiteboard kul kitni bar saf kia jata hy?"
+    }
+  },
+  {
+    "id": "math-119",
+    "roman_human": {
+      "question": "Adrien ki kul tnkhua Lylah se 30 feesad zyada thi. char sal bad, us ki tnkhua mein izafa hua, or wo char sal phle ki apni tnkhua se 40 feesad zyada kma rha tha. agr Adrien or Lylah ki tnkhuaon mein ek sath izafa hua, or Adrien char sal phle 40000 dollar kma rha tha, to hisab lgayn k char sal bad wo dono kul kitni tnkhua wasul kr rhy thy?"
+    }
+  },
+  {
+    "id": "math-128",
+    "roman_human": {
+      "question": "Well ki walida mkami dukan pr tarbooz, mirchen, or narangi frokht krti hyn. ek tarbooz ki kimt hr mirch ki kimt se teen guna zyada hy. ek narangi ki kimt tarbooz ki kimt se 5 dollar km hy. Dillon ko 4 tarbooz, 20 mirchen, or 10 narangi khridny k liye dukan bheja gya hy. agr hr mirch ki kimt 15 dollar hy to wo kul kitni rkm khrch kry ga?"
+    }
+  },
+  {
+    "id": "math-134",
+    "roman_human": {
+      "question": "Tom mahiny mein char bar gaari dhulwata hy. agr hr dhulai ki kimt 15 dollar hy, to wo ek sal mein kul kitna khrch krta hy?"
+    }
+  },
+  {
+    "id": "math-149",
+    "roman_human": {
+      "question": "Charlie k Facebook pr Dorothy se teen guna zyada dost hyn. James k Facebook pr Dorothy se char guna zyada dost hyn. agr Charlie k Facebook pr 12 dost hyn to James k Facebook pr kitny dost hyn?"
+    }
+  },
+  {
+    "id": "math-152",
+    "roman_human": {
+      "question": "Carl das packet cookies khridta hy. hr packet mein che cookies hoti hyn. hr cookie ki kimt 0.10 dollar hy. agr wo 10 dollar k note se adaigi krta hy to usy kitni baqaya rkm mily gi?"
+    }
+  },
+  {
+    "id": "math-154",
+    "roman_human": {
+      "question": "peer, budh or jumey ko, college k talib ilm Kimo k pas hr roz teen 1 ghnte ki classen hoti hyn. mngl or jumerat ko, us ki hr roz do 2 ghnte ki classen hoti hyn. ek semester mein 16 hfte hoty hyn. ek semester mein, Kimo classon mein kul kitny ghnte guzarta hy?"
+    }
+  },
+  {
+    "id": "math-161",
+    "roman_human": {
+      "question": "Anakin or Locsin aj sahil pr gye. Anakin ne 10 smndri sitare, 6 smndri ghore, or 3 clown mchliyan pkrin. jbke Locsin ne Anakin k mukably mein 5 km smndri sitare, 3 km smndri ghore, or 2 zyada clown mchliyan pkrin. wo dono mil kr kul kitni mchliyan pkr sake?"
+    }
+  },
+  {
+    "id": "math-162",
+    "roman_human": {
+      "question": "agr kanchon k ek thely ki kimt 20 dollar hy or hr do mahiny bad us ki kimt mein asal kimt ka 20 feesad izafa ho jata hy, to 36 mahino k bad kanchon k thely ki kimt kitni hogi?"
+    }
+  },
+  {
+    "id": "math-166",
+    "roman_human": {
+      "question": "Sandra ka parosi usy hr bar 9 andon ki ek tokri deta hy jb wo un ki beti ki dekh bhal krti hy. ek hispanvi flan bnane k liye usy 3 andon ki zrurt hoti hy. agr Sandra ko apny school k fundraising k liye 15 hispanvi flan bnane ka kam sonpa gya hy, to Sandra ko kitni bar bchon ki dekh bhal krni pare gi?"
+    }
+  },
+  {
+    "id": "math-171",
+    "roman_human": {
+      "question": "Jake hashriyat k ajaib ghr mein chal rha hy. wo 80 makriyan dekhta hy jin ki hr ek ki 8 tangen hyn, 90 keere jin ki hr ek ki 6 tangen hyn, or 3 nayab mutant janwr jin ki hr ek ki 10 tangen hyn. Jake ko kul kitni tangen nzr ati hyn?"
+    }
+  },
+  {
+    "id": "math-173",
+    "roman_human": {
+      "question": "Jessica ye jan'ne ki koshish kr rhi hy k usy hr mah apny tmam qarzon ki adaigi mein kitni rkm deni hy. us k talba k qarzon ki km az km adaigi 300 dollar mahana hy, us k credit card ki km az km adaigi 200 dollar mahana hy, or us k rehan ki km az km adaigi 500 dollar mahana hy. agr Jessica km az km adaigi se 50 feesad zyada ada krna chahti hy, to wo ek sal mein kul kitni rkm ada kry gi?"
+    }
+  },
+  {
+    "id": "math-176",
+    "roman_human": {
+      "question": "240 asiai bashindon ki ek dor mein 80 japani or baki cheeni thy. agr cheeni team mein 60 lrky thy, to us team mein larkiyon ki tadad kitni thi?"
+    }
+  },
+  {
+    "id": "math-177",
+    "roman_human": {
+      "question": "Zaid apni tnkhua ka ek chothai (1/4) hisa kiraye pr, ek tehai (1/3) hisa gaari k indhan pr khrch krta hy, or baki bchi hui rkm ka adha hisa apny psndida khairati idare ko atiya krta hy. wo apni beti ko hfta war akhrajat k liye 200 dollar deta hy or apni biwi ko 700 dollar rashan or digr ghrelu sman k budget k liye deta hy. agr Zaid mahana 6000 dollar kmata hy, to un tmam akhrajat or atiyat k bad us k pas kitni rkm baki rhy gi?"
+    }
+  },
+  {
+    "id": "math-178",
+    "roman_human": {
+      "question": "Rani k pas Monic se das kekre zyada hyn, jbke Monic k pas Bo se char kekre km hyn. agr Bo k pas 40 kekre hyn, to un teeno k pas mila kr kul kitny kekre hyn?"
+    }
+  },
+  {
+    "id": "math-180",
+    "roman_human": {
+      "question": "Sarai k school mein class numainde k liye do umeedwar intikhab lr rhy hyn. agr jeetne waly ko voton ka 3/4 hisa mila or class mein vote dalne waly talba ki kul tadad 80 thi, to harny waly ko kitny vote mily?"
+    }
+  },
+  {
+    "id": "math-188",
+    "roman_human": {
+      "question": "ek tajir ek kisan se 20 dollar fi thela k hisab se gandum k kch thely khridta hy. agr hr thely ko khet se godam tk pohanchany pr 2 dollar lagat ati hy, or tmam thely 30 dollar fi thela k hisab se bechne k bad tajir ko kul 400 dollar ka munafa hua, to us ne kul kitny thely beche?"
+    }
+  },
+  {
+    "id": "math-194",
+    "roman_human": {
+      "question": "Violetta naye rang khridna chahti hy. usy panch mkhtlif rangon ki zrurt hy or us ne is khridari k liye 20 dollar tyar kiye hyn. ek rang ki kimt 2 dollar hy. usy kitny pese wps milen gy?"
+    }
+  },
+  {
+    "id": "math-197",
+    "roman_human": {
+      "question": "Soda shehr mein kul 23786 bashinde hyn. un mein 8417 mard or 9092 khwateen hyn. baki abadi bchon pr mushtmil hy. Soda mein bchon ki tadad kitni hy?"
+    }
+  },
+  {
+    "id": "math-201",
+    "roman_human": {
+      "question": "John kam pr ek award jeet'ta hy, jis mein 5000 dollar ka ek bar ka mali inam or tnkhua mein 5 feesad izafa shamil hy. agr wo hr hfte 2000 dollar kmata hy or usy ye award sal k phle din mila, to us ne is sal kul kitni rkm kmai?"
+    }
+  },
+  {
+    "id": "math-203",
+    "roman_human": {
+      "question": "Carl ka psndida khana paneer hy. is hfte us ne hr roz dupehr k khany mein ek sandwich khaya or hr sandwich pr paneer k 2 slice istmal kiye. hfte mein 3 din us ne nashty mein paneer or andey k omelette khaye or hr omelette mein sandwich se ek slice zyada istmal kia. us ne hfte k kai rat k khanon k liye macaroni or paneer ki ek bari dish bnai or is mein paneer k 8 slice istmal kiye. us ne paneer k kul kitny slice istmal kiye?"
+    }
+  },
+  {
+    "id": "math-209",
+    "roman_human": {
+      "question": "bees darjan cupon ki kimt, 6000 dollar fi adad k hisab se frokht hony wali adha darjan platon ki kul kimt se 1200 dollar km hy. hr cup ki kimt ka hisab lgayn."
+    }
+  },
+  {
+    "id": "math-212",
+    "roman_human": {
+      "question": "Gary ko mkami park k kinary chehl kdmi krna psnd hy, jo 1.5 meel chora or 6 meel lmba ek mustateel hy. agr wo 3 meel fi ghnta ki raftar se chale, to usy chalne mein kitny ghnte lagyn gy?"
+    }
+  },
+  {
+    "id": "math-224",
+    "roman_human": {
+      "question": "Carlos or Benji sahil pr hyn. Carlos 30 dollar fi ghnta k hisab se ek canoe or Benji 18 dollar fi ghnta k hisab se ek banana boat raft kiraye pr leta hy. agr Carlos kashti 3 ghnte or Benji raft 5 ghnte istmal krty hyn, to wo dono mila kr kiraye ki kul kitni rkm ada kren gy?"
+    }
+  },
+  {
+    "id": "math-235",
+    "roman_human": {
+      "question": "John apny doston k sath bantne k liye kch pizza order krta hy. us k kul 20 dost hyn, or John ye yakeeni bnana chahta hy k hr ek ko 4 slice milen. pizza srf 8 hiso mein kate hue frokht hoty hyn. John ko kitny pizza order krny ki zrurt hy?"
+    }
+  },
+  {
+    "id": "math-239",
+    "roman_human": {
+      "question": "ek school hall mein talba ki tadad 1000 thi. hall mein teen drwaze A, B or C thy jo dakhle or bahr nikalne k liye istmal hoty thy. agr meeting k bad 30 feesad talba drwaza A se bahr nikly, to baki reh jany walon mein se 3/5 drwaza B se bahr nikly, or jo baki bache wo drwaza C se bahr nikly. malum kren k drwaza C se kitny talba bahr nikly."
+    }
+  },
+  {
+    "id": "math-247",
+    "roman_human": {
+      "question": "Isabelle ne apni choti behn ki salgirah ki party k liye sman khrida. us ne cake k ajza pr 12 dollar, salgirah k tahaif pr 43 dollar, sajawat pr 15 dollar, dawat namo pr 4 dollar, or party k mehmanon k liye goodie bags pr 22 dollar khrch kiye. us ne ye kul khrch apny waliden k sath teen brabr hiso mein taqseem kia. hr shakhs ne kitny dollar ada kiye?"
+    }
+  },
+  {
+    "id": "math-248",
+    "roman_human": {
+      "question": "ek bawarchi ne pyaz k 4 thely khridy. hr thely ka wzn 50 pound hy. ek pound pyaz ki kimt 1.50 dollar hy. bawarchi ne kitna khrch kia?"
+    }
+  },
+  {
+    "id": "math-249",
+    "roman_human": {
+      "question": "peer ko Sue ne apni behn se 4 guna zyada cookies khain. nigl ko, us ne apni behn se dugni cookies khain. us ki behn ne peer ko 5 cookies or agle din 13 cookies khain. agr ek cookie mein 200 calories hyn, to Sue ne apni behn se kitni zyada calories khain?"
+    }
+  }
+]

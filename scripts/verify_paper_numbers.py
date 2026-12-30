@@ -435,8 +435,8 @@ def main():
                "automatically romanized RM; human-written subset still pending",
                "automatically romanized RM, under direct and chain-of-thought (CoT) prompting",
                "tex text", True)
-    check_text("Abstract: human-written subset pending", "A human-written Roman Urdu subset is still pending.",
-               "A human-written Roman Urdu subset is still pending.",
+    check_text("Abstract: hand-written subset result", "hand-written subset: flip rate 24.0% NLI, 29.6% math; spellings disagree 19–20%",
+               "UR–RM flip rate 24.0% on NLI, 29.6% on math), and two Roman Urdu spellings of the same content disagree on 19–20% of items",
                "tex text", True)
     # EN vs Urdu greedy contrasts: 40, EN higher in all, p<0.01 in 39
     en_ur_tests = [(s, t, p, ec(s, t, p, "en-vs-ur"), ec(s, t, p, "en-vs-roman"))
@@ -473,9 +473,9 @@ def main():
                f"{min(math_cot_ratios):.2f}–{max(math_cot_ratios):.2f}; max p {max(math_cot_p):.2g}",
                f"{min(math_cot_ratios):.2f}" == "0.38" and f"{max(math_cot_ratios):.2f}" == "0.52"
                and max(math_cot_p) < 1e-3)
-    check_text("Intro: automatically romanized items pending note",
-               "automatically romanized items released; human-written subset still pending",
-               "with all prompts, automatically romanized items, evaluation code, annotation tool, and 28,500 raw generations released; a human-written Roman Urdu subset (150 items) is flagged in the release and still pending",
+    check_text("Intro: automatically romanized items and hand-written subset",
+               "automatically romanized items released; hand-written subset released",
+               "with all prompts, automatically romanized items, evaluation code, annotation tool, and 28,500 raw generations released, together with a 150-item subset whose Roman Urdu was written by hand by a native speaker",
                "tex text", True)
     check_text("Intro: 1.9 vs. 3.1 tokens/word", "1.9 vs. 3.1 tokens/word",
                "than UR, 1.9 vs. 3.1 tokens/word",
@@ -532,8 +532,8 @@ def main():
     hum = [x for x in items if x.get("meta", {}).get("human_validation")]
     h_nli = sum(1 for x in hum if x["task"] == "nli")
     h_math = sum(1 for x in hum if x["task"] == "math")
-    check_text("Design: human-validation subset", "A 150-item subset (100 NLI + 50 math) is flagged",
-               "A 150-item subset (100 NLI + 50 math) is flagged for human-written Roman Urdu",
+    check_text("Design: hand-written subset", "A 150-item subset (100 NLI + 50 math) is flagged",
+               "A 150-item subset (100 NLI + 50 math) also has Roman Urdu written by hand",
                f"{len(hum)} items: {h_nli} NLI + {h_math} math",
                (len(hum), h_nli, h_math) == (150, 100, 50))
 
@@ -1380,8 +1380,8 @@ def main():
                "XNLI-Ur is human-translated by professional translators but still noisy",
                "XNLI-Ur is human-translated by professional translators \\citep{conneau-etal-2018-xnli} but still noisy",
                "tex text", True)
-    check_text("Limitations: CER/WER + human subset pending", "(CER 0.175 / WER 0.443 against PURUTT)",
-               "(CER 0.175 / WER 0.443 against PURUTT); a human-written Roman Urdu subset of 150 items is flagged in the release and pending",
+    check_text("Limitations: CER/WER + hand-written subset", "(CER 0.175 / WER 0.443 against PURUTT)",
+               "(CER 0.175 / WER 0.443 against PURUTT); a 150-item subset written by hand by one native speaker (the first author) checks the effect of the romanizer",
                f"CER mean {statistics.mean(cers):.4f}, WER mean {statistics.mean(wers):.4f}",
                abs(statistics.mean(cers) - 0.175) <= 0.0005 and abs(statistics.mean(wers) - 0.443) <= 0.0005)
     check_text("Limitations (4): Qwen2.5-7B anomaly",
@@ -1413,9 +1413,9 @@ def main():
                "at both 4-bit and 16-bit precision; ... a human-written Roman Urdu subset (150 items) is flagged in the release and still pending",
                "and it is lower under direct prompting too, at both 4-bit and 16-bit precision, while tokenizer fertility points the other way; up to 44.0% of math CoT items flip",
                "tex text", True)
-    check_text("Conclusion: release list and pending human subset",
-               "Code, data, prompts, automatically romanized items, the annotation tool, and all 28,500 generations are released; a human-written Roman Urdu subset (150 items) is flagged in the release and still pending.",
-               "Code, data, prompts, automatically romanized items, the annotation tool, and all 28,500 generations are released; a human-written Roman Urdu subset (150 items) is flagged in the release and still pending.",
+    check_text("Conclusion: release list and hand-written subset",
+               "Code, data, prompts, automatically romanized items, the annotation tool, and all 28,500 generations are released; a 150-item subset with hand-written Roman Urdu shows the same pattern.",
+               "Code, data, prompts, automatically romanized items, the annotation tool, and all 28,500 generations are released; a 150-item subset with hand-written Roman Urdu shows the same pattern",
                f"total {total_gen}", total_gen == 28500)
 
     # ---- Related work: U-MIRAGE evidence from the released CSV
@@ -1613,6 +1613,50 @@ def main():
         "uncited entries are dropped by BibTeX and do not appear in the PDF reference list")
 
     # ------------------------------------------------------------------ report
+
+    import human_analysis
+    HA = human_analysis.compute(ROOT)
+    hc, hp, ht, hf = HA["cells"], HA["pooled"], HA["text"], HA["flagged"]
+    PN, PM = hp["nli"], hp["math"]
+    fn_, cn_ = hf["nli_flagged"], hf["nli_clean"]
+    holm_sig = sorted(k for k, c in hc.items() if c["p_holm"] < 0.05)
+    gap_f, gap_c = fn_["acc_en"] - fn_["acc_ur"], cn_["acc_en"] - cn_["acc_ur"]
+    check_text("Human: text distance auto vs hand", "CER 0.225, WER 0.627, no field identical",
+               f"character error rate {ht['cer_mean']:.3f}, word error rate {ht['wer_mean']:.3f}",
+               f"{ht['identical']} of {ht['fields']} identical; CER {ht['cer_mean']:.3f}", ht["identical"] == 0 and ht["fields"] == 250)
+    check_text("Human: pooled NLI accuracy", "RM hand 42.4 vs auto 46.8 vs UR 48.8",
+               f"RM accuracy on NLI is {PN['acc_rmh']:.1f}% with hand-written text vs. {PN['acc_rma']:.1f}% with the automatic text and {PN['acc_ur']:.1f}% for UR",
+               f"{PN['acc_rmh']:.1f} / {PN['acc_rma']:.1f} / {PN['acc_ur']:.1f}", PN["acc_rmh"] < PN["acc_rma"] < PN["acc_ur"])
+    check_text("Human: pooled math accuracy", "RM hand 22.0 vs auto 24.4 vs UR 38.8",
+               f"on math it is {PM['acc_rmh']:.1f}% vs. {PM['acc_rma']:.1f}% and {PM['acc_ur']:.1f}%",
+               f"{PM['acc_rmh']:.1f} / {PM['acc_rma']:.1f} / {PM['acc_ur']:.1f}", PM["acc_rmh"] < PM["acc_rma"] < PM["acc_ur"])
+    n_gt = PN["ur_gt_rmh"] + PM["ur_gt_rmh"]
+    check_text("Human: UR above hand-written RM and flip rates", "UR>RM hand in 9 of 10 cells; flips 24.0 / 29.6 vs auto 21.2 / 27.2",
+               f"UR is above hand-written RM in {n_gt} of the 10 model–task cells, and the UR–RM flip rate is {PN['flip_h']:.1f}% on NLI and {PM['flip_h']:.1f}% on math with hand-written text, close to the {PN['flip_a']:.1f}% and {PM['flip_a']:.1f}% of the automatic text",
+               f"{n_gt}/10; {PN['flip_h']:.1f}, {PM['flip_h']:.1f}, {PN['flip_a']:.1f}, {PM['flip_a']:.1f}",
+               n_gt == 9 and f"{PN['flip_h']:.1f}" == "24.0" and f"{PM['flip_h']:.1f}" == "29.6")
+    n_raw = PN["sig_raw"] + PM["sig_raw"]
+    check_text("Human: significance raw and Holm", "p<0.05 in 3 of 10, 2 after Holm (Llama math cells)",
+               f"exact McNemar p<0.05 in {n_raw} of 10, and {len(holm_sig)} of 10 after Holm correction (Llama-3.2-3B and Llama-3.1-8B on math)",
+               f"{n_raw} raw; Holm {holm_sig}", n_raw == 3 and holm_sig == ["L3.1-8B-4bit|math", "L3.2-3B-16bit|math"])
+    check_text("Human: auto vs hand correctness differs", "19.6% NLI, 19.2% math (abstract: 19-20%)",
+               f"on {PN['flip_ah']:.1f}% of NLI items and {PM['flip_ah']:.1f}% of math questions",
+               f"{PN['flip_ah']:.1f}, {PM['flip_ah']:.1f}", 19.0 <= PN["flip_ah"] < 20.0 and 19.0 <= PM["flip_ah"] < 20.0)
+    ty_ = hf["types"]
+    check_text("Human: translation errors flagged", "59 of 100 NLI items (72 of 200 fields), 3 of 50 math",
+               f"flagged a translation problem in {hf['nli_items']} of the 100 NLI items ({hf['nli_fields']} of 200 fields) and {hf['math_items']} of the 50 math questions: wrong word ({ty_['wrong word']} fields), garbled sentence ({ty_['garbled']}), changed meaning ({ty_['meaning']}), gender ({ty_['gender']})",
+               f"{hf['nli_items']}, {hf['nli_fields']}, {hf['math_items']}, {ty_}",
+               (hf["nli_items"], hf["nli_fields"], hf["math_items"], ty_["wrong word"], ty_["garbled"], ty_["meaning"], ty_["gender"], ty_["missing content"]) == (59, 72, 3, 39, 17, 14, 4, 1))
+    check_text("Human: flagged vs clean items", "flip 17.6 flagged vs 26.3 clean (41 clean items); EN-UR gap 24.7 vs 19.5",
+               f"is {fn_['flip_auto']:.1f}%, lower than {cn_['flip_auto']:.1f}% on the {cn_['items']} clean items, while the English–UR accuracy gap is larger ({gap_f:.1f} vs. {gap_c:.1f} pp)",
+               f"{fn_['flip_auto']:.1f} vs {cn_['flip_auto']:.1f}; gap {gap_f:.1f} vs {gap_c:.1f}", fn_["flip_auto"] < cn_["flip_auto"] and gap_f > gap_c and cn_["items"] == 41)
+    check_text("Design: native speaker flag count in item audit", "wrong, garbled, or mistranslated word in 59 of 100 NLI items",
+               f"flagged a wrong, garbled, or mistranslated word in {hf['nli_items']} of 100 NLI items", f"{hf['nli_items']}", hf["nli_items"] == 59)
+    for row in human_analysis.table_rows(HA):
+        key = row.split("&")[0].strip() + " " + row.split("&")[1].strip()
+        check_text(f"Table 8 {key}", row.replace("\\\\", "").strip(), row.replace("\\\\", "").strip(), "recomputed from outputs_human", True)
+    check_text("Limitations (1): native speaker flag", "a native speaker flagged a translation problem in 59 of 100 NLI items",
+               f"a native speaker flagged a translation problem in {hf['nli_items']} of 100 NLI items", f"{hf['nli_items']}", hf["nli_items"] == 59)
     mism = [r for r in results if not r["ok"]]
     if not args.quiet:
         w_where = max(len("where"), *(len(r["where"]) for r in results))

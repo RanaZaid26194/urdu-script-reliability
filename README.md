@@ -2,8 +2,9 @@
 
 **Per-item reliability of Urdu LLM evaluation across Perso-Arabic and Roman orthography**
 
-> Work in progress (last updated 2026-12-15). All 5 model configurations are evaluated
-> (28,500 predictions); the human-written Roman Urdu subset is still pending.
+> Work in progress (last updated 2026-12-23). All 5 model configurations are evaluated
+> (28,500 predictions) on the audited item set, plus 750 predictions on a 150-item subset with
+> Roman Urdu written by hand.
 
 ## What this is
 
@@ -77,7 +78,12 @@ Preview takeaways (greedy):
 Full statistics for every model × task × prompt × script combination (Wilson CIs, McNemar p,
 κ, drift, confidence, flip examples): [`outputs/summary.json`](outputs/summary.json).
 
-**Still to come**: human-written Roman Urdu subset (150 items) to test romanizer robustness.
+**Hand-written Roman Urdu (150 items, direct prompting)**: written by a native speaker (the first author), following the
+Urdu as displayed. UR vs hand-written RM flip rate is 24.0% on NLI and 29.6% on math (automatic RM: 21.2% and 27.2%
+on the same items); the two Roman Urdu versions of the same content disagree on 19.6% (NLI) and 19.2% (math) of
+items. Results: [`outputs_human/`](outputs_human/), text: [`data/items_human.jsonl`](data/items_human.jsonl), analysis:
+`scripts/human_analysis.py`. A native speaker also flagged translation errors in the source data:
+[`data/translation_errors_native.json`](data/translation_errors_native.json).
 A paper draft (LaTeX + Word) is in [`paper/`](paper/).
 
 ## Layout
@@ -167,7 +173,7 @@ notebooks; `tools/kaggle_grid.ipynb` is the self-contained Run-All notebook.
 reproducibility. Third-party datasets retain the terms of their original releases; check the
 upstream dataset cards for the authoritative license of each source. Roman Urdu in `items.jsonl`
 is automatically generated (Qwen3.5-0.8B romanizer; CER 0.175 / WER 0.443 vs. 150 human PURUTT
-references); the human-written Roman Urdu subset is still pending, so claims about RM apply to
-this operationalization of romanization.
+references); a 150-item subset with Roman Urdu written by hand by one native speaker checks this (see the paper), but
+claims about RM still apply to a small number of romanization conventions.
 
 Author: Muhammad Zaid Mehmood (GitHub: [RanaZaid26194](https://github.com/RanaZaid26194))

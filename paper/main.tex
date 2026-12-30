@@ -38,7 +38,8 @@ reaches only 0.38--0.52 of \UR{} accuracy under CoT (\UR{}$\gg$\RM{}, exact McNe
 the ordering also holds under direct prompting, and persists in 16-bit models, so it is neither specific to CoT
 nor a quantization artifact. Math CoT flips reach 44.0\% of items. Under CoT, Qwen models answer \UR{} prompts
 in Latin or mixed script 100\% of the time. Tokenizer fertility is \emph{higher} for \UR{} than \RM{} (3.1 vs.\ 1.9
-tokens/word), so token cost does not explain the gap. A human-written Roman Urdu subset is still pending.
+tokens/word), so token cost does not explain the gap. On a 150-item subset with Roman Urdu written by hand, the gap persists (\UR--\RM{} flip rate 24.0\% on NLI, 29.6\% on math),
+and two Roman Urdu spellings of the same content disagree on 19--20\% of items.
 Per-item script agreement, not aggregate accuracy alone, is needed to report Urdu evaluation reliably.
 \end{abstract}
 
@@ -72,13 +73,15 @@ Our contributions:
 \begin{itemize}
 \item A controlled three-script (\EN/\UR/\RM) protocol applied to 1{,}250 paired items (1{,}000 XNLI-Ur + 250
 MGSM-Urdu), with all prompts, automatically romanized items, evaluation code, annotation tool, and 28{,}500 raw
-generations released; a human-written Roman Urdu subset (150 items) is flagged in the release and still pending.
+generations released, together with a 150-item subset whose Roman Urdu was written by hand by a native speaker.
 \item Per-item reliability statistics showing that \UR--\RM{} aggregate gaps and per-item flips dissociate: on
 direct NLI, models can be within a few points in aggregate while flipping on up to 40.9\% of items ($\kappa$ down to 0.16).
 \item A math-specific gap validated across five configurations: on math, automatically romanized Roman Urdu reaches
 only 0.38--0.52 of Urdu-script accuracy under CoT (all $p<10^{-3}$), and lies below Urdu script under direct
 prompting too, at both 4-bit and 16-bit precision. Tokenizer fertility points the other way (\RM{} is cheaper to
 tokenize than \UR{}, 1.9 vs.\ 3.1 tokens/word), so sequence length does not explain the gap.
+\item A check with hand-written Roman Urdu on 150 items: the \UR--\RM{} gap persists, and two Roman Urdu spellings of the
+same content disagree on 19--20\% of items, so the gap is not an artifact of the automatic romanizer.
 \end{itemize}
 
 \section{Related Work}
@@ -151,7 +154,7 @@ and hypothesis are at least 90\% Perso-Arabic letters, with the row-aligned Engl
 items of MGSM-Urdu, with gold numeric answers. In total 1{,}250 items per script. Fixed subsets, identical
 across models: \texttt{cot\_ids.json} (450 items: 300 NLI + 150 math) for chain-of-thought, and
 \texttt{temp\_ids.json} (200 items: 150 NLI + 50 math) for a temperature-0.7 replicate of direct prompting. A 150-item subset
-(100 NLI + 50 math) is flagged for human-written Roman Urdu (Section~\ref{sec:limits}).
+(100 NLI + 50 math) also has Roman Urdu written by hand (Section~\ref{sec:human}).
 
 \paragraph{Item audit.}
 Before the final runs we audited all 2{,}250 Urdu fields (2{,}000 NLI fields and 250 math questions) with automatic checks
@@ -159,7 +162,7 @@ Before the final runs we audited all 2{,}250 Urdu fields (2{,}000 NLI fields and
 score between the English and Urdu fields) and read every flagged field. Eighteen NLI items had a broken Urdu field: five were unrelated to the English text, twelve had a Pashto hypothesis, and one premise was cut to a fragment.
 We replaced them with the next items of the same seeded, label-stratified draw that passed the same checks, which keeps the label balance and the chain-of-thought, temperature, and
 human-validation subsets, and we reran every configuration on the final item set. A read of 100 random unflagged NLI fields found no further defects of this kind (95\% upper bound about 3.6\%).
-By our own reading, about 18 of those 100 fields contain a translation error that changes the meaning; this is ordinary noise in XNLI-Ur that we did not remove. The replaced items, the audit script, and the defect list are released.
+Smaller translation errors remain: in the hand-written subset a native speaker flagged a wrong, garbled, or mistranslated word in 59 of 100 NLI items (Section~\ref{sec:human}); this is noise in XNLI-Ur that we did not remove. The replaced items, the audit script, and the defect list are released.
 
 \paragraph{Roman Urdu generation.}
 Romanization uses a public Qwen3.5-0.8B LoRA model \citep{qwen35romanizer} (Apache-2.0) with greedy decoding
@@ -169,8 +172,7 @@ rate-limited (HTTP 429) after about 130 requests, and the texts it had returned 
 cross-check and are not used in any reported result. Romanizer quality is measured against 150 human-written
 Urdu--Roman pairs from PURUTT: after lowercasing and punctuation stripping, character error rate is 0.175
 (median 0.162) and word error rate 0.443 (median 0.429). Because Roman Urdu spelling is not standardized,
-absolute error overstates disagreement; the numbers are reported for transparency and the human-written subset
-is pending.
+absolute error overstates disagreement; the numbers are reported for transparency, and Section~\ref{sec:human} adds hand-written Roman Urdu on a subset.
 
 \paragraph{Models.}
 Table~\ref{tab:models} lists the five configurations: Qwen2.5-3B, Qwen2.5-7B \citep{qwen25}, Llama-3.2-3B,
@@ -484,9 +486,20 @@ flip rates for a single decoding run should therefore be read alongside sampling
 gaps (15--32\,pp on CoT, 3.2--24.0\,pp direct) are the more robust signal. On NLI, the larger UR--RM rates
 still exceed the within-script noise floor (e.g., Llama-3.1-8B 38.0\% UR--RM vs.\ 8.0--22.7\% within-script).
 
-\paragraph{Human-written Roman Urdu.}
-Not yet included in the numbers; a 150-item subset is flagged and the annotation tool is part of the release
-(Section~\ref{sec:limits}).
+\subsection{Hand-written Roman Urdu}
+\label{sec:human}
+To test whether the script effect depends on our automatic romanizer, the first author, a native Urdu speaker, wrote Roman Urdu by hand for the 150-item subset (100 NLI items and 50 math questions). Each premise, hypothesis, and question was typed the way it is typed in messages, following the Urdu text as displayed, without correcting its errors and without seeing the automatic romanization. The hand-written text differs from the automatic text in every one of the 250 fields (character error rate 0.225, word error rate 0.627 after lowercasing and punctuation stripping), which shows how much Roman Urdu spelling varies. We ran the same five configurations with direct prompting on the hand-written text (750 generations); Figure~\ref{fig:human} and Table~\ref{tab:human} give the results.
+
+Hand-written Roman Urdu does not remove the gap. Pooled over the five configurations, \RM{} accuracy on NLI is 42.4\% with hand-written text vs.\ 46.8\% with the automatic text and 48.8\% for \UR{}; on math it is 22.0\% vs.\ 24.4\% and 38.8\%. \UR{} is above hand-written \RM{} in 9 of the 10 model--task cells, and the \UR--\RM{} flip rate is 24.0\% on NLI and 29.6\% on math with hand-written text, close to the 21.2\% and 27.2\% of the automatic text on the same items. With only 100 NLI items and 50 math questions per cell, few single cells are significant: exact McNemar $p<0.05$ in 3 of 10, and 2 of 10 after Holm correction (Llama-3.2-3B and Llama-3.1-8B on math). The two Roman Urdu versions of the same content also disagree with each other: pooled, correctness differs between the automatic and the hand-written text on 19.6\% of NLI items and 19.2\% of math questions, about as often as it differs between \UR{} and \RM{}. Part of what looks like a script effect is therefore sensitivity to Roman Urdu spelling, and the automatic romanizer is not the cause of the gap.
+
+\paragraph{Translation errors.} While typing, the first author flagged a translation problem in 59 of the 100 NLI items (72 of 200 fields) and 3 of the 50 math questions: wrong word (39 fields), garbled sentence (17), changed meaning (14), gender (4), and one omission. These errors come from XNLI-Ur and MGSM-Urdu, and the Roman Urdu follows the Urdu as written. They do not create the flips: on the flagged NLI items the \UR--\RM{} flip rate (automatic text, pooled over the five configurations) is 17.6\%, lower than 26.3\% on the 41 clean items, while the English--\UR{} accuracy gap is larger (24.7 vs.\ 19.5\,pp), so translation errors inflate the English--Urdu gap a little, but a gap of about 20\,pp remains on clean items. These comparisons are descriptive: the groups are small and the five configurations are not independent.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_human.pdf}
+  \caption{Accuracy on the 150-item human subset with direct prompting: Urdu script (\UR), automatic Roman Urdu (\RM{} auto), and Roman Urdu written by hand (\RM{} hand). (a) NLI ($n{=}100$ per configuration). (b) Math ($n{=}50$). Error bars are 95\% Wilson intervals.}
+  \label{fig:human}
+\end{figure*}
 
 \section{Analysis: Mechanism Proxies}
 \label{sec:analysis}
@@ -619,11 +632,11 @@ flips; Qwen2.5-7B direct 40 vs.\ 12). The effect is reliable and largest on reas
 \label{sec:limits}
 
 (1) XNLI-Ur is human-translated by professional translators \citep{conneau-etal-2018-xnli} but still noisy;
-English is a reference ceiling, not ground truth, and some NLI flips may reflect translation artifacts. We replaced 18 items whose Urdu field was broken (Section~\ref{sec:method}), but by our reading about 18 of 100 random NLI fields still contain a translation error that changes the meaning.
-(2) Automatic Roman Urdu is generated by one small model (CER 0.175 / WER 0.443 against PURUTT); a
-human-written Roman Urdu subset of 150 items is flagged in the release and pending, so robustness to the
-romanizer is not yet quantified. (3) Single romanizer and one register; results may differ under human
-romanization conventions. (4) Models are $\le$8B parameters, run on free T4 hardware in greedy decoding, with
+English is a reference ceiling, not ground truth, and some NLI flips may reflect translation artifacts. We replaced 18 items whose Urdu field was broken (Section~\ref{sec:method}), but a native speaker flagged a translation problem in 59 of 100 NLI items of the hand-written subset (Section~\ref{sec:human}).
+(2) Automatic Roman Urdu is generated by one small model (CER 0.175 / WER 0.443 against PURUTT); a 150-item
+subset written by hand by one native speaker (the first author) checks the effect of the romanizer
+(Section~\ref{sec:human}), but it is small, covers direct prompting only, and has a single writer. (3) One automatic
+romanizer, one register, and one human writer; other writers may spell differently. (4) Models are $\le$8B parameters, run on free T4 hardware in greedy decoding, with
 one temperature replicate on a direct-prompting subset. Qwen2.5-7B is an anomaly, with English direct accuracy
 below the 3B model on both tasks (NLI 65.5 vs.\ 84.5; math 29.6 vs.\ 56.8), so cross-size comparisons are only
 weakly informative. (5) Llama-3.1-8B's NLI-\UR-CoT cell is contaminated by 384-token cap exhaustion: at 3.11
@@ -645,11 +658,35 @@ chain-of-thought prompting, and it is lower under direct prompting too, at both 
 tokenizer fertility points the other way; up to 44.0\% of math CoT items flip. Evaluations of Urdu (and other
 digraphic languages) should report paired per-item agreement across scripts, not only per-script accuracy. Code,
 data, prompts, automatically romanized items, the annotation tool, and all 28{,}500 generations are released;
-a human-written Roman Urdu subset (150 items) is flagged in the release and still pending.
+a 150-item subset with hand-written Roman Urdu shows the same pattern (Section~\ref{sec:human}).
 
 \bibliography{refs}
 
 \appendix
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccccc}
+\toprule
+Model & Task & Acc \UR & Acc \RM a & Acc \RM h & \UR$\to$\RM h & \RM h$\to$\UR & Flip\% \UR/h & Flip\% a/h & $p$ \\
+\midrule
+Q3B-4bit & NLI & 59.0 & 56.0 & 46.0 & 23 & 10 & 33.0 & 28.0 & 0.035 \\
+Q3B-4bit & Math & 24.0 & 20.0 & 16.0 & 8 & 4 & 24.0 & 24.0 & 0.388 \\
+Q3B-16bit & NLI & 51.0 & 52.0 & 46.0 & 11 & 6 & 17.0 & 14.0 & 0.332 \\
+Q3B-16bit & Math & 48.0 & 26.0 & 36.0 & 12 & 6 & 36.0 & 26.0 & 0.238 \\
+Q7B-4bit & NLI & 44.0 & 40.0 & 39.0 & 7 & 2 & 9.0 & 7.0 & 0.180 \\
+Q7B-4bit & Math & 20.0 & 18.0 & 16.0 & 3 & 1 & 8.0 & 6.0 & 0.625 \\
+L3.2-3B-16bit & NLI & 36.0 & 41.0 & 38.0 & 9 & 11 & 20.0 & 17.0 & 0.824 \\
+L3.2-3B-16bit & Math & 44.0 & 22.0 & 14.0 & 18 & 3 & 42.0 & 20.0 & 0.001 \\
+L3.1-8B-4bit & NLI & 54.0 & 45.0 & 43.0 & 26 & 15 & 41.0 & 32.0 & 0.117 \\
+L3.1-8B-4bit & Math & 58.0 & 36.0 & 28.0 & 17 & 2 & 38.0 & 20.0 & $7.3\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\caption{Hand-written Roman Urdu subset (100 NLI items, 50 math questions), direct prompting, greedy decoding. Acc: accuracy (\%) for Urdu script (\UR), automatic Roman Urdu (\RM a) and hand-written Roman Urdu (\RM h) on the same items. \UR$\to$\RM h: \UR{} right and \RM h wrong; \RM h$\to$\UR: the reverse. Flip\% \UR/h and a/h: share of items whose correctness differs between \UR{} and \RM h, and between \RM a and \RM h. $p$: exact two-sided McNemar test, \UR{} vs.\ hand-written \RM, not corrected for multiple comparisons.}
+\label{tab:human}
+\end{table*}
 
 \begin{figure*}[t]
   \centering
@@ -741,6 +778,10 @@ Fraction of outputs whose detected script differs from the prompt's script, for 
 Figure~\ref{fig:flipdir} shows how the \UR--\RM{} flips split by direction in the two main settings.
 
 
+
+
+\section{Hand-Written Roman Urdu: Per-Cell Results}
+Table~\ref{tab:human} gives the per-cell numbers behind Section~\ref{sec:human}.
 
 
 \end{document}
