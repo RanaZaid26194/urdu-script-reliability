@@ -1375,7 +1375,7 @@ def main():
                and all(gap(s, "math", "direct") > 0 for s in ORDER))
     check_text("Discussion: persistence across families/sizes/precisions/styles/direction",
                "persistence of this gap across model families, sizes (3B–8B), precisions (4-bit/16-bit), prompting styles, and the direction of flips (UR->RM dominates)",
-               "The persistence of this gap across model families, sizes (3B–8B), precisions (4-bit/16-bit), prompting styles, and the direction of flips (UR->RM dominates) suggests a genuine difficulty of reasoning over Roman Urdu rather than noise.",
+               "The persistence of this gap across model families, sizes (3B–8B), precisions (4-bit/16-bit), prompting styles, and the direction of flips (UR->RM dominates) points to a consistent weakness on the Roman Urdu text used here; it does not show that Roman Urdu is intrinsically harder (see below).",
                "tex text", True)
     check_text("Discussion: no intrinsic-hardness claim",
                "Our data do not license a claim that Roman Urdu is intrinsically harder to process.",
