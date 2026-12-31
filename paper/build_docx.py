@@ -16,8 +16,6 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HEADER_LINE = ("Draft v1 - 2026-12-15 - Muhammad Zaid Mehmood (FAST-NUCES Lahore). "
-               "Repo: github.com/RanaZaid26194/urdu-script-reliability")
 
 CONTENT_TYPES = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
                  '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
@@ -328,6 +326,12 @@ def parse_inline(s, ctx, style=None, out=None):
                         i = j2
                         continue
                     i = j
+                    continue
+                if cmd == "url":  # links were getting eaten in the word file
+                    arg, j2 = read_group(s, j)
+                    flush()
+                    out.append({"text": arg.replace("\\_", "_"), **style, "mono": True})
+                    i = j2
                     continue
                 if cmd in ("UR", "RM", "EN"):
                     flush()
@@ -917,7 +921,6 @@ def build(tex_path, bib_path, out_path):
     for li, ln in enumerate(lines):
         runs = parse_inline(ln, ctx, style={"b": True} if li == 0 else {})
         xml_parts.append(p_xml(runs, sz=24 if li == 0 else 22))
-    xml_parts.append(p_xml([{"text": HEADER_LINE, "i": True}], sz=20))
 
     xml_parts.append(parse_body(main_part, ctx))
     if app_part:

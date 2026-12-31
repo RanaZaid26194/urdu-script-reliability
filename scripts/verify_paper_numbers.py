@@ -513,7 +513,19 @@ def main():
                "five unrelated, twelve Pashto, one fragment",
                "five were unrelated to the English text, twelve had a Pashto hypothesis, and one premise was cut to a fragment",
                f"{tier_n}", tier_n == {"misaligned": 5, "pashto": 12, "truncated": 1})
-    check_text("Limitations (9): repeatability", "generation not exactly repeatable across runs", "(9) Generation is not exactly repeatable across runs", "tex text", True)
+    # does cot actually help ur / rm ? count it from raw rows
+    ids = set(json.load(open(ROOT / "data" / "cot_ids.json", encoding="utf-8")))
+    up = down = same = 0
+    for short in ORDER:
+        cells = load_cells(short, "greedy")
+        for task in TASKS:
+            for sc in ("ur", "roman"):
+                d, c = (sum(bool(r["correct"]) for r in cells[(task, p, sc)] if r["id"] in ids) for p in ("direct", "cot"))
+                up += c > d
+                down += c < d
+                same += c == d
+    check_text("CoT lift count", f"{up}/{down}/{same}", f"it rises in {up}, falls in {down} and is unchanged in {same}", "raw rows", True)
+    check_text("Limitations (8): repeatability", "generation not exactly repeatable across runs", "(8) Generation is not exactly repeatable across runs", "tex text", True)
 
     cot_ids = json.load(open(ROOT / "data" / "cot_ids.json", encoding="utf-8"))
     temp_ids = json.load(open(ROOT / "data" / "temp_ids.json", encoding="utf-8"))
