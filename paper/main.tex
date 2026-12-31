@@ -6,6 +6,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
 \usepackage{booktabs}
+\usepackage{stfloats}  % lets the wide ones sit at the bottom too
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{xcolor}
@@ -254,7 +255,7 @@ line (the other two are cut off at the cap), and 342 of its 345 NLI errors are
   \label{fig:nli}
 \end{figure*}
 
-\begin{table}[t]
+\begin{table}[b]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -276,7 +277,7 @@ Table~\ref{tab:models}. 95\% Wilson CIs and confidence values are in \texttt{out
 \label{tab:direct}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[!h]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -332,7 +333,7 @@ of items, on math CoT on 44.0\%. Direct math shows the same ordering: all five c
 Qwen2.5-7B, and $p=0.302$ for Qwen2.5-3B 4-bit. The direct gap is not smaller than the CoT gap for
 Llama-3.1-8B (24.0 vs.\ 23.3\,pp) or Llama-3.2-3B (16.0 vs.\ 15.3\,pp), so the math gap is not specific to CoT. Figure~\ref{fig:math} shows the CoT results.
 
-\begin{figure*}[t]
+\begin{figure*}[!b]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_math_cot.pdf}
   \caption{Math with chain-of-thought prompting (fixed subset, $n{=}150$). (a) Accuracy per script with 95\% Wilson intervals. (b) \RM{} accuracy as a share of \UR{} accuracy.}
@@ -494,7 +495,7 @@ Hand-written Roman Urdu does not remove the gap. Pooled over the five configurat
 
 \paragraph{Translation errors.} While typing, the first author flagged a translation problem in 59 of the 100 NLI items (72 of 200 fields) and 3 of the 50 math questions: wrong word (39 fields), garbled sentence (17), changed meaning (14), gender (4), and one omission. These errors come from XNLI-Ur and MGSM-Urdu, and the Roman Urdu follows the Urdu as written. They do not create the flips: on the flagged NLI items the \UR--\RM{} flip rate (automatic text, pooled over the five configurations) is 17.6\%, lower than 26.3\% on the 41 clean items, while the English--\UR{} accuracy gap is larger (24.7 vs.\ 19.5\,pp), so translation errors inflate the English--Urdu gap a little, but a gap of about 20\,pp remains on clean items. These comparisons are descriptive: the groups are small and the five configurations are not independent.
 
-\begin{figure*}[t]
+\begin{figure*}[!b]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_human.pdf}
   \caption{Accuracy on the 150-item human subset with direct prompting: Urdu script (\UR), automatic Roman Urdu (\RM{} auto), and Roman Urdu written by hand (\RM{} hand). (a) NLI ($n{=}100$ per configuration). (b) Math ($n{=}50$). Error bars are 95\% Wilson intervals.}
@@ -517,7 +518,7 @@ mechanism must be sought in the model's handling of Latin-script orthography for
 sequence length alone. Appendix Figure~\ref{fig:tokenizer} plots these numbers.
 
 
-\begin{table}[t]
+\begin{table}[!h]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -694,7 +695,7 @@ L3.1-8B-4bit & Math & 58.0 & 36.0 & 28.0 & 17 & 2 & 38.0 & 20.0 & $7.3\times10^{
   \label{fig:flipdir}
 \end{figure*}
 
-\begin{figure}[t]
+\begin{figure}[!h]
   \centering
   \includegraphics[width=\columnwidth]{figures/fig_tokenizer.pdf}
   \caption{Mean tokens per word by script for the two tokenizer families, averaged over the NLI and math inputs.}
