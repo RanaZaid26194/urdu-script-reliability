@@ -1,0 +1,47 @@
+% goes in place of the old "Roman Urdu generation" paragraph, once the rerun numbers are in
+\paragraph{Roman Urdu generation.} All 2,042 unique Urdu texts were romanized with Claude Sonnet 5.6 (claude.ai, Extra effort, 1 January 2027) under one fixed prompt (Appendix~A), in batches of 200 lines. Automatic checks confirmed that every line was returned, that no Urdu-script characters remained and that the digits of each line matched the source. One stray accented letter was corrected by hand. Against the hand-written Roman Urdu of the 150-item subset (250 fields), the mean per-field character error rate is 0.201 and the word error rate 0.488, compared with 0.276 and 0.623 for the 0.8B romanizer used in an earlier version of this work. Roman Urdu spelling is not standardized, so these measure distance from one writer and not correctness. The model is served through a changing product and its output may not be exactly reproducible, so we release all romanized text.
+
+% appendix
+\paragraph{Romanizer prompt (Claude Sonnet 5.6).}
+\begin{quote}\small\begin{verbatim}
+# Role
+You are a native Urdu speaker from Pakistan who types
+Roman Urdu every day.
+# Task
+The attached zip has 11 files, batch_01.txt to batch_11.txt,
+with numbered lines of Urdu. Write every line in Roman Urdu,
+the way Pakistanis naturally type it in everyday messages.
+# How to work
+- Write each Roman Urdu line yourself by reading the Urdu.
+  Do NOT use any script, library, character mapping or other
+  model to transliterate. Code is only for unzipping, saving,
+  counting and zipping.
+- Go one batch at a time and save each as batch_XX_out.txt
+  before starting the next.
+- Never shorten, sample or use placeholders. Quality matters
+  more than speed.
+# Hard rules
+- Transliterate only. Never translate, answer, solve,
+  summarise or explain.
+- Keep the wording and word order exactly. Do not fix
+  mistakes, even if a line looks wrong or makes no sense.
+- Keep every digit, number, name and punctuation mark. Do not
+  turn digits into words or words into digits.
+- English words written in Urdu script go back to normal
+  English spelling (school, doctor, percent).
+- Use plain Latin letters only, with no accents or academic
+  transliteration marks.
+- Spell the same word the same way across all batches.
+# Output
+- Each output file has one line per input line, as:
+  number|Roman Urdu text
+- No headers, instructions or code fences inside the files.
+- At the end, give me romanized_out.zip with all 11 files.
+# Verify before sending
+Check by code that the output has 2042 lines numbered 1 to
+2042 with none missing or repeated, and that the digits on
+each line match the input. Report the counts and your model
+name.
+If you run out of room, stop after a complete batch and
+continue when I say "continue".
+\end{verbatim}\end{quote}
